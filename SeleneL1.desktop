@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SELENE-L1 Uzay Ussu & AEGIS Kalkan
+Comment=Dunya-Ay EML-1 Cislunar Uzay Ussu ve Gezegen Savunma Kalkani Simulatoru
+Exec=/home/antigravity/selene-l1-desktop/baslat.sh
+Icon=/home/antigravity/selene-l1-desktop/assets/icon.svg
+Terminal=false
+Categories=Science;Education;Simulation;
