@@ -394,14 +394,22 @@
         <span class="mono text-[10px] text-emerald-300">KİLİT AKTİF</span>
       </div>
 
-      <div class="grid grid-cols-2 gap-1.5">
-        <button id="obsViewPlanet" class="item-btn active rounded-lg py-1.5 px-2 text-[11px] font-medium text-sky-100" onclick="setObsSubMode('planet')">
-          Teleskop Optik Odak
+      <div class="grid grid-cols-3 gap-1">
+        <button id="obsViewPlanet" class="item-btn active rounded-lg py-1.5 px-1.5 text-[10.5px] font-medium text-sky-100" onclick="setObsSubMode('planet')">
+          Optik Odak
         </button>
-        <button id="obsViewStation" class="item-btn rounded-lg py-1.5 px-2 text-[11px] font-medium text-slate-300" onclick="setObsSubMode('align')">
-          İstasyon Hizalama
+        <button id="obsViewScale" class="item-btn rounded-lg py-1.5 px-1.5 text-[10.5px] font-medium text-amber-200" onclick="setObsSubMode('scale')">
+          Gerçek Ölçek
+        </button>
+        <button id="obsViewStation" class="item-btn rounded-lg py-1.5 px-1.5 text-[10.5px] font-medium text-slate-300" onclick="setObsSubMode('align')">
+          İstasyon
         </button>
       </div>
+
+      <button id="btnEarthRef" class="item-btn active rounded-lg py-1.5 px-2.5 text-[11px] text-cyan-200 flex items-center justify-between" onclick="toggleEarthScaleRef()">
+        <span>Dünya 1:1 Ölçek Kıyaslama</span>
+        <span id="earthRefLabel" class="mono text-[10px] text-emerald-300">AÇIK</span>
+      </button>
 
       <div>
         <div class="text-[11px] text-slate-400 mb-1.5">Optik &amp; Spektral Filtre</div>
@@ -1127,121 +1135,121 @@ const PLANETS = [
   {
     id: 0, key: "mercury", name: "Merkür", category: "Karasal İç Gezegen", colorDot: "#a8a29e",
     distKm: 91700000, distLabel: "91.7 Milyon km", au: 0.39,
-    diameter: "4.879 km", gravity: "0.38G (3.7 m/s²)", temp: "-180°C / +430°C",
+    diameter: "4.879 km", earthScale: 0.38, gravity: "0.38G (3.7 m/s²)", temp: "-180°C / +430°C",
     dayLen: "58.6 Dünya Günü", yearLen: "88 Dünya Günü", lightDelay: "5 dk 06 sn",
-    deltaV: 16.4, orbitDaysBase: 14, radius3D: 3.1, tilt: 0.03, rotSpeed: 0.07, hasRings: false,
+    deltaV: 16.4, orbitDaysBase: 14, radius3D: 1.53, tilt: 0.03, rotSpeed: 0.07, hasRings: false,
     atmoGlow: null,
     atmo: "İnce Ekzosfer: %42 O₂, %29 Na, %22 H₂, %6 He",
-    desc: "Güneş'e en yakın, dev demir çekirdekli ve keskin krater kabartmalı gezegen. Kutuplarındaki kalıcı gölge kraterlerinde su buzu ve dev güneş enerjisi potansiyeli barındırır.",
+    desc: "Güneş'e en yakın, dev demir çekirdekli ve keskin krater kabartmalı gezegen. Çapı Dünya'nın yalnızca %38'idir; kutuplarındaki kalıcı gölge kraterlerinde su buzu barındırır.",
     highlights: "Caloris Havzası, Kutup Gölge Kraterleri, Güneş Gözlem İstasyonu • Uydu: 0",
     moons: []
   },
   {
     id: 1, key: "venus", name: "Venüs", category: "Karasal Sera Gezegeni", colorDot: "#f59e0b",
     distKm: 41400000, distLabel: "41.4 Milyon km", au: 0.72,
-    diameter: "12.104 km", gravity: "0.90G (8.87 m/s²)", temp: "+464°C (Yüzey)",
+    diameter: "12.104 km", earthScale: 0.95, gravity: "0.90G (8.87 m/s²)", temp: "+464°C (Yüzey)",
     dayLen: "243 Gün (Ters)", yearLen: "224.7 Dünya Günü", lightDelay: "2 dk 18 sn",
-    deltaV: 11.2, orbitDaysBase: 8, radius3D: 3.8, tilt: 3.09, rotSpeed: -0.05, hasRings: false,
+    deltaV: 11.2, orbitDaysBase: 8, radius3D: 3.80, tilt: 3.09, rotSpeed: -0.05, hasRings: false,
     atmoGlow: [1.0, 0.74, 0.34, 0.85],
     atmo: "%96.5 CO₂, %3.5 N₂, yoğun sülfürik asit bulut katmanı (92 bar)",
-    desc: "Yoğun altın-kehribar bulut örtüsüyle kaplı Venüs'ün 52 km irtifasındaki üst atmosferi, 1 bar basınç ve 30°C sıcaklıkla yüzen aerostatik araştırma şehirleri için benzersizdir.",
+    desc: "Boyut olarak Dünya'nın neredeyse ikizi (%95 çap). Yoğun altın-kehribar bulut örtüsünün 52 km irtifası 1 bar basınç ve 30°C sıcaklıkla yüzen aerostatik şehirler için benzersizdir.",
     highlights: "Maxwell Montes, 52 km Bulut Şehri Koridoru, Radar Topografya Taraması • Uydu: 0",
     moons: []
   },
   {
     id: 2, key: "earth", name: "Dünya", category: "Mavi Biyosfer Gezegeni", colorDot: "#38bdf8",
     distKm: 326400, distLabel: "326.400 km (EML-1)", au: 1.00,
-    diameter: "12.742 km", gravity: "1.00G (9.81 m/s²)", temp: "+15°C Ortalama",
+    diameter: "12.742 km", earthScale: 1.00, gravity: "1.00G (9.81 m/s²)", temp: "+15°C Ortalama",
     dayLen: "23s 56dk", yearLen: "365.25 Gün", lightDelay: "1.09 saniye",
-    deltaV: 3.2, orbitDaysBase: 0.8, radius3D: 4.0, tilt: 0.41, rotSpeed: 0.11, hasRings: false,
+    deltaV: 3.2, orbitDaysBase: 0.8, radius3D: 4.00, tilt: 0.41, rotSpeed: 0.11, hasRings: false,
     atmoGlow: [0.24, 0.64, 1.0, 1.15],
     atmo: "%78 N₂, %21 O₂, %0.9 Ar, dinamik bulut tabakası ve koruyucu manyetosfer",
-    desc: "SELENE-L1 istasyonunun ana tedarik ve komuta kaynağı. 326.400 km mesafeden yüksek bant genişlikli lazer bağlantısı ve sürekli personel mekiği seferleriyle bağlıdır.",
-    highlights: "Küresel İklim İzleme, L1–LEO Mekik Koridoru, Gece Şehir Işıkları • Uydu: 1 (Ay)",
+    desc: "SELENE-L1 istasyonunun ana komuta kaynağı ve 1.00× ölçek referansı (12.742 km çap). Ay'ın 3.67 katı büyüklüğünde olup AEGIS gezegen kalkanıyla 360° korunmaktadır.",
+    highlights: "Küresel İklim İzleme, L1–LEO Mekik Koridoru, AEGIS Gezegen Kalkanı • Uydu: 1 (Ay)",
     moons: []
   },
   {
     id: 3, key: "moon", name: "Ay", category: "Doğal Uydu & Yakıt Üssü", colorDot: "#cbd5e1",
     distKm: 58000, distLabel: "58.000 km (EML-1)", au: 1.002,
-    diameter: "3.474 km", gravity: "0.165G (1.62 m/s²)", temp: "-173°C / +127°C",
+    diameter: "3.474 km", earthScale: 0.27, gravity: "0.165G (1.62 m/s²)", temp: "-173°C / +127°C",
     dayLen: "27.3 Dünya Günü", yearLen: "27.3 Gün (Dünya)", lightDelay: "0.19 saniye",
-    deltaV: 1.4, orbitDaysBase: 0.25, radius3D: 2.9, tilt: 0.11, rotSpeed: 0.05, hasRings: false,
+    deltaV: 1.4, orbitDaysBase: 0.25, radius3D: 1.09, tilt: 0.11, rotSpeed: 0.05, hasRings: false,
     atmoGlow: null,
     atmo: "Ultra ince egzosfer (Helyum, Neon, Argon izleri) — Vakum ortamı",
-    desc: "SELENE-L1'e yalnızca 58.000 km uzaklıktaki stratejik kaynak üssü. Güney kutbu kraterlerindeki su buzu yakıt çiftliğini, regolit tabakası ise Helyum-3 füzyon reaktörünü besler.",
+    desc: "Dünya çapının %27'si (1 : 3.67 gerçek oran) büyüklüğündeki stratejik kaynak üssü. Güney kutbu kraterlerindeki su buzu yakıt çiftliğini, regolit tabakası ise He-3 reaktörünü besler.",
     highlights: "Shackleton Krateri Su Buzu, Mare Tranquillitatis He-3 Madenleri, Tycho Krateri",
     moons: []
   },
   {
     id: 4, key: "mars", name: "Mars", category: "Kızıl Karasal Gezegen", colorDot: "#ea580c",
     distKm: 78300000, distLabel: "78.3 Milyon km", au: 1.52,
-    diameter: "6.779 km", gravity: "0.38G (3.72 m/s²)", temp: "-63°C Ortalama",
+    diameter: "6.779 km", earthScale: 0.53, gravity: "0.38G (3.72 m/s²)", temp: "-63°C Ortalama",
     dayLen: "24s 37dk", yearLen: "687 Dünya Günü", lightDelay: "4 dk 21 sn",
-    deltaV: 9.8, orbitDaysBase: 12, radius3D: 3.5, tilt: 0.44, rotSpeed: 0.11, hasRings: false,
+    deltaV: 9.8, orbitDaysBase: 12, radius3D: 2.13, tilt: 0.44, rotSpeed: 0.11, hasRings: false,
     atmoGlow: [0.95, 0.48, 0.26, 0.58],
     atmo: "%95.3 CO₂, %2.6 N₂, %1.9 Ar (0.006 bar ince tozlu atmosfer)",
-    desc: "İnsanlığın ilk gezegenlerarası koloni hedefi. SELENE-L1'deki 0.38G Beta Yaşam Halkası, Mars'a gidecek mürettebatın yerçekimi adaptasyonu için özel olarak tasarlanmıştır.",
+    desc: "Dünya çapının yaklaşık yarısı (%53) büyüklüğündeki ilk gezegenlerarası koloni hedefi. SELENE-L1'deki 0.38G Beta Yaşam Halkası, Mars mürettebatının yerçekimi adaptasyonu için tasarlanmıştır.",
     highlights: "Valles Marineris Kanyonu, Olympus Mons, Kutup Su Buzulları • Uydular: Phobos, Deimos",
     moons: [
-      { name: "Phobos", dist: 5.2, r: 0.22, speed: 0.9 },
-      { name: "Deimos", dist: 6.7, r: 0.16, speed: 0.55 }
+      { name: "Phobos", dist: 3.3, r: 0.13, speed: 0.9 },
+      { name: "Deimos", dist: 4.4, r: 0.09, speed: 0.55 }
     ]
   },
   {
     id: 5, key: "jupiter", name: "Jüpiter", category: "Gaz Devi", colorDot: "#d97706",
     distKm: 628700000, distLabel: "628.7 Milyon km", au: 5.20,
-    diameter: "139.820 km", gravity: "2.53G (24.79 m/s²)", temp: "-110°C (Bulut Üstü)",
+    diameter: "139.820 km", earthScale: 10.97, gravity: "2.53G (24.79 m/s²)", temp: "-110°C (Bulut Üstü)",
     dayLen: "9s 55dk", yearLen: "11.86 Dünya Yılı", lightDelay: "34 dk 57 sn",
-    deltaV: 24.5, orbitDaysBase: 46, radius3D: 4.8, tilt: 0.05, rotSpeed: 0.20, hasRings: false,
+    deltaV: 24.5, orbitDaysBase: 46, radius3D: 43.89, tilt: 0.05, rotSpeed: 0.20, hasRings: false,
     atmoGlow: [0.92, 0.74, 0.50, 0.50],
     atmo: "%89.8 H₂, %10.2 He, amonyak ve metan kristal fırtına bantları",
-    desc: "Güneş Sistemi'nin en büyük gezegeni. Büyük Kırmızı Leke süper fırtınası ve buz kabuğu altında devasa okyanuslar barındıran Europa uydusu astrobiyoloji araştırmalarının odağıdır.",
+    desc: "Dünya çapının tam 10.97 katı (1.300 Dünya hacminde!) dev gaz gezegeni. Büyük Kırmızı Leke tek başına Dünya'dan daha geniştir; Europa uydusu buzaltı okyanuslarıyla odak noktasıdır.",
     highlights: "Büyük Kırmızı Leke, Europa Buzaltı Okyanusu, Io Volkanizması • 4 Galilei Uydusu",
     moons: [
-      { name: "Io", dist: 6.7, r: 0.28, speed: 0.85 },
-      { name: "Europa", dist: 7.9, r: 0.25, speed: 0.62 },
-      { name: "Ganymede", dist: 9.3, r: 0.34, speed: 0.44 },
-      { name: "Callisto", dist: 10.9, r: 0.30, speed: 0.30 }
+      { name: "Io", dist: 58.0, r: 1.14, speed: 0.85 },
+      { name: "Europa", dist: 69.0, r: 0.98, speed: 0.62 },
+      { name: "Ganymede", dist: 82.0, r: 1.65, speed: 0.44 },
+      { name: "Callisto", dist: 98.0, r: 1.51, speed: 0.30 }
     ]
   },
   {
     id: 6, key: "saturn", name: "Satürn", category: "Halkalı Gaz Devi", colorDot: "#eab308",
     distKm: 1275000000, distLabel: "1.275 Milyar km", au: 9.58,
-    diameter: "116.460 km", gravity: "1.07G (10.44 m/s²)", temp: "-140°C (Bulut Üstü)",
+    diameter: "116.460 km", earthScale: 9.14, gravity: "1.07G (10.44 m/s²)", temp: "-140°C (Bulut Üstü)",
     dayLen: "10s 33dk", yearLen: "29.45 Dünya Yılı", lightDelay: "70 dk 52 sn",
-    deltaV: 31.0, orbitDaysBase: 82, radius3D: 4.3, tilt: 0.46, rotSpeed: 0.17, hasRings: true, ringInner: 5.5, ringOuter: 10.4,
+    deltaV: 31.0, orbitDaysBase: 82, radius3D: 36.56, tilt: 0.46, rotSpeed: 0.17, hasRings: true, ringInner: 45.3, ringOuter: 85.9,
     atmoGlow: [0.95, 0.84, 0.56, 0.52],
     atmo: "%96.3 H₂, %3.25 He, altın tonlu yüksek hızlı ekvatoral jet akımları",
-    desc: "282.000 km genişliğindeki kristal buz halkaları ve Cassini Bölümü ile Güneş Sistemi'nin mimari mücevheri. Titan'ın sıvı metan gölleri ve Enceladus gayzerleri temel keşif hedefleridir.",
+    desc: "Dünya'nın 9.14 katı çapında dev gaz gezegeni ve 282.000 km genişliğindeki kristal buz halkaları. Titan uydusu tek başına Merkür'den daha büyüktür.",
     highlights: "Cassini Halkaları, Titan Metan Denizleri, Enceladus Gayzerleri, Altıgen Fırtına",
     moons: [
-      { name: "Enceladus", dist: 11.4, r: 0.20, speed: 0.72 },
-      { name: "Titan", dist: 13.0, r: 0.38, speed: 0.40 }
+      { name: "Enceladus", dist: 95.0, r: 0.48, speed: 0.72 },
+      { name: "Titan", dist: 112.0, r: 1.62, speed: 0.40 }
     ]
   },
   {
     id: 7, key: "uranus", name: "Uranüs", category: "Eğik Eksenli Buz Devi", colorDot: "#22d3ee",
     distKm: 2724000000, distLabel: "2.724 Milyar km", au: 19.2,
-    diameter: "50.724 km", gravity: "0.89G (8.69 m/s²)", temp: "-195°C Ortalama",
+    diameter: "50.724 km", earthScale: 3.98, gravity: "0.89G (8.69 m/s²)", temp: "-195°C Ortalama",
     dayLen: "17s 14dk", yearLen: "84 Dünya Yılı", lightDelay: "2 sa 31 dk",
-    deltaV: 42.0, orbitDaysBase: 145, radius3D: 3.9, tilt: 1.52, rotSpeed: -0.14, hasRings: true, ringInner: 5.4, ringOuter: 7.4,
+    deltaV: 42.0, orbitDaysBase: 145, radius3D: 15.92, tilt: 1.52, rotSpeed: -0.14, hasRings: true, ringInner: 23.9, ringOuter: 32.2,
     atmoGlow: [0.42, 0.90, 0.96, 0.72],
     atmo: "%82.5 H₂, %15.2 He, %2.3 CH₄ (Metan kaynaklı turkuaz parlama)",
-    desc: "97.8° eksen eğikliğiyle yörüngesinde adeta yuvarlanarak dönen buz devi. Dikey eksenli ince halkaları ve aşırı soğuk su-amonyak-metan mantosuyla eşsiz bir dış sistem laboratuvarıdır.",
+    desc: "Dünya çapının tam 3.98 katı büyüklüğünde, 97.8° eksen eğikliğiyle yörüngesinde adeta yuvarlanarak dönen buz devi. Dikey eksenli ince halkalara sahiptir.",
     highlights: "97.8° Eksen Eğikliği, Dikey İnce Halkalar, Miranda Dev Kanyonları • Uydu: 28",
-    moons: [{ name: "Titania", dist: 8.8, r: 0.26, speed: 0.48 }]
+    moons: [{ name: "Titania", dist: 39.0, r: 0.50, speed: 0.48 }]
   },
   {
     id: 8, key: "neptune", name: "Neptün", category: "Dış Buz Devi", colorDot: "#3b82f6",
     distKm: 4351000000, distLabel: "4.351 Milyar km", au: 30.1,
-    diameter: "49.244 km", gravity: "1.14G (11.15 m/s²)", temp: "-200°C Ortalama",
+    diameter: "49.244 km", earthScale: 3.86, gravity: "1.14G (11.15 m/s²)", temp: "-200°C Ortalama",
     dayLen: "16s 06dk", yearLen: "164.8 Dünya Yılı", lightDelay: "4 sa 02 dk",
-    deltaV: 51.5, orbitDaysBase: 210, radius3D: 3.9, tilt: 0.49, rotSpeed: 0.15, hasRings: false,
+    deltaV: 51.5, orbitDaysBase: 210, radius3D: 15.46, tilt: 0.49, rotSpeed: 0.15, hasRings: false,
     atmoGlow: [0.22, 0.56, 1.0, 0.85],
     atmo: "%80 H₂, %19 He, %1.5 CH₄ — 2.100 km/saat süpersonik fırtına rüzgarları",
-    desc: "Güneş Sistemi'nin en hızlı rüzgarlarına ev sahipliği yapan derin kobalt mavi buz devi. Ters yörüngeli dev uydusu Triton, Kuiper Kuşağı'ndan yakalanmış kriyovolkanik bir dünyadır.",
+    desc: "Dünya çapının 3.86 katı büyüklüğündeki derin kobalt mavi dış buz devi. 2.100 km/saat hızındaki süpersonik rüzgarları ve ters yörüngeli Triton uydusuyla öne çıkar.",
     highlights: "Büyük Karanlık Leke, Süpersonik Metan Bulutları, Triton Azot Gayzerleri",
-    moons: [{ name: "Triton", dist: 7.6, r: 0.30, speed: -0.52 }]
+    moons: [{ name: "Triton", dist: 28.0, r: 0.85, speed: -0.52 }]
   }
 ];
 
@@ -2515,6 +2523,7 @@ const soundEngine = {
 const state = {
   mode: "station",
   obsSubMode: "planet",
+  showEarthScaleRef: true,
   activeModule: "overview",
   selectedPlanetIdx: 4,
   selectedShipId: "ares",
@@ -2700,8 +2709,8 @@ function initWebGL() {
   meshes.plume      = createCylinderMesh(gl, 0.55, 0.02, 1.0, 18, true);
   meshes.dish       = createCylinderMesh(gl, 1.0, 0.12, 0.35, 22, true);
   meshes.box        = createBoxMesh(gl);
-  meshes.ringSaturn = createRingDiscMesh(gl, 5.5, 10.4, 88);
-  meshes.ringUranus = createRingDiscMesh(gl, 5.4, 7.4, 64);
+  meshes.ringSaturn = createRingDiscMesh(gl, 1.24, 2.35, 96);
+  meshes.ringUranus = createRingDiscMesh(gl, 1.50, 2.02, 72);
 
   // Interplanetary warp star streaks
   for (let i = 0; i < 80; i++) {
@@ -2878,7 +2887,7 @@ function drawPlanetSphere(planetId, center, radius, tilt, spinAngle, opts = {}) 
     const rMesh = planetId === 6 ? meshes.ringSaturn : meshes.ringUranus;
     bindMeshAttrs(progRing, rMesh);
     const ru = progRing.u;
-    let RM = mat4Mul(mat4Translate(center[0], center[1], center[2]), mat4RotZ(tilt));
+    let RM = mat4Mul(mat4Translate(center[0], center[1], center[2]), mat4Mul(mat4RotZ(tilt), mat4Scale(radius, radius, radius)));
     gl.uniformMatrix4fv(ru.uVP, false, curVP);
     gl.uniformMatrix4fv(ru.uM, false, RM);
     gl.uniform3fv(ru.uSunDir, curSunDir);
@@ -3084,13 +3093,13 @@ function drawSeleneStation(hideShipId = null) {
     drawStruct(meshes.box, mat4Mul(spM, mat4Mul(mat4Translate(3.88, 0, 0), mat4Scale(0.44, 0.48, 0.92))), tiLight, { highlight: hHab });
   }
 
-  /* ---------- MODULE 3: DEEP-SPACE QUANTUM OBSERVATORY (GOLD HEX MIRROR) ---------- */
+  /* ---------- MODULE 3: DEEP-SPACE QUANTUM OBSERVATORY (COMPACT PRECISION 18.4M MIRROR) ---------- */
   const hObs = hi("observatory");
-  drawStruct(meshes.box, mat4Mul(mat4Translate(1.85, 4.2, 0), mat4Scale(3.1, 0.26, 0.32)), tiDark, { highlight: hObs });
-  drawStruct(meshes.cyl, mat4Mul(mat4Translate(3.35, 4.45, 0), mat4Scale(0.42, 0.72, 0.42)), tiHull, { highlight: hObs });
+  drawStruct(meshes.box, mat4Mul(mat4Translate(1.45, 4.2, 0), mat4Scale(2.2, 0.18, 0.22)), tiDark, { highlight: hObs });
+  drawStruct(meshes.cyl, mat4Mul(mat4Translate(2.55, 4.38, 0), mat4Scale(0.28, 0.48, 0.28)), tiHull, { highlight: hObs });
   const obsAimYaw = state.mode === "observatory" ? (state.selectedPlanetIdx * 0.55 - 1.4) : Math.sin(state.time * 0.18) * 0.45;
   const obsAimPitch = state.mode === "observatory" ? 0.28 : 0.22;
-  let mObs = mat4Mul(mat4Translate(3.35, 4.92, 0), mat4Mul(mat4RotY(obsAimYaw), mat4RotX(-obsAimPitch)));
+  let mObs = mat4Mul(mat4Translate(2.55, 4.72, 0), mat4Mul(mat4RotY(obsAimYaw), mat4Mul(mat4RotX(-obsAimPitch), mat4Scale(0.56, 0.56, 0.56))));
   drawStruct(meshes.box, mat4Mul(mObs, mat4Mul(mat4Translate(0, -0.35, -0.45), mat4Scale(2.5, 0.08, 2.1))), goldCol, { pattern: 5, highlight: hObs });
   drawStruct(meshes.cylHex, mat4Mul(mObs, mat4Mul(mat4Translate(0, 0.28, -0.18), mat4Mul(mat4RotX(Math.PI/2), mat4Scale(1.12, 0.12, 1.12)))), tiDark, { highlight: hObs });
   const hexOffsets = [[0,0]];
@@ -3110,7 +3119,7 @@ function drawSeleneStation(hideShipId = null) {
   }
   drawStruct(meshes.cylHex, mat4Mul(mObs, mat4Mul(mat4Translate(0, 0.28, 1.42), mat4Mul(mat4RotX(Math.PI/2), mat4Scale(0.22, 0.14, 0.22)))), tiLight, { emissive: [0.22, 0.95, 1.4], highlight: hObs });
   if (state.mode === "observatory") {
-    drawFx(meshes.plume, mat4Mul(mObs, mat4Mul(mat4Translate(0, 0.28, 8.8), mat4Mul(mat4RotX(Math.PI/2), mat4Scale(0.18, 14.8, 0.18)))), [0.25, 0.95, 1.35], 0.42, 1);
+    drawFx(meshes.plume, mat4Mul(mObs, mat4Mul(mat4Translate(0, 0.28, 11.5), mat4Mul(mat4RotX(Math.PI/2), mat4Scale(0.18, 20.0, 0.18)))), [0.25, 0.95, 1.35], 0.42, 1);
   }
 
   /* ---------- MODULE 4: INTERPLANETARY HANGAR & ANIMATED LAUNCH BAY ---------- */
@@ -3212,8 +3221,12 @@ function drawSeleneStation(hideShipId = null) {
 /* ============================================================================
    10B. AEGIS QUANTUM SHIELD DOME, ALIEN INVASION FLEET & COMBAT SIMULATOR
    ============================================================================ */
+const EARTH_L1_POS          = [-44.0, -5.5, -72.0];
+const MOON_L1_POS           = [ 36.0, 11.5, -66.0];
+const EARTH_L1_RADIUS       = 34.0;
+const MOON_L1_RADIUS        = 9.27;  // Exact 1 : 3.67 true physical ratio to Earth (3,474 / 12,742 km)
 const STATION_SHIELD_RADIUS = 10.6;
-const EARTH_SHIELD_RADIUS   = 7.35;
+const EARTH_SHIELD_RADIUS   = 37.8;  // Planetary Aegis dome enveloping giant Earth
 const CIWS_TURRETS = [
   [ 1.75,  3.9,  1.75], [-1.75,  3.9,  1.75],
   [ 1.75, -2.6, -1.75], [-1.75, -2.6, -1.75]
@@ -3423,8 +3436,8 @@ function updateDefenseSimulation(dt) {
       e.dir = vec3Norm([aimTgt[0] - nx, aimTgt[1] - ny, aimTgt[2] - nz]);
       e.pos = [nx, ny, nz];
     } else {
-      // Mothership hovers majestically high between L1 & Earth
-      e.pos = [-4.2 + Math.sin(e.t * 0.22) * 2.2, 10.6 + Math.cos(e.t * 0.35) * 0.55, -13.2 + Math.cos(e.t * 0.18) * 1.4];
+      // Mothership hovers majestically high above the battle corridor between L1 & giant Earth
+      e.pos = [-12.5 + Math.sin(e.t * 0.22) * 3.0, 14.5 + Math.cos(e.t * 0.35) * 0.7, -21.5 + Math.cos(e.t * 0.18) * 1.8];
       e.dir = vec3Norm([EARTH_L1_POS[0] - e.pos[0], EARTH_L1_POS[1] - e.pos[1], EARTH_L1_POS[2] - e.pos[2]]);
 
       // Leviathan Super-Beam cycles: 4.5s firing, 2.5s charging
@@ -3433,7 +3446,7 @@ function updateDefenseSimulation(dt) {
         d.mothershipBeamActive = true;
         const start = [e.pos[0], e.pos[1] - 0.9, e.pos[2]];
         const toE = vec3Norm([EARTH_L1_POS[0] - start[0], EARTH_L1_POS[1] - start[1], EARTH_L1_POS[2] - start[2]]);
-        const hitR = (d.shieldsActive && d.earthShield > 1) ? EARTH_SHIELD_RADIUS : 6.2;
+        const hitR = (d.shieldsActive && d.earthShield > 1) ? EARTH_SHIELD_RADIUS : EARTH_L1_RADIUS;
         const end = [EARTH_L1_POS[0] - toE[0] * hitR, EARTH_L1_POS[1] - toE[1] * hitR, EARTH_L1_POS[2] - toE[2] * hitR];
         d.mothershipBeamStart = start;
         d.mothershipBeamEnd = end;
@@ -3461,10 +3474,11 @@ function updateDefenseSimulation(dt) {
       e.fireCd = e.type === "scout" ? (1.4 + Math.random() * 1.4) : (e.type === "frigate" ? (2.1 + Math.random() * 1.2) : 1.6);
       const tgtType = e.target || (Math.random() < 0.58 ? "earth" : "station");
       const tgtCenter = tgtType === "earth" ? EARTH_L1_POS : [0, 0.2, 0];
-      const jitter = [(Math.random()-0.5)*3.2, (Math.random()-0.5)*3.2, (Math.random()-0.5)*3.2];
+      const jAmt = tgtType === "earth" ? 16.0 : 3.2;
+      const jitter = [(Math.random()-0.5)*jAmt, (Math.random()-0.5)*jAmt, (Math.random()-0.5)*jAmt];
       const aim = [tgtCenter[0]+jitter[0], tgtCenter[1]+jitter[1], tgtCenter[2]+jitter[2]];
       const velDir = vec3Norm([aim[0]-e.pos[0], aim[1]-e.pos[1], aim[2]-e.pos[2]]);
-      const spd = e.type === "scout" ? 14.5 : 10.5;
+      const spd = e.type === "scout" ? 23.0 : 17.5;
       d.projectiles.push({
         pos: [...e.pos],
         vel: [velDir[0]*spd, velDir[1]*spd, velDir[2]*spd],
@@ -3491,7 +3505,7 @@ function updateDefenseSimulation(dt) {
     const dist = Math.hypot(p.pos[0] - center[0], p.pos[1] - center[1], p.pos[2] - center[2]);
     const shieldVal = isEarth ? d.earthShield : d.stationShield;
     const shieldRad = isEarth ? EARTH_SHIELD_RADIUS : STATION_SHIELD_RADIUS;
-    const bodyRad   = isEarth ? 6.25 : 4.2;
+    const bodyRad   = isEarth ? EARTH_L1_RADIUS : 4.2;
 
     if (d.shieldsActive && shieldVal > 0.5 && dist <= shieldRad) {
       let resist = 0.65;
@@ -3631,20 +3645,21 @@ function drawDefenseBattleAndShields() {
     drawFx(meshes.sphereMed, mat4Mul(mat4Translate(0, 0.2, 0), mat4Scale(w.r, w.r, w.r)), [0.22, 1.08, 1.48], w.alpha * 0.42, 2);
   }
 
-  // 6. Draw AEGIS Planetary Shield Relay Beam (SELENE-L1 Crown -> Earth Shield Dome)
+  // 6. Draw AEGIS Planetary Shield Relay Beam (SELENE-L1 Crown -> Giant Earth Shield Dome)
   if (d.shieldsActive && d.earthShield > 1) {
     const sc = getShieldRgb();
-    const relayAlpha = inDefView ? 0.52 : 0.16;
+    const relayAlpha = inDefView ? 0.56 : 0.16;
+    const dirToL1 = vec3Norm([-EARTH_L1_POS[0], 7.15 - EARTH_L1_POS[1], -EARTH_L1_POS[2]]);
     const relayEnd = [
-      EARTH_L1_POS[0] + 3.1,
-      EARTH_L1_POS[1] + 0.5,
-      EARTH_L1_POS[2] + 6.4
+      EARTH_L1_POS[0] + dirToL1[0] * EARTH_SHIELD_RADIUS,
+      EARTH_L1_POS[1] + dirToL1[1] * EARTH_SHIELD_RADIUS,
+      EARTH_L1_POS[2] + dirToL1[2] * EARTH_SHIELD_RADIUS
     ];
-    drawBeamBetween([0, 7.15, 0], relayEnd, inDefView ? 0.16 : 0.07, sc, relayAlpha, 1);
+    drawBeamBetween([0, 7.15, 0], relayEnd, inDefView ? 0.24 : 0.08, sc, relayAlpha, 1);
 
-    // Earth Planetary Hexagonal Aegis Shield Dome
-    const earthInt = (inDefView ? 0.78 : 0.28) + d.overchargeFlash * 0.45;
-    drawShieldDome(EARTH_L1_POS, EARTH_SHIELD_RADIUS, d.earthShield / 100, earthInt, 8.5, d.earthImpacts);
+    // Earth Planetary Hexagonal Aegis Shield Dome (fine 15.5 hex lattice over giant Earth)
+    const earthInt = (inDefView ? 0.78 : 0.24) + d.overchargeFlash * 0.45;
+    drawShieldDome(EARTH_L1_POS, EARTH_SHIELD_RADIUS, d.earthShield / 100, earthInt, 15.5, d.earthImpacts);
   }
 
   // 7. Draw SELENE-L1 Station Hexagonal Aegis Shield Dome
@@ -3657,9 +3672,27 @@ function drawDefenseBattleAndShields() {
 /* ============================================================================
    11. MULTI-PASS CINEMA PIPELINE (SCENE -> HDR BLOOM -> ACES COMPOSITE)
    ============================================================================ */
-const EARTH_L1_POS = [-11.5, -1.5, -24.0];
-const MOON_L1_POS  = [  9.6,  3.7, -21.0];
 let lastTs = performance.now();
+
+// Precomputed 3D X-positions for the 9-Planet True Astronomical Scale Lineup (largest -> smallest)
+const SCALE_LINEUP_ORDER = [5, 6, 7, 8, 2, 1, 4, 0, 3]; // Jupiter, Saturn, Uranus, Neptune, Earth, Venus, Mars, Mercury, Moon
+const SCALE_LINEUP_POS = (() => {
+  const out = {};
+  let cursor = -148;
+  for (const idx of SCALE_LINEUP_ORDER) {
+    const p = PLANETS[idx];
+    const halfSpan = p.hasRings ? p.ringOuter * 0.88 : p.radius3D;
+    cursor += halfSpan;
+    out[idx] = [cursor, 0, 0];
+    cursor += halfSpan + (p.radius3D > 10 ? 12 : 6.5);
+  }
+  // Center lineup horizontally around x = 0
+  const minX = out[SCALE_LINEUP_ORDER[0]][0];
+  const maxX = out[SCALE_LINEUP_ORDER[SCALE_LINEUP_ORDER.length - 1]][0];
+  const shift = (minX + maxX) * 0.5;
+  for (const idx of SCALE_LINEUP_ORDER) out[idx][0] -= shift;
+  return out;
+})();
 
 function drawFullscreenQuad(prog) {
   gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
@@ -3679,7 +3712,7 @@ function renderFrame(ts) {
 
   const aspect = canvas.width / Math.max(canvas.height, 1);
   const fov = 42 * Math.PI / 180;
-  const proj = mat4Perspective(fov, aspect, 0.08, 1200.0);
+  const proj = mat4Perspective(fov, aspect, 0.12, 4500.0);
 
   const cp = Math.cos(state.camPitch), sp = Math.sin(state.camPitch);
   const cy = Math.cos(state.camYaw), sy = Math.sin(state.camYaw);
@@ -3713,6 +3746,8 @@ function renderFrame(ts) {
   const f = state.flight;
   if (state.mode === "observatory" && state.obsSubMode === "planet") {
     renderObservatoryPlanetScene();
+  } else if (state.mode === "observatory" && state.obsSubMode === "scale") {
+    renderTrueScaleLineupScene();
   } else if (state.mode === "fleet" && f.phase === "cruise") {
     renderInterplanetaryCruiseScene(false);
   } else if (state.mode === "fleet" && f.phase === "orbit") {
@@ -3811,8 +3846,9 @@ function drawSkybox(eye, target, aspect, tanHalfFov) {
 }
 
 function renderCislunarStationScene() {
-  drawPlanetSphere(2, EARTH_L1_POS, 6.2, 0.41, state.time * 0.030, { filterMode: 0 });
-  drawPlanetSphere(3, MOON_L1_POS,  2.75, 0.11, state.time * 0.015 + 1.2, { filterMode: 0 });
+  // Monumental Earth (R = 34.0) & True 1:3.67 Ratio Moon (R = 9.27) towering behind SELENE-L1!
+  drawPlanetSphere(2, EARTH_L1_POS, EARTH_L1_RADIUS, 0.41, state.time * 0.024, { filterMode: 0 });
+  drawPlanetSphere(3, MOON_L1_POS,  MOON_L1_RADIUS,  0.11, state.time * 0.015 + 1.2, { filterMode: 0 });
 
   const f = state.flight;
   const hideShip = (state.mode === "fleet" && f.phase === "undocking") ? f.shipId : null;
@@ -3838,21 +3874,47 @@ function renderObservatoryPlanetScene() {
   });
   for (let i = 0; i < pl.moons.length; i++) {
     const m = pl.moons[i], ang = state.time * m.speed * 0.45 + i * 2.1;
-    drawPlanetSphere(9, [Math.cos(ang)*m.dist, Math.sin(ang*1.3)*0.35, Math.sin(ang)*m.dist], m.r, 0.1, state.time*0.3, { filterMode: state.filterMode, lowRes: true });
+    drawPlanetSphere(9, [Math.cos(ang)*m.dist, Math.sin(ang*1.3)*(pl.radius3D*0.08), Math.sin(ang)*m.dist], m.r, 0.1, state.time*0.3, { filterMode: state.filterMode, lowRes: true });
+  }
+  // True 1:1 Reference Earth floating beside the inspected planet for instant real-scale perspective!
+  if (state.showEarthScaleRef && pl.id !== 2) {
+    const earthRefX = (pl.hasRings ? pl.ringOuter * 0.92 : pl.radius3D) + 7.5;
+    drawPlanetSphere(2, [earthRefX, -pl.radius3D * 0.12, 0], 4.00, 0.41, state.time * 0.08, { filterMode: 0, lowRes: true });
+  }
+}
+
+function renderTrueScaleLineupScene() {
+  // Renders ALL 9 Solar System bodies lined up side-by-side at EXACT TRUE RELATIVE DIAMETERS!
+  for (const idx of SCALE_LINEUP_ORDER) {
+    const p = PLANETS[idx];
+    const pos = SCALE_LINEUP_POS[idx];
+    drawPlanetSphere(p.id, pos, p.radius3D, p.tilt, state.time * p.rotSpeed, {
+      filterMode: state.filterMode,
+      hasRings: p.hasRings,
+      ringInner: p.ringInner,
+      ringOuter: p.ringOuter,
+      lowRes: idx !== state.selectedPlanetIdx
+    });
   }
 }
 
 function renderInterplanetaryCruiseScene(isReturn = false) {
   const f = state.flight, pl = PLANETS[f.targetIdx], prog = f.progress;
   if (!isReturn) {
-    const distAhead = 95 - prog * 76, rScale = pl.radius3D * (0.45 + prog * 1.15);
-    drawPlanetSphere(pl.id, [4.5, 1.2, distAhead], rScale, pl.tilt, state.time * pl.rotSpeed, {
+    // Scale approach distance cleanly by real planet radius so gas giants never clip the ship!
+    const baseR = pl.radius3D;
+    const minDist = baseR * 2.6 + 18.0;
+    const maxDist = baseR * 7.5 + 85.0;
+    const distAhead = maxDist - prog * (maxDist - minDist);
+    const rScale = baseR * (0.55 + prog * 0.45);
+    drawPlanetSphere(pl.id, [baseR * 0.55 + 3.5, baseR * 0.15 + 1.0, distAhead], rScale, pl.tilt, state.time * pl.rotSpeed, {
       hasRings: pl.hasRings, ringInner: pl.ringInner*(rScale/pl.radius3D), ringOuter: pl.ringOuter*(rScale/pl.radius3D), lowRes: prog < 0.6
     });
   } else {
-    const distAhead = 95 - prog * 72;
-    drawPlanetSphere(2, [-14, -3, distAhead + 18], 10.5, 0.41, state.time*0.04, { lowRes: true });
-    drawPlanetSphere(3, [12, 3, distAhead + 10], 3.4, 0.11, state.time*0.02, { lowRes: true });
+    const distAhead = 140 - prog * 78;
+    // True 3.67 : 1 Earth vs Moon scale on return approach!
+    drawPlanetSphere(2, [-26, -4, distAhead + 36], 22.0, 0.41, state.time*0.04, { lowRes: true });
+    drawPlanetSphere(3, [22, 6, distAhead + 22], 6.0, 0.11, state.time*0.02, { lowRes: true });
   }
   const vibX = Math.sin(state.time*26)*0.016, vibY = Math.cos(state.time*21)*0.016;
   drawSpacecraft(f.shipId, mat4Mul(mat4Translate(vibX, vibY, 0), mat4Scale(1.15,1.15,1.15)), 1.0, 0.0, 0.0);
@@ -3866,19 +3928,26 @@ function renderInterplanetaryCruiseScene(isReturn = false) {
 
 function renderTargetOrbitScene() {
   const f = state.flight, pl = PLANETS[f.targetIdx];
-  const pCenter = [-5.8, -1.6, -6.5], pScale = pl.radius3D * 1.65;
+  // True physical planet radius in orbit — gas giants fill the entire sky behind the spacecraft!
+  const pScale = pl.radius3D * 1.35;
+  const clearance = pScale + 4.8;
+  const pCenter = [-clearance * 0.62, -pScale * 0.24 - 0.8, -clearance * 0.78];
   drawPlanetSphere(pl.id, pCenter, pScale, pl.tilt, state.time * pl.rotSpeed, {
-    hasRings: pl.hasRings, ringInner: pl.ringInner*1.65, ringOuter: pl.ringOuter*1.65, scanPulse: f.scanning ? f.scanPulse : 0.0
+    hasRings: pl.hasRings, ringInner: pl.ringInner*1.35, ringOuter: pl.ringOuter*1.35, scanPulse: f.scanning ? f.scanPulse : 0.0
   });
   for (let i = 0; i < pl.moons.length; i++) {
     const m = pl.moons[i], ang = state.time * m.speed * 0.35 + i * 1.8;
-    drawPlanetSphere(9, [pCenter[0]+Math.cos(ang)*m.dist*1.6, pCenter[1]+0.6, pCenter[2]+Math.sin(ang)*m.dist*1.6], m.r*1.3, 0.1, state.time*0.2, { lowRes: true });
+    drawPlanetSphere(9, [pCenter[0]+Math.cos(ang)*m.dist*1.35, pCenter[1]+0.6, pCenter[2]+Math.sin(ang)*m.dist*1.35], m.r*1.35, 0.1, state.time*0.2, { lowRes: true });
   }
   const bobY = Math.sin(state.time * 0.9) * 0.12;
   let sm = mat4Mul(mat4Translate(1.6, 0.6 + bobY, 1.4), mat4Mul(mat4RotY(-0.68 + Math.sin(state.time*0.25)*0.06), mat4Mul(mat4RotZ(0.14), mat4Scale(1.05,1.05,1.05))));
   drawSpacecraft(f.shipId, sm, 0.18, 0.0, f.scanning ? 1.0 : 0.0);
   for (const pr of f.probes) {
-    const px = 1.6+(pCenter[0]-1.6)*pr.t*0.72, py = 0.4+(pCenter[1]-0.4)*pr.t*0.72, pz = 1.4+(pCenter[2]-1.4)*pr.t*0.72;
+    const toPlanet = vec3Norm([pCenter[0] - 1.6, pCenter[1] - 0.4, pCenter[2] - 1.4]);
+    const dropDist = Math.max(2.5, Math.hypot(pCenter[0]-1.6, pCenter[1]-0.4, pCenter[2]-1.4) - pScale);
+    const px = 1.6 + toPlanet[0] * dropDist * pr.t;
+    const py = 0.4 + toPlanet[1] * dropDist * pr.t;
+    const pz = 1.4 + toPlanet[2] * dropDist * pr.t;
     drawStruct(meshes.cone, mat4Mul(mat4Translate(px,py,pz), mat4Scale(0.18,0.18,0.18)), [0.95,0.80,0.32], { emissive: [1.3,0.62,0.18], pattern: 7 });
     drawFx(meshes.sphereLow, mat4Mul(mat4Translate(px,py,pz), mat4Scale(0.36,0.36,0.36)), [1.2,0.72,0.22], 0.65, 2);
   }
@@ -3912,10 +3981,11 @@ function render2DOverlay(vp) {
       hudCtx.setLineDash([]);
       const lbl = state.mode === "defense"
         ? (state.defense.shieldsActive ? `DÜNYA KALKANI • %${state.defense.earthShield.toFixed(0)} GÜVENLİ` : "DÜNYA • KALKAN KAPALI!")
-        : "DÜNYA • 326.400 km";
+        : "DÜNYA • 12.742 km (1.00×)";
       hudCtx.font = "600 11px ui-monospace, monospace";
       const tw = hudCtx.measureText(lbl).width + 14;
-      const lx = pEarth.x - tw * 0.5, ly = pEarth.y - 112;
+      const lx = Math.max(332, Math.min(w - tw - 352, pEarth.x - tw * 0.5));
+      const ly = Math.max(92, Math.min(h - 70, pEarth.y - 140));
       hudCtx.fillStyle = state.defense.shieldsActive ? "rgba(4, 14, 26, 0.84)" : "rgba(42, 8, 12, 0.86)";
       hudCtx.strokeStyle = state.defense.shieldsActive ? "rgba(34, 211, 238, 0.55)" : "rgba(248, 113, 113, 0.72)";
       hudCtx.fillRect(lx, ly - 13, tw, 20);
@@ -3930,10 +4000,11 @@ function render2DOverlay(vp) {
       hudCtx.setLineDash([5, 6]); hudCtx.lineWidth = 1;
       hudCtx.beginPath(); hudCtx.moveTo(pL1.x, pL1.y); hudCtx.lineTo(pMoon.x, pMoon.y); hudCtx.stroke();
       hudCtx.setLineDash([]);
-      const lbl = "AY • 58.000 km";
+      const lbl = "AY • 3.474 km (0.27×)";
       hudCtx.font = "600 11px ui-monospace, monospace";
       const tw = hudCtx.measureText(lbl).width + 14;
-      const lx = pMoon.x - tw * 0.5, ly = pMoon.y - 62;
+      const lx = Math.max(332, Math.min(w - tw - 352, pMoon.x - tw * 0.5));
+      const ly = Math.max(92, Math.min(h - 70, pMoon.y - 72));
       hudCtx.fillStyle = "rgba(18, 13, 5, 0.80)";
       hudCtx.strokeStyle = "rgba(245, 158, 11, 0.45)";
       hudCtx.fillRect(lx, ly - 13, tw, 20);
@@ -3981,6 +4052,7 @@ function render2DOverlay(vp) {
   }
 
   if (state.mode === "observatory" && state.obsSubMode === "planet") {
+    const pl = PLANETS[state.selectedPlanetIdx];
     const cx = w*0.5, cy = h*0.5, rad = Math.min(w, h)*0.29;
     hudCtx.save();
     hudCtx.strokeStyle = "rgba(56, 189, 248, 0.22)"; hudCtx.lineWidth = 1;
@@ -3991,6 +4063,46 @@ function render2DOverlay(vp) {
     hudCtx.moveTo(cx-rad-10, cy); hudCtx.lineTo(cx-rad+14, cy);
     hudCtx.moveTo(cx+rad-14, cy); hudCtx.lineTo(cx+rad+10, cy);
     hudCtx.stroke();
+    // 1:1 Reference Earth badge beside inspected planet
+    if (state.showEarthScaleRef && pl.id !== 2) {
+      const earthRefX = (pl.hasRings ? pl.ringOuter * 0.92 : pl.radius3D) + 7.5;
+      const pRef = projectPoint3D([earthRefX, -pl.radius3D * 0.12 - 4.8, 0], vp, w, h);
+      if (pRef && pRef.x > 40 && pRef.x < w - 40 && pRef.y > 70 && pRef.y < h - 55) {
+        const txt = "DÜNYA (1:1 ÖLÇEK REF)";
+        hudCtx.font = "600 10px ui-monospace, monospace";
+        const tw = hudCtx.measureText(txt).width + 12;
+        hudCtx.fillStyle = "rgba(4, 14, 28, 0.84)";
+        hudCtx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+        hudCtx.fillRect(pRef.x - tw * 0.5, pRef.y, tw, 18);
+        hudCtx.strokeRect(pRef.x - tw * 0.5, pRef.y, tw, 18);
+        hudCtx.fillStyle = "#7dd3fc";
+        hudCtx.fillText(txt, pRef.x - tw * 0.5 + 6, pRef.y + 12.5);
+      }
+    }
+    hudCtx.restore();
+  }
+
+  // 9-Planet True Astronomical Scale Lineup Labels
+  if (state.mode === "observatory" && state.obsSubMode === "scale") {
+    hudCtx.save();
+    hudCtx.font = "600 10px ui-monospace, monospace";
+    for (let k = 0; k < SCALE_LINEUP_ORDER.length; k++) {
+      const idx = SCALE_LINEUP_ORDER[k];
+      const p = PLANETS[idx];
+      const pos = SCALE_LINEUP_POS[idx];
+      const yOff = -(Math.max(p.radius3D, 6) + (k % 2 === 0 ? 7 : 18));
+      const pt = projectPoint3D([pos[0], yOff, 0], vp, w, h);
+      if (!pt || pt.x < 30 || pt.x > w - 30 || pt.y < 65 || pt.y > h - 50) continue;
+      const isSel = idx === state.selectedPlanetIdx;
+      const lbl = `${p.name.toUpperCase()} (${p.earthScale.toFixed(2)}×)`;
+      const tw = hudCtx.measureText(lbl).width + 10;
+      hudCtx.fillStyle = isSel ? "rgba(14, 52, 82, 0.90)" : "rgba(4, 10, 22, 0.82)";
+      hudCtx.strokeStyle = isSel ? "#38bdf8" : "rgba(148, 184, 224, 0.35)";
+      hudCtx.fillRect(pt.x - tw * 0.5, pt.y - 9, tw, 17);
+      hudCtx.strokeRect(pt.x - tw * 0.5, pt.y - 9, tw, 17);
+      hudCtx.fillStyle = isSel ? "#f0f9ff" : "#cbd5e1";
+      hudCtx.fillText(lbl, pt.x - tw * 0.5 + 5, pt.y + 3);
+    }
     hudCtx.restore();
   }
 
@@ -4024,12 +4136,12 @@ function render2DOverlay(vp) {
    13. CINEMATIC DIRECTOR CAMERA & FLIGHT SIMULATION
    ============================================================================ */
 const CINEMA_SHOTS = [
-  { target: [0, 0.4, 0],     dist: 22.5, yaw: 0.08,  pitch: 0.16, caption: "SELENE-L1 Cislunar Uzay Üssü — Dünya ve Ay Arasındaki Denge Kapısı" },
-  { target: [-3.5, 1.0, -7], dist: 29.5, yaw: 0.32,  pitch: 0.15, caption: "AEGIS-L1 Kuantum Gezegen Kalkanı — Dünya Yörünge Savunma Ağı" },
-  { target: [0, 1.8, 0],     dist: 10.8, yaw: 0.48,  pitch: 0.34, caption: "0.85G Alpha Yaşam Halkası — Biyosfer Seraları & Maglev Asansörleri" },
-  { target: [3.2, 4.5, 0.2], dist: 6.8,  yaw: 0.85,  pitch: 0.22, caption: "19 Segmentli Altın Berilyum Kuantum Gözlemevi — Derin Uzay Kilidi" },
-  { target: [0, -3.7, 1.2],  dist: 8.6,  yaw: -0.35, pitch: 0.12, caption: "Gezegenlerarası Hangar & Sıfır-G Elektromanyetik Fırlatma Rıhtımı" },
-  { target: [0, -6.2, 0],    dist: 9.8,  yaw: -0.62, pitch: 0.18, caption: "480 MW Helyum-3 Tokamak Füzyon Çekirdeği & Sıvı-Tuz Radyatörleri" }
+  { target: [0, 0.4, 0],       dist: 22.5, yaw: 0.08,  pitch: 0.16, caption: "SELENE-L1 Cislunar Uzay Üssü — Dev Dünya ve Gerçek Ölçekli Ay Arasında" },
+  { target: [-11.5, 1.5, -18], dist: 48.0, yaw: 0.42,  pitch: 0.14, caption: "AEGIS-L1 Kuantum Gezegen Kalkanı — Dünya Yörünge Savunma Ağı" },
+  { target: [0, 1.8, 0],       dist: 10.8, yaw: 0.48,  pitch: 0.34, caption: "0.85G Alpha Yaşam Halkası — Biyosfer Seraları & Maglev Asansörleri" },
+  { target: [2.4, 4.5, 0.2],   dist: 5.8,  yaw: 0.85,  pitch: 0.22, caption: "18.4m Altın Berilyum Kuantum Gözlemevi — Derin Uzay Kilidi" },
+  { target: [0, -3.7, 1.2],    dist: 8.6,  yaw: -0.35, pitch: 0.12, caption: "Gezegenlerarası Hangar & Sıfır-G Elektromanyetik Fırlatma Rıhtımı" },
+  { target: [0, -6.2, 0],      dist: 9.8,  yaw: -0.62, pitch: 0.18, caption: "480 MW Helyum-3 Tokamak Füzyon Çekirdeği & Sıvı-Tuz Radyatörleri" }
 ];
 
 function updateCamera(dt) {
@@ -4047,7 +4159,9 @@ function updateCamera(dt) {
     if (state.mode === "station" && state.activeModule === "overview" && !state.userHasDragged) {
       state.tgtYaw = 0.08 + Math.sin(state.time * 0.20) * 0.18;
     } else if (state.mode === "defense" && !state.userHasDragged) {
-      state.tgtYaw = 0.30 + Math.sin(state.time * 0.16) * 0.16;
+      state.tgtYaw = 0.42 + Math.sin(state.time * 0.15) * 0.14;
+    } else if (state.mode === "observatory" && state.obsSubMode === "scale" && !state.userHasDragged) {
+      state.tgtYaw = Math.sin(state.time * 0.12) * 0.16;
     } else {
       const rate = (state.mode === "observatory" && state.obsSubMode === "planet") ? 0.075 : 0.055;
       state.tgtYaw += dt * rate;
@@ -4149,8 +4263,10 @@ function initControls() {
   canvas.addEventListener("pointercancel", () => { isDragging = false; });
   canvas.addEventListener("wheel", (e) => {
     e.preventDefault();
-    const minD = (state.mode === "observatory" && state.obsSubMode === "planet") ? 5.8 : 4.6;
-    state.tgtDist = Math.max(minD, Math.min(68.0, state.tgtDist * (1 + e.deltaY * 0.0011)));
+    const pl = PLANETS[state.selectedPlanetIdx];
+    const minD = (state.mode === "observatory" && state.obsSubMode === "planet") ? Math.max(3.5, pl.radius3D * 1.45) : (state.mode === "observatory" && state.obsSubMode === "scale" ? 35.0 : 4.6);
+    const maxD = state.mode === "observatory" ? (state.obsSubMode === "scale" ? 720.0 : Math.max(120.0, (pl.hasRings ? pl.ringOuter : pl.radius3D) * 7.5)) : 140.0;
+    state.tgtDist = Math.max(minD, Math.min(maxD, state.tgtDist * (1 + e.deltaY * 0.0011)));
   }, { passive: false });
   canvas.addEventListener("touchstart", (e) => {
     if (e.touches.length === 2) lastPinch = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
@@ -4158,7 +4274,8 @@ function initControls() {
   canvas.addEventListener("touchmove", (e) => {
     if (e.touches.length === 2) {
       const d = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
-      if (lastPinch > 0) state.tgtDist = Math.max(4.6, Math.min(68.0, state.tgtDist * (lastPinch / Math.max(d, 10))));
+      const maxD = state.mode === "observatory" ? 720.0 : 140.0;
+      if (lastPinch > 0) state.tgtDist = Math.max(4.6, Math.min(maxD, state.tgtDist * (lastPinch / Math.max(d, 10))));
       lastPinch = d;
     }
   }, { passive: true });
@@ -4283,18 +4400,15 @@ function setMode(mode) {
     hint.textContent = "Canlı EML-1 yörünge trafiği • AEGIS Kalkan Ağı & HDR Filmic Bloom Aktif";
   } else if (mode === "defense") {
     state.userHasDragged = false;
-    state.tgtTarget = [-4.2, 0.8, -8.8];
-    state.tgtDist = 30.5;
-    state.tgtYaw = 0.30;
-    state.tgtPitch = 0.16;
+    state.tgtTarget = [-11.5, 1.5, -18.0];
+    state.tgtDist = 48.0;
+    state.tgtYaw = 0.42;
+    state.tgtPitch = 0.14;
     updateDefenseUI();
-    hint.textContent = "AEGIS-L1 Gezegen Savunma Simülatörü • Bir saldırı senaryosu başlatın veya kalkan gücünü yönetin";
+    hint.textContent = "AEGIS-L1 Gezegen Savunma Simülatörü • Dev Dünya kalkanını uzaylı istilasına karşı yönetin";
   } else if (mode === "observatory") {
-    if (state.obsSubMode === "planet") {
-      const pl = PLANETS[state.selectedPlanetIdx];
-      state.tgtTarget = [0,0,0]; state.tgtDist = pl.hasRings ? 18.5 : pl.radius3D * 3.2; state.tgtPitch = 0.18;
-    } else focusModule("observatory", false);
-    hint.textContent = "SELENE-L1 18.4m Kuantum Gözlemevi • Tüm gezegenleri 4 spektral bantta inceleyin";
+    setObsSubMode(state.obsSubMode);
+    hint.textContent = "SELENE-L1 Kuantum Gözlemevi • Tüm gezegenler gerçek astronomik ölçeğinde (Dünya 1:1 referanslı)";
   } else {
     if (state.flight.phase === "docked") {
       state.tgtTarget = [0, -3.7, 1.0]; state.tgtDist = 9.2; state.tgtYaw = 0.42; state.tgtPitch = 0.16;
@@ -4323,10 +4437,10 @@ function startDefenseScenario(scenarioId) {
   d.mothershipBeamActive = false;
   d.victoryBannerTimer = 0;
 
-  // Spawn Valkor Scout Interceptors
+  // Spawn Valkor Scout Interceptors along the giant Earth <-> SELENE-L1 battle corridor
   for (let i = 0; i < sc.waves.scouts; i++) {
     const tgt = i % 2 === 0 ? "earth" : "station";
-    const center = tgt === "earth" ? [EARTH_L1_POS[0] + 4, EARTH_L1_POS[1] + 4, EARTH_L1_POS[2] + 9] : [0, 3.5, -2];
+    const center = tgt === "earth" ? [-15.0, 5.0, -24.0] : [0, 3.8, -3.5];
     const phase = (i / Math.max(1, sc.waves.scouts)) * Math.PI * 2;
     d.enemies.push({
       uid: enemyUidSeq++,
@@ -4335,9 +4449,9 @@ function startDefenseScenario(scenarioId) {
       hp: 45, maxHp: 45,
       target: tgt,
       orbitCenter: center,
-      rx: 8.5 + (i % 3) * 2.4,
-      ry: 3.4 + (i % 2) * 1.8,
-      rz: 7.5 + (i % 3) * 2.2,
+      rx: 10.0 + (i % 3) * 2.6,
+      ry: 3.8 + (i % 2) * 2.0,
+      rz: 8.5 + (i % 3) * 2.4,
       speed: 0.48 + (i % 3) * 0.12,
       phase, t: 0,
       pos: [center[0] + Math.cos(phase) * 12, center[1] + 5, center[2] + Math.sin(phase) * 12],
@@ -4349,7 +4463,7 @@ function startDefenseScenario(scenarioId) {
   // Spawn Xeno Plasma Frigates
   for (let i = 0; i < sc.waves.frigates; i++) {
     const phase = i * 2.1 + 0.4;
-    const center = [-5.5, 4.5 + i * 1.4, -12.5];
+    const center = [-11.5, 5.5 + i * 1.6, -19.0];
     d.enemies.push({
       uid: enemyUidSeq++,
       type: "frigate",
@@ -4357,18 +4471,18 @@ function startDefenseScenario(scenarioId) {
       hp: 190, maxHp: 190,
       target: i % 2 === 0 ? "earth" : "station",
       orbitCenter: center,
-      rx: 10.5 + i * 2.2,
-      ry: 2.2,
-      rz: 8.5 + i * 1.6,
+      rx: 12.0 + i * 2.4,
+      ry: 2.6,
+      rz: 9.5 + i * 1.8,
       speed: 0.22 + i * 0.04,
       phase, t: 0,
-      pos: [center[0] + Math.cos(phase) * 11, center[1] + 2, center[2] + Math.sin(phase) * 9],
+      pos: [center[0] + Math.cos(phase) * 12, center[1] + 2, center[2] + Math.sin(phase) * 10],
       dir: [-1, 0, -1],
       fireCd: 1.2 + i * 0.5
     });
   }
 
-  // Spawn Leviathan Alien Mothership
+  // Spawn Leviathan Alien Mothership high above the Earth-L1 corridor
   if (sc.waves.mothership) {
     d.enemies.push({
       uid: enemyUidSeq++,
@@ -4376,20 +4490,20 @@ function startDefenseScenario(scenarioId) {
       label: "LEVIATHAN ANA GEMİ",
       hp: 620, maxHp: 620,
       target: "earth",
-      orbitCenter: [-4.2, 10.6, -13.2],
+      orbitCenter: [-12.5, 14.5, -21.5],
       phase: 0, t: 1.8,
-      pos: [-4.2, 10.6, -13.2],
+      pos: [-12.5, 14.5, -21.5],
       dir: [0, -1, 0],
       fireCd: 1.1,
       beamTick: 0
     });
   }
 
-  // Dramatic battle camera framing showing Earth Shield, SELENE-L1 & Invasion Fleet
+  // Dramatic battle camera framing showing giant Earth Shield, SELENE-L1 & Invasion Fleet
   state.userHasDragged = false;
-  state.tgtTarget = [-4.8, 2.0, -10.5];
-  state.tgtDist = sc.waves.mothership ? 35.5 : 31.5;
-  state.tgtYaw = 0.34;
+  state.tgtTarget = [-11.5, 2.2, -18.5];
+  state.tgtDist = sc.waves.mothership ? 52.0 : 46.0;
+  state.tgtYaw = 0.42;
   state.tgtPitch = 0.14;
 
   soundEngine.playAlert();
@@ -4626,25 +4740,25 @@ function drawDefenseRadarSvg() {
   const svg = document.getElementById("defenseRadarSvg");
   if (!svg) return;
   const d = state.defense;
-  // Map world (x, z) onto 280x132 tactical radar: Earth on left, SELENE-L1 center-right, Moon right
-  const toRx = (x) => 152 + x * 4.2;
-  const toRy = (z) => 92 + z * 2.1;
+  // Map world (x, z) onto 280x132 tactical radar: Giant Earth left, SELENE-L1 center-right, Moon far-right
+  const toRx = (x) => 166 + x * 2.15;
+  const toRy = (z) => 104 + z * 0.92;
   const ex = toRx(EARTH_L1_POS[0]), ey = toRy(EARTH_L1_POS[2]);
   const mx = toRx(MOON_L1_POS[0]),  my = toRy(MOON_L1_POS[2]);
   const sx = toRx(0), sy = toRy(0);
 
   let out = `
     <circle cx="${sx}" cy="${sy}" r="54" fill="none" stroke="rgba(56,189,248,0.12)" stroke-dasharray="3 3"/>
-    <circle cx="${sx}" cy="${sy}" r="28" fill="none" stroke="rgba(56,189,248,0.16)" stroke-dasharray="2 3"/>
+    <circle cx="${sx}" cy="${sy}" r="26" fill="none" stroke="rgba(56,189,248,0.16)" stroke-dasharray="2 3"/>
     ${d.shieldsActive ? `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="rgba(34,211,238,0.55)" stroke-width="1.6" stroke-dasharray="4 3"/>` : ""}
-    <circle cx="${ex}" cy="${ey}" r="18" fill="${d.shieldsActive ? 'rgba(34,211,238,0.16)' : 'none'}" stroke="${d.shieldsActive ? '#22d3ee' : '#f87171'}" stroke-width="1.4" stroke-dasharray="3 2"/>
-    <circle cx="${ex}" cy="${ey}" r="11" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1"/>
-    <text x="${ex}" y="${ey + 27}" fill="#93c5fd" font-size="8.5" text-anchor="middle" font-family="monospace">DÜNYA</text>
-    <circle cx="${sx}" cy="${sy}" r="12" fill="${d.shieldsActive ? 'rgba(6,182,212,0.18)' : 'none'}" stroke="${d.shieldsActive ? '#38bdf8' : '#f87171'}" stroke-width="1.2"/>
-    <circle cx="${sx}" cy="${sy}" r="3.2" fill="#f8fafc"/>
-    <text x="${sx}" y="${sy + 21}" fill="#67e8f9" font-size="8.5" text-anchor="middle" font-family="monospace">SELENE-L1</text>
-    <circle cx="${mx}" cy="${my}" r="5.5" fill="#94a3b8" stroke="#e2e8f0" stroke-width="0.8"/>
-    <text x="${mx}" y="${my + 15}" fill="#cbd5e1" font-size="8" text-anchor="middle" font-family="monospace">AY</text>`;
+    <circle cx="${ex}" cy="${ey}" r="24" fill="${d.shieldsActive ? 'rgba(34,211,238,0.16)' : 'none'}" stroke="${d.shieldsActive ? '#22d3ee' : '#f87171'}" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <circle cx="${ex}" cy="${ey}" r="18" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1"/>
+    <text x="${ex}" y="${ey + 33}" fill="#93c5fd" font-size="8.5" text-anchor="middle" font-family="monospace">DÜNYA</text>
+    <circle cx="${sx}" cy="${sy}" r="10" fill="${d.shieldsActive ? 'rgba(6,182,212,0.18)' : 'none'}" stroke="${d.shieldsActive ? '#38bdf8' : '#f87171'}" stroke-width="1.2"/>
+    <circle cx="${sx}" cy="${sy}" r="3.0" fill="#f8fafc"/>
+    <text x="${sx}" y="${sy + 20}" fill="#67e8f9" font-size="8.5" text-anchor="middle" font-family="monospace">SELENE-L1</text>
+    <circle cx="${mx}" cy="${my}" r="5.0" fill="#94a3b8" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="${mx}" y="${my + 14}" fill="#cbd5e1" font-size="8" text-anchor="middle" font-family="monospace">AY</text>`;
 
   // Plot active alien hostiles as red/violet blips
   for (const e of d.enemies) {
@@ -4683,27 +4797,58 @@ function selectPlanet(idx, moveCam = true) {
   state.selectedPlanetIdx = idx;
   const p = PLANETS[idx];
   PLANETS.forEach((_, i) => { const b = document.getElementById("plbtn-" + i); if (b) b.classList.toggle("active", i === idx); });
-  document.getElementById("obsCategory").textContent = p.category;
+  document.getElementById("obsCategory").textContent = `${p.category} • ${p.earthScale.toFixed(2)}× DÜNYA`;
   document.getElementById("obsName").textContent = p.name;
   document.getElementById("obsLightDelay").textContent = p.lightDelay;
   document.getElementById("obsDesc").textContent = p.desc;
   document.getElementById("obsAtmoText").textContent = p.atmo;
   document.getElementById("obsHighlights").textContent = p.highlights;
   document.getElementById("obsMetricsGrid").innerHTML = [
-    ["L1'den Mesafe", p.distLabel], ["Çap", p.diameter], ["Yüzey Çekimi", p.gravity],
-    ["Sıcaklık", p.temp], ["Gün Uzunluğu", p.dayLen], ["Yörünge Yılı", p.yearLen]
+    ["Gerçek Ölçek", `${p.earthScale.toFixed(2)}× Dünya Çapı`], ["Çap", p.diameter],
+    ["L1'den Mesafe", p.distLabel], ["Yüzey Çekimi", p.gravity],
+    ["Sıcaklık", p.temp], ["Gün / Yıl", `${p.dayLen} / ${p.yearLen}`]
   ].map(([k, v]) => `<div class="rounded-xl bg-slate-900/70 border border-slate-700/50 p-2"><div class="text-[10px] mono text-slate-400">${k}</div><div class="text-xs font-semibold text-slate-100 mt-0.5">${v}</div></div>`).join("");
-  if (moveCam && state.mode === "observatory" && state.obsSubMode === "planet") {
-    state.tgtTarget = [0,0,0]; state.tgtDist = p.hasRings ? 18.5 : p.radius3D * 3.2; state.tgtPitch = p.hasRings ? 0.34 : 0.16;
+  if (moveCam && state.mode === "observatory") {
+    if (state.obsSubMode === "planet") {
+      const span = p.hasRings ? p.ringOuter * 1.05 : p.radius3D;
+      const showRef = state.showEarthScaleRef && p.id !== 2;
+      const refOffset = showRef ? Math.min(span * 0.42, 6.0) : 0;
+      const refDistBoost = showRef ? (p.radius3D < 5.0 ? 2.45 : 1.18) : 1.0;
+      state.tgtTarget = [refOffset, 0, 0];
+      state.tgtDist = Math.max(9.5, span * 3.15 * refDistBoost);
+      state.tgtPitch = p.hasRings ? 0.34 : 0.16;
+    } else if (state.obsSubMode === "scale") {
+      const pos = SCALE_LINEUP_POS[idx] || [0, 0, 0];
+      state.tgtTarget = [pos[0] * 0.45, 0, 0];
+    }
   }
 }
 
 function setObsSubMode(sub) {
   state.obsSubMode = sub;
   document.getElementById("obsViewPlanet").classList.toggle("active", sub === "planet");
+  const scBtn = document.getElementById("obsViewScale");
+  if (scBtn) scBtn.classList.toggle("active", sub === "scale");
   document.getElementById("obsViewStation").classList.toggle("active", sub === "align");
-  if (sub === "planet") selectPlanet(state.selectedPlanetIdx, true);
-  else { state.tgtTarget = [2.8, 4.3, 0.2]; state.tgtDist = 9.5; state.tgtYaw = 0.85; state.tgtPitch = 0.26; }
+  if (sub === "planet") {
+    selectPlanet(state.selectedPlanetIdx, true);
+  } else if (sub === "scale") {
+    state.userHasDragged = false;
+    state.tgtTarget = [0, 0, 0];
+    state.tgtDist = 420.0;
+    state.tgtYaw = 0.0;
+    state.tgtPitch = 0.09;
+  } else {
+    state.tgtTarget = [2.4, 4.3, 0.2]; state.tgtDist = 8.4; state.tgtYaw = 0.85; state.tgtPitch = 0.26;
+  }
+}
+
+function toggleEarthScaleRef() {
+  state.showEarthScaleRef = !state.showEarthScaleRef;
+  document.getElementById("btnEarthRef").classList.toggle("active", state.showEarthScaleRef);
+  document.getElementById("earthRefLabel").textContent = state.showEarthScaleRef ? "AÇIK" : "KAPALI";
+  document.getElementById("earthRefLabel").className = "mono text-[10px] " + (state.showEarthScaleRef ? "text-emerald-300" : "text-slate-400");
+  if (state.mode === "observatory" && state.obsSubMode === "planet") selectPlanet(state.selectedPlanetIdx, true);
 }
 function setFilterMode(fm) {
   state.filterMode = fm;
@@ -4853,12 +4998,12 @@ function buildSolarMapSvg() {
   PLANETS.forEach((p, idx) => {
     const r = radii[idx], rx = r*1.25, ry = r*0.78, a = angles[idx], px = cx+Math.cos(a)*rx, py = cy+Math.sin(a)*ry, isSel = idx === state.mapSelectedIdx;
     if (p.key !== "moon") out += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${isSel?'rgba(56,189,248,0.55)':'rgba(148,184,224,0.16)'}" stroke-width="${isSel?1.4:1}"/>`;
-    const dotR = p.key==="jupiter"?7.5:p.key==="saturn"?6.8:p.key==="moon"?3.5:5;
+    const dotR = Math.max(2.6, Math.min(11.5, 2.2 + Math.sqrt(p.earthScale) * 2.8));
     out += `<g style="cursor:pointer" onclick="selectOnMap(${idx})">
-      ${isSel?`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${dotR+5}" fill="none" stroke="#38bdf8" stroke-width="1.5"/>`:""}
-      ${p.key==="saturn"?`<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="12" ry="4" transform="rotate(-18 ${px.toFixed(1)} ${py.toFixed(1)})" fill="none" stroke="#fde68a" stroke-width="1.4"/>`:""}
-      <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${dotR}" fill="${p.colorDot}" stroke="#f8fafc" stroke-width="0.8"/>
-      <text x="${(px+dotR+5).toFixed(1)}" y="${(py+3).toFixed(1)}" fill="${isSel?'#f0f9ff':'#cbd5e1'}" font-size="10" font-family="monospace">${p.name}</text></g>`;
+      ${isSel?`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(dotR+5).toFixed(1)}" fill="none" stroke="#38bdf8" stroke-width="1.5"/>`:""}
+      ${p.key==="saturn"?`<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${(dotR*2.05).toFixed(1)}" ry="${(dotR*0.62).toFixed(1)}" transform="rotate(-18 ${px.toFixed(1)} ${py.toFixed(1)})" fill="none" stroke="#fde68a" stroke-width="1.4"/>`:""}
+      <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${dotR.toFixed(1)}" fill="${p.colorDot}" stroke="#f8fafc" stroke-width="0.8"/>
+      <text x="${(px+dotR+5).toFixed(1)}" y="${(py+3).toFixed(1)}" fill="${isSel?'#f0f9ff':'#cbd5e1'}" font-size="10" font-family="monospace">${p.name} (${p.earthScale.toFixed(2)}×)</text></g>`;
   });
   const ex = cx + Math.cos(3.69)*(78*1.25), ey = cy + Math.sin(3.69)*(78*0.78);
   out += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="3" fill="#38bdf8"/><text x="${(ex-42).toFixed(1)}" y="${(ey-8).toFixed(1)}" fill="#38bdf8" font-size="9" font-weight="bold" font-family="monospace">★ SELENE-L1</text>`;
@@ -4869,7 +5014,7 @@ function selectOnMap(idx, redraw = true) {
   state.mapSelectedIdx = idx;
   const p = PLANETS[idx];
   document.getElementById("mapSelName").textContent = `${p.name} — ${p.category}`;
-  document.getElementById("mapSelInfo").textContent = `L1 Mesafesi: ${p.distLabel} • Yerçekimi: ${p.gravity} • Işık Gecikmesi: ${p.lightDelay}. ${p.desc}`;
+  document.getElementById("mapSelInfo").textContent = `Gerçek Ölçek: ${p.earthScale.toFixed(2)}× Dünya (${p.diameter}) • L1 Mesafesi: ${p.distLabel} • Yerçekimi: ${p.gravity}. ${p.desc}`;
   if (redraw) buildSolarMapSvg();
 }
 function toggleSolarMap() {
