@@ -516,15 +516,30 @@
         </div>
       </div>
 
-      <!-- Active Countermeasures -->
+      <!-- Full Autonomous AI Defense Mode -->
+      <button id="btnFullAutoDef" class="emerald-btn w-full rounded-xl py-1.5 px-2.5 text-[11px] font-semibold flex items-center justify-between" onclick="toggleFullAutoDefense()">
+        <span>Tam Otonom İstasyon Savunması</span>
+        <span id="fullAutoLabel" class="mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-950/70 text-emerald-200">AÇIK</span>
+      </button>
+
+      <!-- Active 5-Layer Station Countermeasures -->
       <div class="grid grid-cols-2 gap-1.5">
-        <button id="btnEmpPulse" class="amber-btn rounded-xl py-2 px-2 text-[11px] font-semibold" onclick="fireEmpShockwave()">
+        <button id="btnLaunchDrones" class="action-btn rounded-xl py-1.5 px-2 text-[11px] font-semibold" onclick="deployDefenseDrones()">
+          İHA Filosu (6x)
+        </button>
+        <button id="btnFireRailgun" class="amber-btn rounded-xl py-1.5 px-2 text-[11px] font-semibold" onclick="fireOrbitalRailgun()">
+          Gök-Mızrak Raygun
+        </button>
+        <button id="btnGravDeflect" class="shield-btn rounded-xl py-1.5 px-2 text-[11px] font-semibold" onclick="fireGravityDeflector()">
+          L1 Çekim Saptırıcı
+        </button>
+        <button id="btnEmpPulse" class="amber-btn rounded-xl py-1.5 px-2 text-[11px] font-semibold" onclick="fireEmpShockwave()">
           EMP Şok Dalgası
         </button>
-        <button id="btnOvercharge" class="action-btn rounded-xl py-2 px-2 text-[11px] font-semibold" onclick="triggerShieldOvercharge()">
-          Kalkanı Tam Doldur
-        </button>
       </div>
+      <button id="btnOvercharge" class="item-btn active w-full rounded-xl py-1.5 px-2 text-[11px] font-semibold text-cyan-200" onclick="triggerShieldOvercharge()">
+        He-3 Darbesi — Kalkanları %100 Doldur
+      </button>
 
       <!-- Attack Scenarios -->
       <div class="border-t border-slate-700/60 pt-2">
@@ -713,6 +728,15 @@
             <span id="defModeReadout" class="text-sky-300">DENGELİ</span>
           </div>
         </div>
+      </div>
+
+      <!-- 5-Layer Station Defense Matrix -->
+      <div class="grid grid-cols-5 gap-1 text-center mono text-[9px]">
+        <div id="lyr-shield" class="rounded-lg py-1 px-0.5 bg-cyan-500/20 text-cyan-200 border border-cyan-400/40">KALKAN</div>
+        <div id="lyr-ciws"   class="rounded-lg py-1 px-0.5 bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">CIWS</div>
+        <div id="lyr-drones" class="rounded-lg py-1 px-0.5 bg-slate-800/80 text-slate-400 border border-slate-700/60">İHA 0</div>
+        <div id="lyr-rail"   class="rounded-lg py-1 px-0.5 bg-amber-500/15 text-amber-300 border border-amber-400/35">RAYGUN</div>
+        <div id="lyr-grav"   class="rounded-lg py-1 px-0.5 bg-violet-500/15 text-violet-200 border border-violet-400/35">L1-ÇEKİM</div>
       </div>
 
       <!-- Live Tactical Defense Radar SVG -->
@@ -1304,9 +1328,19 @@ const DEFENSE_SCENARIOS = [
     name: "4. Tam Ölçekli İstila (Kıyamet Testi)",
     level: "SEVİYE 4",
     badgeClass: "bg-fuchsia-500/25 text-fuchsia-200 border-fuchsia-400/50",
-    desc: "Ana Gemi + 3 Fırkateyn + 10 Avcı Sürüsü eşzamanlı saldırır. Tüm AEGIS katmanlarını test edin!",
-    waves: { scouts: 10, frigates: 3, mothership: true },
+    desc: "Ana Gemi + 3 Fırkateyn + İniş Kapsülleri + Asteroit Bombardımanı eşzamanlı saldırır!",
+    waves: { scouts: 8, frigates: 2, dropships: 3, asteroids: 2, mothership: true },
     recommendedMode: "overdrive"
+  },
+  {
+    id: "full_defense",
+    name: "5. Mutlak Engelleme (5 Katman Otonom)",
+    level: "TAM SAVUNMA",
+    badgeClass: "bg-emerald-500/25 text-emerald-200 border-emerald-400/50",
+    desc: "Kalkan + CIWS + 6x İHA Filosu + Gök-Mızrak Raygun + L1 Saptırıcı birlikte her tehdidi %100 durdurur!",
+    waves: { scouts: 6, frigates: 2, dropships: 4, asteroids: 3, mothership: true },
+    recommendedMode: "overdrive",
+    autoFullDefense: true
   }
 ];
 
@@ -2553,6 +2587,7 @@ const state = {
   defense: {
     shieldsActive: true,
     autoCiws: true,
+    fullAutoDefense: true,
     shieldMode: "balanced", // balanced | thermal | kinetic | overdrive
     powerEarth: 50,
     powerStation: 30,
@@ -2563,8 +2598,11 @@ const state = {
     capacitor: 100.0,
     activeScenarioId: null,
     enemies: [],
+    drones: [],
     projectiles: [],
     lasers: [],
+    railBeams: [],
+    gravBeams: [],
     explosions: [],
     empWaves: [],
     earthImpacts: [],
@@ -2574,6 +2612,8 @@ const state = {
     absorbedTJ: 0,
     overchargeFlash: 0,
     ciwsCooldown: 0,
+    railCooldown: 0,
+    gravCooldown: 0,
     lastUiSync: 0,
     mothershipBeamActive: false,
     mothershipBeamStart: [0, 0, 0],
@@ -3321,6 +3361,18 @@ function drawAlienCraft(e) {
     }
     part(meshes.torusCore, mat4Mul(mat4RotZ(state.time * 2.2 + e.phase), mat4Scale(0.82, 0.82, 0.35)), [0.75, 0.2, 1.1], { emissive: [0.95, 0.28, 1.45], metal: 0.9 });
     drawFx(meshes.sphereLow, mat4Mul(worldM, mat4Scale(0.65, 0.65, 0.65)), [0.85, 0.22, 1.35], 0.35, 2);
+  } else if (e.type === "dropship") {
+    // Xeno Planetary Invasion Dropship: Armored Troop Pod diving toward Earth!
+    part(meshes.cylHex, mat4Mul(mat4RotX(Math.PI * 0.5), mat4Scale(0.54, 1.65, 0.44)), [0.28, 0.12, 0.16], { metal: 0.88, rough: 0.28 });
+    part(meshes.cone, mat4Mul(mat4Translate(0, 0, 1.05), mat4Mul(mat4RotX(Math.PI * 0.5), mat4Scale(0.50, 0.58, 0.40))), obsidian, { metal: 0.92 });
+    part(meshes.torusThin, mat4Mul(mat4RotX(Math.PI * 0.5), mat4Scale(0.68, 0.68, 0.68)), [1.1, 0.42, 0.15], { emissive: [1.55, 0.52, 0.18], pattern: 7 });
+    drawFx(meshes.plume, mat4Mul(worldM, mat4Mul(mat4Translate(0, 0, -1.15), mat4Mul(mat4RotX(-Math.PI * 0.5), mat4Scale(0.36, 1.9, 0.36)))), [1.55, 0.52, 0.16], 0.80, 0);
+  } else if (e.type === "asteroid") {
+    // Alien-Guided Kinetic Asteroid Bomb: Jagged Spinning Molten Rock with Fire Trail
+    const spinM = mat4Mul(mat4Translate(e.pos[0], e.pos[1], e.pos[2]), mat4Mul(mat4RotY(state.time * 1.6 + e.phase), mat4RotX(state.time * 1.1)));
+    drawStruct(meshes.sphereLow, mat4Mul(spinM, mat4Scale(1.15, 0.88, 1.02)), [0.32, 0.24, 0.20], { metal: 0.15, rough: 0.85, pattern: 3 });
+    drawFx(meshes.sphereLow, mat4Mul(mat4Translate(e.pos[0], e.pos[1], e.pos[2]), mat4Scale(1.55, 1.55, 1.55)), [1.45, 0.46, 0.12], 0.38, 2);
+    drawFx(meshes.plume, mat4Mul(worldM, mat4Mul(mat4Translate(0, 0, -1.8), mat4Mul(mat4RotX(-Math.PI * 0.5), mat4Scale(0.85, 3.2, 0.85)))), [1.55, 0.58, 0.14], 0.72, 0);
   } else {
     // LEVIATHAN ALIEN MOTHERSHIP: Colossal Hovering Dreadnought with Rotating Outer Ring & Super-Laser Core
     const msM = mat4Translate(e.pos[0], e.pos[1], e.pos[2]);
@@ -3339,6 +3391,14 @@ function drawAlienCraft(e) {
     drawStruct(meshes.sphereMed, mat4Mul(msM, mat4Mul(mat4Translate(0, -0.78, 0), mat4Scale(1.15, 0.62, 1.15))), [1, 0.25, 0.35], { emissive: [1.8*pulse, 0.28*pulse, 0.55*pulse], pattern: 7 });
     drawFx(meshes.sphereLow, mat4Mul(msM, mat4Mul(mat4Translate(0, -0.95, 0), mat4Scale(1.9*pulse, 1.2*pulse, 1.9*pulse))), [1.45, 0.20, 0.45], 0.42, 2);
   }
+}
+
+function drawFriendlyDrone(dr) {
+  // SELENE-L1 Autonomous "KALKAN-IHA" Interceptor Drone (White-Cyan Aerospace Wing)
+  const dm = mat4OrientAlong(dr.pos, dr.dir, 0.72);
+  drawStruct(meshes.cone, mat4Mul(dm, mat4Mul(mat4RotX(Math.PI * 0.5), mat4Scale(0.28, 1.15, 0.16))), [0.88, 0.93, 0.98], { metal: 0.84 });
+  drawStruct(meshes.box,  mat4Mul(dm, mat4Mul(mat4Translate(0, 0, -0.15), mat4Scale(1.35, 0.06, 0.38))), [0.22, 0.78, 0.98], { emissive: [0.22, 0.92, 1.35], metal: 0.86 });
+  drawFx(meshes.plume, mat4Mul(dm, mat4Mul(mat4Translate(0, 0, -0.95), mat4Mul(mat4RotX(-Math.PI * 0.5), mat4Scale(0.18, 1.5, 0.18)))), [0.22, 0.96, 1.48], 0.82, 0);
 }
 
 function registerShieldImpact(target, hitPos, heavy = false) {
@@ -3435,6 +3495,32 @@ function updateDefenseSimulation(dt) {
       const aimTgt = e.target === "earth" ? EARTH_L1_POS : [0, 0.2, 0];
       e.dir = vec3Norm([aimTgt[0] - nx, aimTgt[1] - ny, aimTgt[2] - nz]);
       e.pos = [nx, ny, nz];
+    } else if (e.type === "dropship" || e.type === "asteroid") {
+      // Directly dives toward Earth — intercepted by L1 Deflector, Railgun, Drones, or Earth Shield!
+      const toE = vec3Norm([EARTH_L1_POS[0] - e.pos[0], EARTH_L1_POS[1] - e.pos[1], EARTH_L1_POS[2] - e.pos[2]]);
+      const spd = e.type === "asteroid" ? 3.8 : 4.6;
+      e.dir = toE;
+      e.pos[0] += toE[0] * spd * dt;
+      e.pos[1] += toE[1] * spd * dt;
+      e.pos[2] += toE[2] * spd * dt;
+      const distE = Math.hypot(e.pos[0] - EARTH_L1_POS[0], e.pos[1] - EARTH_L1_POS[1], e.pos[2] - EARTH_L1_POS[2]);
+      if (d.shieldsActive && d.earthShield > 1 && distE <= EARTH_SHIELD_RADIUS + 0.8) {
+        d.earthShield = Math.max(4, d.earthShield - (e.type === "asteroid" ? 6.5 : 4.2));
+        d.blockedCount++;
+        d.destroyedCount++;
+        d.absorbedTJ += (e.type === "asteroid" ? 42.0 : 24.0);
+        registerShieldImpact("earth", e.pos, true);
+        d.explosions.push({ pos: [...e.pos], age: 0, maxR: 3.2, col: [0.35, 1.18, 1.55] });
+        addDefenseLog(`DÜNYA KALKANI ENGELLEDİ: ${e.label} kalkan duvarında buharlaştı!`);
+        d.enemies.splice(i, 1);
+        continue;
+      } else if (distE <= EARTH_L1_RADIUS + 0.5) {
+        d.earthDamage = Math.min(100, d.earthDamage + (e.type === "asteroid" ? 8.5 : 5.0));
+        d.explosions.push({ pos: [...e.pos], age: 0, maxR: 4.0, col: [1.6, 0.35, 0.12] });
+        d.enemies.splice(i, 1);
+        continue;
+      }
+      continue; // Dropships & Asteroids are direct kinetic/invasion threats, not gunships
     } else {
       // Mothership hovers majestically high above the battle corridor between L1 & giant Earth
       e.pos = [-12.5 + Math.sin(e.t * 0.22) * 3.0, 14.5 + Math.cos(e.t * 0.35) * 0.7, -21.5 + Math.cos(e.t * 0.18) * 1.8];
@@ -3581,21 +3667,107 @@ function updateDefenseSimulation(dt) {
     }
   }
 
+  // Layer 3: SELENE-L1 Friendly "KALKAN-IHA" Interceptor Drone Squadron AI
+  for (let i = d.drones.length - 1; i >= 0; i--) {
+    const dr = d.drones[i];
+    dr.t += dt;
+    dr.fireCd -= dt;
+    if (d.enemies.length > 0) {
+      // Lock onto highest-priority threat (Dropships & Scouts first, then Frigates/Mothership)
+      let tgtIdx = 0, bestScore = 1e9;
+      for (let j = 0; j < d.enemies.length; j++) {
+        const e = d.enemies[j];
+        const prio = e.type === "dropship" ? -18 : (e.type === "scout" ? -8 : (e.type === "asteroid" ? -4 : 8));
+        const sc = Math.hypot(e.pos[0]-dr.pos[0], e.pos[1]-dr.pos[1], e.pos[2]-dr.pos[2]) + prio;
+        if (sc < bestScore) { bestScore = sc; tgtIdx = j; }
+      }
+      const enemy = d.enemies[tgtIdx];
+      const ang = dr.phase + dr.t * 1.65;
+      const desired = [
+        enemy.pos[0] + Math.cos(ang) * 4.5,
+        enemy.pos[1] + Math.sin(ang * 1.3) * 2.2,
+        enemy.pos[2] + Math.sin(ang) * 4.5
+      ];
+      const toD = [desired[0]-dr.pos[0], desired[1]-dr.pos[1], desired[2]-dr.pos[2]];
+      const distD = Math.hypot(...toD) || 1;
+      const spd = Math.min(18.0, 6.0 + distD * 0.9);
+      dr.dir = [toD[0]/distD, toD[1]/distD, toD[2]/distD];
+      dr.pos[0] += dr.dir[0] * spd * dt;
+      dr.pos[1] += dr.dir[1] * spd * dt;
+      dr.pos[2] += dr.dir[2] * spd * dt;
+
+      const distToEnemy = Math.hypot(enemy.pos[0]-dr.pos[0], enemy.pos[1]-dr.pos[1], enemy.pos[2]-dr.pos[2]);
+      if (dr.fireCd <= 0 && distToEnemy < 13.0) {
+        dr.fireCd = 0.52 + Math.random() * 0.25;
+        d.lasers.push({ start: [...dr.pos], end: [...enemy.pos], age: 0, col: [0.22, 1.35, 1.65] });
+        enemy.hp -= 19;
+        d.explosions.push({ pos: [...enemy.pos], age: 0, maxR: 0.65, col: [0.35, 1.15, 1.55] });
+        if (enemy.hp <= 0) {
+          d.explosions.push({ pos: [...enemy.pos], age: 0, maxR: enemy.type === "mothership" ? 5.2 : 2.2, col: [1.55, 0.72, 0.22] });
+          addDefenseLog(`KALKAN-İHA FİLOSU: ${enemy.label} önlenerek imha edildi!`);
+          d.enemies.splice(tgtIdx, 1);
+          d.destroyedCount++;
+        }
+      }
+    } else {
+      // Patrol peacefully around SELENE-L1 when sky is clear
+      const ang = dr.phase + dr.t * 0.55;
+      const desired = [Math.cos(ang) * 8.2, Math.sin(ang * 1.4) * 2.8, Math.sin(ang) * 8.2];
+      const toD = [desired[0]-dr.pos[0], desired[1]-dr.pos[1], desired[2]-dr.pos[2]];
+      const distD = Math.hypot(...toD) || 1;
+      dr.dir = [toD[0]/distD, toD[1]/distD, toD[2]/distD];
+      dr.pos[0] += dr.dir[0] * Math.min(8.0, distD * 1.2) * dt;
+      dr.pos[1] += dr.dir[1] * Math.min(8.0, distD * 1.2) * dt;
+      dr.pos[2] += dr.dir[2] * Math.min(8.0, distD * 1.2) * dt;
+    }
+  }
+
+  // Layer 4 & 5: Autonomous 5-Layer Station AI Commander (Guarantees 100% Earth Interception!)
+  d.railCooldown = Math.max(0, d.railCooldown - dt);
+  d.gravCooldown = Math.max(0, d.gravCooldown - dt);
+  if (d.fullAutoDefense && d.enemies.length > 0) {
+    // Auto-scramble Interceptor Drone Squadron if empty
+    if (d.drones.length < 3) deployDefenseDrones(true);
+    // Auto-fire L1 Gravity Deflector on Earth-bound Dropships or Asteroids
+    if (d.gravCooldown <= 0 && d.enemies.some(e => e.type === "dropship" || e.type === "asteroid")) {
+      fireGravityDeflector(true);
+    }
+    // Auto-fire GÖK-MIZRAK Orbital Railgun on Asteroids, Frigates, or Leviathan Mothership
+    if (d.railCooldown <= 0 && d.enemies.some(e => e.type === "asteroid" || e.type === "mothership" || e.type === "frigate")) {
+      fireOrbitalRailgun(true);
+    }
+    // Emergency automatic He-3 capacitor shield reinforcement if Earth shield drops under 72%
+    if (d.shieldsActive && d.earthShield < 72 && d.capacitor >= 20) {
+      d.earthShield = Math.min(100, d.earthShield + 28);
+      d.capacitor = Math.max(0, d.capacitor - 20);
+      d.overchargeFlash = 0.85;
+      addDefenseLog("OTONOM HE-3 TAKVİYESİ: Dünya kalkanı kritik eşikten önce otomatik güçlendirildi!");
+    }
+  }
+
   // Check Scenario Completion (All hostiles neutralized!)
   if (d.activeScenarioId && d.enemies.length === 0) {
     const sc = DEFENSE_SCENARIOS.find(s => s.id === d.activeScenarioId);
     addDefenseLog(`ZAFER! "${sc ? sc.name : 'Saldırı'}" püskürtüldü — Dünya %${(100 - d.earthDamage).toFixed(1)} korundu!`);
     d.activeScenarioId = null;
     d.mothershipBeamActive = false;
-    d.victoryBannerTimer = 5.0;
+    d.victoryBannerTimer = 5.5;
     soundEngine.chime(880);
     updateDefenseUI();
   }
 
-  // Age lasers & explosions
+  // Age lasers, railgun beams, gravity beams & explosions
   for (let i = d.lasers.length - 1; i >= 0; i--) {
     d.lasers[i].age += dt;
     if (d.lasers[i].age > 0.22) d.lasers.splice(i, 1);
+  }
+  for (let i = d.railBeams.length - 1; i >= 0; i--) {
+    d.railBeams[i].age += dt;
+    if (d.railBeams[i].age > 0.65) d.railBeams.splice(i, 1);
+  }
+  for (let i = d.gravBeams.length - 1; i >= 0; i--) {
+    d.gravBeams[i].age += dt;
+    if (d.gravBeams[i].age > 0.85) d.gravBeams.splice(i, 1);
   }
   for (let i = d.explosions.length - 1; i >= 0; i--) {
     d.explosions[i].age += dt;
@@ -3612,8 +3784,9 @@ function drawDefenseBattleAndShields() {
   const d = state.defense;
   const inDefView = (state.mode === "defense") || (state.activeModule === "aegis") || (d.enemies.length > 0);
 
-  // 1. Draw Active Alien Vessels
+  // 1. Draw Active Alien Vessels, Dropships, Asteroids & Friendly KALKAN-IHA Squadron
   for (const e of d.enemies) drawAlienCraft(e);
+  for (const dr of d.drones) drawFriendlyDrone(dr);
 
   // 2. Draw Enemy Plasma Bolts & Heavy Torpedoes
   for (const p of d.projectiles) {
@@ -3629,10 +3802,23 @@ function drawDefenseBattleAndShields() {
     drawFx(meshes.sphereLow, mat4Mul(mat4Translate(...d.mothershipBeamEnd), mat4Scale(1.85, 1.85, 1.85)), [1.6, 0.55, 0.75], 0.65, 2);
   }
 
-  // 4. Draw CIWS Point-Defense Beams & Explosions
+  // 4. Draw CIWS Lasers, GÖK-MIZRAK Orbital Railgun Beams, L1 Gravity Deflector Beams & Explosions
   for (const l of d.lasers) {
     const fade = 1.0 - l.age / 0.22;
     drawBeamBetween(l.start, l.end, 0.085 * fade, l.col, 0.95 * fade, 2);
+  }
+  for (const rb of d.railBeams) {
+    const fade = 1.0 - rb.age / 0.65;
+    drawBeamBetween(rb.start, rb.end, 0.42 * fade, [1.65, 1.15, 0.28], 0.92 * fade, 1);
+    drawBeamBetween(rb.start, rb.end, 0.16 * fade, [1.85, 1.85, 1.95], 1.0 * fade, 2);
+    const ringR = 0.8 + rb.age * 7.5;
+    drawFx(meshes.sphereLow, mat4Mul(mat4Translate(...rb.end), mat4Scale(ringR, ringR, ringR)), [1.65, 1.05, 0.25], 0.62 * fade, 2);
+  }
+  for (const gb of d.gravBeams) {
+    const fade = 1.0 - gb.age / 0.85;
+    drawBeamBetween(gb.start, gb.end, 0.55 * fade, [0.68, 0.35, 1.65], 0.78 * fade, 1);
+    drawBeamBetween(gb.start, gb.end, 0.22 * fade, [0.35, 1.35, 1.65], 0.90 * fade, 1);
+    drawFx(meshes.sphereMed, mat4Mul(mat4Translate(...gb.end), mat4Scale(2.8 * (1.2 - fade * 0.4), 2.8 * (1.2 - fade * 0.4), 2.8 * (1.2 - fade * 0.4))), [0.58, 0.35, 1.55], 0.55 * fade, 2);
   }
   for (const ex of d.explosions) {
     const t = ex.age / 0.62;
@@ -4482,6 +4668,39 @@ function startDefenseScenario(scenarioId) {
     });
   }
 
+  // Spawn Xeno Planetary Invasion Dropships diving toward Earth
+  const numDrops = sc.waves.dropships || 0;
+  for (let i = 0; i < numDrops; i++) {
+    const spreadX = -22 + i * 10;
+    d.enemies.push({
+      uid: enemyUidSeq++,
+      type: "dropship",
+      label: `İNİŞ KAPSÜLÜ-${i + 1}`,
+      hp: 75, maxHp: 75,
+      target: "earth",
+      phase: i * 1.1, t: 0,
+      pos: [spreadX, 16.0 + (i % 2) * 5.0, -8.0 - i * 4.5],
+      dir: [-0.4, -0.3, -0.8],
+      fireCd: 99
+    });
+  }
+
+  // Spawn Alien-Guided Kinetic Asteroids hurtling toward Earth
+  const numAst = sc.waves.asteroids || 0;
+  for (let i = 0; i < numAst; i++) {
+    d.enemies.push({
+      uid: enemyUidSeq++,
+      type: "asteroid",
+      label: `ASTEROİT-${i + 1}`,
+      hp: 140, maxHp: 140,
+      target: "earth",
+      phase: i * 1.9, t: 0,
+      pos: [-6.0 + i * 11.0, 21.0 + i * 3.5, -14.0 - i * 6.0],
+      dir: [-0.5, -0.4, -0.75],
+      fireCd: 99
+    });
+  }
+
   // Spawn Leviathan Alien Mothership high above the Earth-L1 corridor
   if (sc.waves.mothership) {
     d.enemies.push({
@@ -4497,6 +4716,18 @@ function startDefenseScenario(scenarioId) {
       fireCd: 1.1,
       beamTick: 0
     });
+  }
+
+  // If Full Autonomous Defense or Showcase Scenario, activate all 5 layers immediately!
+  if (sc.autoFullDefense || d.fullAutoDefense) {
+    d.shieldsActive = true;
+    d.autoCiws = true;
+    d.fullAutoDefense = true;
+    if (sc.autoFullDefense) {
+      d.capacitor = 100;
+      d.shieldMode = "overdrive";
+    }
+    deployDefenseDrones(true);
   }
 
   // Dramatic battle camera framing showing giant Earth Shield, SELENE-L1 & Invasion Fleet
@@ -4517,6 +4748,8 @@ function stopDefenseScenario() {
   d.enemies = [];
   d.projectiles = [];
   d.lasers = [];
+  d.railBeams = [];
+  d.gravBeams = [];
   d.mothershipBeamActive = false;
   d.earthShield = 100.0;
   d.stationShield = 100.0;
@@ -4525,6 +4758,107 @@ function stopDefenseScenario() {
   d.victoryBannerTimer = 0;
   addDefenseLog("Simülasyon durduruldu. AEGIS kalkanları %100 kalibre edildi.");
   soundEngine.chime(600);
+  updateDefenseUI();
+}
+
+function toggleFullAutoDefense() {
+  const d = state.defense;
+  d.fullAutoDefense = !d.fullAutoDefense;
+  soundEngine.chime(d.fullAutoDefense ? 820 : 440);
+  addDefenseLog(d.fullAutoDefense
+    ? "TAM OTONOM 5 KATMANLI SAVUNMA AKTİF: İHA, Raygun, L1 Saptırıcı ve Kalkan yapay zekaya bağlandı!"
+    : "Tam Otonom Savunma kapatıldı — Manuel silah kontrolüne geçildi.");
+  updateDefenseUI();
+}
+
+function deployDefenseDrones(silent = false) {
+  const d = state.defense;
+  const needed = Math.max(0, 6 - d.drones.length);
+  if (needed === 0) {
+    if (!silent) addDefenseLog("KALKAN-İHA filosu zaten tam kapasitede (6/6 aktif devriyede).");
+    return;
+  }
+  for (let i = 0; i < needed; i++) {
+    const a = (i / needed) * Math.PI * 2 + state.time;
+    d.drones.push({
+      pos: [Math.cos(a) * 2.2, -3.8, 2.2 + Math.sin(a) * 1.4],
+      dir: [0, 0, -1],
+      phase: a,
+      t: 0,
+      fireCd: 0.25 + i * 0.1
+    });
+  }
+  if (!silent) soundEngine.chime(780);
+  addDefenseLog(`KATMAN 3 — KALKAN-İHA FİLOSU: ${needed} otonom önleme İHA'sı sıfır-G hangardan kalktı!`);
+  updateDefenseUI();
+}
+
+function fireOrbitalRailgun(auto = false) {
+  const d = state.defense;
+  if (d.enemies.length === 0) {
+    if (!auto) addDefenseLog("GÖK-MIZRAK Raygun: Kilitlenecek aktif düşman hedefi yok.");
+    return;
+  }
+  if (!auto && d.railCooldown > 0.2) {
+    addDefenseLog(`GÖK-MIZRAK Raygun yeniden yükleniyor (${d.railCooldown.toFixed(1)} sn)...`);
+    return;
+  }
+  // Priority: Asteroids > Mothership > Frigates > Dropships > Scouts
+  const rank = { asteroid: 0, mothership: 1, frigate: 2, dropship: 3, scout: 4 };
+  let bestIdx = 0, bestRank = 99;
+  for (let i = 0; i < d.enemies.length; i++) {
+    const r = rank[d.enemies[i].type] ?? 5;
+    if (r < bestRank) { bestRank = r; bestIdx = i; }
+  }
+  const target = d.enemies[bestIdx];
+  d.railCooldown = 2.4;
+  d.railBeams.push({ start: [0, 0.8, -0.5], end: [...target.pos], age: 0 });
+  const dmg = target.type === "asteroid" ? 999 : 185;
+  target.hp -= dmg;
+  d.explosions.push({ pos: [...target.pos], age: 0, maxR: target.type === "mothership" ? 4.4 : 3.2, col: [1.65, 1.05, 0.25] });
+  d.absorbedTJ += 65.0;
+  soundEngine.playShieldHit(true);
+  if (target.hp <= 0) {
+    addDefenseLog(`KATMAN 4 — GÖK-MIZRAK RAYGUN: ${target.label} hipersonik atışla parçalandı!`);
+    d.enemies.splice(bestIdx, 1);
+    d.destroyedCount++;
+  } else {
+    addDefenseLog(`KATMAN 4 — GÖK-MIZRAK RAYGUN: ${target.label} ağır isabet aldı (-${dmg} Zırh)!`);
+  }
+  updateDefenseUI();
+}
+
+function fireGravityDeflector(auto = false) {
+  const d = state.defense;
+  // Target Earth-bound Dropships or Asteroids first, else closest enemy
+  let idx = d.enemies.findIndex(e => e.type === "dropship" || e.type === "asteroid");
+  if (idx < 0) idx = d.enemies.length > 0 ? 0 : -1;
+  if (idx < 0) {
+    if (!auto) addDefenseLog("L1 Çekim Saptırıcı: Saptırılacak aktif tehdit yok.");
+    return;
+  }
+  if (!auto && d.gravCooldown > 0.2) {
+    addDefenseLog(`L1 Yerçekimi Saptırıcı kalibre ediliyor (${d.gravCooldown.toFixed(1)} sn)...`);
+    return;
+  }
+  const target = d.enemies[idx];
+  d.gravCooldown = 2.8;
+  d.gravBeams.push({ start: [0, 7.15, 0], end: [...target.pos], age: 0 });
+  d.explosions.push({ pos: [...target.pos], age: 0, maxR: 2.8, col: [0.62, 0.38, 1.65] });
+  soundEngine.playEmpBlast();
+  if (target.type === "dropship" || target.type === "asteroid" || target.type === "scout") {
+    addDefenseLog(`KATMAN 5 — L1 ÇEKİM SAPTIRICI: ${target.label} Dünya yörüngesinden derin uzaya fırlatıldı!`);
+    d.enemies.splice(idx, 1);
+    d.blockedCount++;
+    d.destroyedCount++;
+  } else {
+    target.hp -= 120;
+    addDefenseLog(`KATMAN 5 — L1 ÇEKİM SAPTIRICI: ${target.label} yörüngesi bozuldu (-120 Zırh)!`);
+    if (target.hp <= 0) {
+      d.enemies.splice(idx, 1);
+      d.destroyedCount++;
+    }
+  }
   updateDefenseUI();
 }
 
@@ -4729,6 +5063,28 @@ function updateDefenseUI() {
   document.getElementById("defHostileCount").textContent = hasHostiles ? `${d.enemies.length} DÜŞMAN` : "0 HEDEF";
   document.getElementById("defHostileCount").className = hasHostiles ? "text-red-400" : "text-emerald-300";
 
+  const btnAuto = document.getElementById("btnFullAutoDef");
+  const autoLbl = document.getElementById("fullAutoLabel");
+  if (btnAuto && autoLbl) {
+    btnAuto.className = (d.fullAutoDefense ? "emerald-btn" : "item-btn text-slate-300") + " w-full rounded-xl py-1.5 px-2.5 text-[11px] font-semibold flex items-center justify-between";
+    autoLbl.textContent = d.fullAutoDefense ? "AÇIK" : "MANUEL";
+  }
+
+  // Update 5-Layer Defense Matrix Pills
+  const lSh = document.getElementById("lyr-shield");
+  if (lSh) lSh.className = "rounded-lg py-1 px-0.5 border " + (d.shieldsActive ? "bg-cyan-500/25 text-cyan-200 border-cyan-400/50" : "bg-red-950/60 text-red-400 border-red-500/40");
+  const lCw = document.getElementById("lyr-ciws");
+  if (lCw) lCw.className = "rounded-lg py-1 px-0.5 border " + (d.autoCiws ? "bg-emerald-500/25 text-emerald-200 border-emerald-400/50" : "bg-slate-800/80 text-slate-500 border-slate-700/60");
+  const lDr = document.getElementById("lyr-drones");
+  if (lDr) {
+    lDr.textContent = `İHA ${d.drones.length}`;
+    lDr.className = "rounded-lg py-1 px-0.5 border " + (d.drones.length > 0 ? "bg-sky-500/25 text-sky-200 border-sky-400/50" : "bg-slate-800/80 text-slate-400 border-slate-700/60");
+  }
+  const lRg = document.getElementById("lyr-rail");
+  if (lRg) lRg.className = "rounded-lg py-1 px-0.5 border " + (d.railBeams.length > 0 ? "bg-amber-400/40 text-amber-100 border-amber-300" : (d.railCooldown <= 0.1 ? "bg-amber-500/15 text-amber-300 border-amber-400/35" : "bg-slate-800/80 text-amber-400/60 border-slate-700/60"));
+  const lGv = document.getElementById("lyr-grav");
+  if (lGv) lGv.className = "rounded-lg py-1 px-0.5 border " + (d.gravBeams.length > 0 ? "bg-violet-400/45 text-violet-100 border-violet-300" : (d.gravCooldown <= 0.1 ? "bg-violet-500/15 text-violet-200 border-violet-400/35" : "bg-slate-800/80 text-violet-400/60 border-slate-700/60"));
+
   document.getElementById("statBlocked").textContent = d.blockedCount;
   document.getElementById("statDestroyed").textContent = d.destroyedCount;
   document.getElementById("statAbsorbed").textContent = d.absorbedTJ.toFixed(1);
@@ -4760,7 +5116,14 @@ function drawDefenseRadarSvg() {
     <circle cx="${mx}" cy="${my}" r="5.0" fill="#94a3b8" stroke="#e2e8f0" stroke-width="0.8"/>
     <text x="${mx}" y="${my + 14}" fill="#cbd5e1" font-size="8" text-anchor="middle" font-family="monospace">AY</text>`;
 
-  // Plot active alien hostiles as red/violet blips
+  // Plot friendly KALKAN-IHA Interceptor Drones as cyan dots
+  for (const dr of d.drones) {
+    const dx = Math.max(10, Math.min(270, toRx(dr.pos[0])));
+    const dy = Math.max(10, Math.min(124, toRy(dr.pos[2])));
+    out += `<polygon points="${dx},${dy-3} ${dx+2.8},${dy+2.5} ${dx-2.8},${dy+2.5}" fill="#38bdf8"/>`;
+  }
+
+  // Plot active alien hostiles (Mothership, Frigates, Dropships, Asteroids, Scouts)
   for (const e of d.enemies) {
     const px = Math.max(12, Math.min(268, toRx(e.pos[0])));
     const py = Math.max(12, Math.min(122, toRy(e.pos[2])));
@@ -4769,6 +5132,10 @@ function drawDefenseRadarSvg() {
               <text x="${px}" y="${py-9}" fill="#fda4af" font-size="7.5" text-anchor="middle" font-family="monospace">ANA GEMİ</text>`;
     } else if (e.type === "frigate") {
       out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.6" fill="#c084fc" stroke="#f5d0fe" stroke-width="0.9"/>`;
+    } else if (e.type === "dropship") {
+      out += `<rect x="${(px-2.6).toFixed(1)}" y="${(py-2.6).toFixed(1)}" width="5.2" height="5.2" fill="#f97316" stroke="#ffedd5" stroke-width="0.8"/>`;
+    } else if (e.type === "asteroid") {
+      out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.4" fill="#f59e0b" stroke="#fef3c7" stroke-width="1"/>`;
     } else {
       out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.2" fill="#fb7185"/>`;
     }
@@ -5088,6 +5455,9 @@ window.addEventListener("DOMContentLoaded", () => {
         else if (cmd.action === "scenario") startDefenseScenario(cmd.value);
         else if (cmd.action === "stopScenario") stopDefenseScenario();
         else if (cmd.action === "toggleShields") toggleAegisShields();
+        else if (cmd.action === "drones") deployDefenseDrones();
+        else if (cmd.action === "railgun") fireOrbitalRailgun();
+        else if (cmd.action === "gravity") fireGravityDeflector();
         else if (cmd.action === "emp") fireEmpShockwave();
         else if (cmd.action === "overcharge") triggerShieldOvercharge();
         else if (cmd.action === "cinema") toggleCinemaMode();

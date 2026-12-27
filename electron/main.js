@@ -43,6 +43,9 @@ function createMenu() {
       label: "Kalkan & Senaryolar",
       submenu: [
         { label: "AEGIS Kalkanı Aç / Kapat", accelerator: "CmdOrCtrl+K", click: () => sendCmd("toggleShields") },
+        { label: "KALKAN-İHA Filosu Kaldır (6x)", accelerator: "CmdOrCtrl+D", click: () => sendCmd("drones") },
+        { label: "Gök-Mızrak Raygun Ateşle", accelerator: "CmdOrCtrl+G", click: () => sendCmd("railgun") },
+        { label: "L1 Yerçekimi Saptırıcı", accelerator: "CmdOrCtrl+L", click: () => sendCmd("gravity") },
         { label: "EMP Şok Dalgası Ateşle", accelerator: "CmdOrCtrl+E", click: () => sendCmd("emp") },
         { label: "Kalkanları %100 Doldur", accelerator: "CmdOrCtrl+R", click: () => sendCmd("overcharge") },
         { type: "separator" },
@@ -50,6 +53,7 @@ function createMenu() {
         { label: "Senaryo 2: Plazma Fırkateyni Kuşatması", click: () => sendCmd("scenario", "frigate") },
         { label: "Senaryo 3: Leviathan Ana Gemi Süper-Işını", click: () => sendCmd("scenario", "leviathan") },
         { label: "Senaryo 4: Tam Ölçekli İstila (Kıyamet Testi)", click: () => sendCmd("scenario", "armageddon") },
+        { label: "Senaryo 5: Mutlak Engelleme (5 Katman Otonom)", click: () => sendCmd("scenario", "full_defense") },
         { type: "separator" },
         { label: "Saldırıyı Durdur & Kalibre Et", click: () => sendCmd("stopScenario") }
       ]
