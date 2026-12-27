@@ -1,7 +1,7 @@
 {
   "name": "selene-l1-uzay-ussu-desktop",
   "productName": "SELENE-L1 Uzay Ussu & AEGIS Kalkan",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Dünya-Ay EML-1 Cislunar Uzay Üssü, 3D Gezegen Gözlemevi, Uzay Aracı Filosu ve AEGIS Kuantum Gezegen Savunma Kalkanı Masaüstü Uygulaması",
   "main": "electron/main.js",
   "scripts": {
@@ -32,7 +32,9 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },
@@ -44,11 +46,16 @@
       "shortcutName": "SELENE-L1 Uzay Ussu"
     },
     "linux": {
-      "target": ["AppImage", "deb"],
+      "target": [
+        "AppImage",
+        "deb"
+      ],
       "category": "Science"
     },
     "mac": {
-      "target": ["dmg"],
+      "target": [
+        "dmg"
+      ],
       "category": "public.app-category.simulation-games"
     }
   }

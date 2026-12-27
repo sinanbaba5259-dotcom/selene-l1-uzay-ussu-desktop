@@ -281,55 +281,68 @@
       </div>
 
       <!-- Mode Switcher -->
-      <nav class="glass-panel rounded-xl p-1 flex items-center gap-1 pointer-events-auto overflow-x-auto max-w-full" aria-label="İstasyon Modları">
-        <button id="tab-station" class="nav-btn active px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium tracking-wide whitespace-nowrap" onclick="setMode('station')">
-          İstasyon &amp; Mimari
+      <nav class="glass-panel rounded-xl p-1 flex items-center gap-0.5 pointer-events-auto overflow-x-auto max-w-full" aria-label="İstasyon Modları">
+        <button id="tab-station" class="nav-btn active px-2 py-1.5 rounded-lg text-[11px] font-medium tracking-wide whitespace-nowrap" onclick="setMode('station')">
+          İstasyon
         </button>
-        <button id="tab-defense" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium tracking-wide whitespace-nowrap flex items-center gap-1.5" onclick="setMode('defense')">
-          <span id="navShieldDot" class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+        <button id="tab-defense" class="nav-btn px-2 py-1.5 rounded-lg text-[11px] font-medium tracking-wide whitespace-nowrap flex items-center gap-1" onclick="setMode('defense')">
+          <span id="navShieldDot" class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
           <span>Kalkan &amp; Savunma</span>
         </button>
-        <button id="tab-observatory" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium tracking-wide whitespace-nowrap" onclick="setMode('observatory')">
-          Gezegen Gözlemevi
+        <button id="tab-cockpit" class="nav-btn px-2 py-1.5 rounded-lg text-[11px] font-medium tracking-wide whitespace-nowrap" onclick="setMode('cockpit')">
+          Kokpit &amp; FPS
         </button>
-        <button id="tab-fleet" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium tracking-wide whitespace-nowrap" onclick="setMode('fleet')">
-          Uzay Aracı &amp; Sefer
+        <button id="tab-lunar" class="nav-btn px-2 py-1.5 rounded-lg text-[11px] font-medium tracking-wide whitespace-nowrap" onclick="setMode('lunar')">
+          Artemis Ay Üssü
         </button>
-        <button id="tab-map" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium tracking-wide whitespace-nowrap" onclick="toggleSolarMap()">
-          L1 &amp; Harita
+        <button id="tab-observatory" class="nav-btn px-2 py-1.5 rounded-lg text-[11px] font-medium tracking-wide whitespace-nowrap" onclick="setMode('observatory')">
+          Gözlemevi
+        </button>
+        <button id="tab-fleet" class="nav-btn px-2 py-1.5 rounded-lg text-[11px] font-medium tracking-wide whitespace-nowrap" onclick="setMode('fleet')">
+          Filo &amp; İniş
+        </button>
+        <button id="tab-map" class="nav-btn px-2 py-1.5 rounded-lg text-[11px] font-medium tracking-wide whitespace-nowrap" onclick="toggleSolarMap()">
+          Harita
         </button>
       </nav>
 
-      <!-- Cinema Controls + Telemetry + Audio + HUD Toggle -->
-      <div class="flex items-center gap-1.5 pointer-events-auto shrink-0">
-        <div class="glass-chip rounded-xl px-2.5 py-1 hidden 2xl:flex items-center gap-3 text-[11px] mono">
+      <!-- Cinema Controls + Telemetry + ATENA Voice AI + Audio + HUD Toggle -->
+      <div class="flex items-center gap-1 pointer-events-auto shrink-0">
+        <div class="glass-chip rounded-xl px-2 py-1 hidden 2xl:flex items-center gap-2.5 text-[10.5px] mono">
           <div>
-            <span class="text-slate-400 text-[9px] block leading-none">DÜNYA</span>
-            <span class="text-sky-300 font-medium">326.400 km</span>
-          </div>
-          <div class="h-5 w-px bg-slate-700/70"></div>
-          <div>
-            <span class="text-slate-400 text-[9px] block leading-none">AEGIS KALKAN</span>
+            <span class="text-slate-400 text-[8.5px] block leading-none">KALKAN</span>
             <span id="hdrShieldStat" class="text-cyan-300 font-medium">%100 AKTİF</span>
           </div>
-          <div class="h-5 w-px bg-slate-700/70"></div>
+          <div class="h-4 w-px bg-slate-700/70"></div>
           <div>
-            <span class="text-slate-400 text-[9px] block leading-none">TEHDİT</span>
+            <span class="text-slate-400 text-[8.5px] block leading-none">TEHDİT</span>
             <span id="hdrThreatStat" class="text-emerald-300 font-medium">TEMİZ</span>
           </div>
         </div>
-        <button id="btnAudio" class="glass-panel rounded-xl px-2.5 py-2 text-xs text-slate-300 hover:text-sky-300 transition whitespace-nowrap" onclick="toggleAudio()" title="Sinematik Uzay Ambiyans Sesi">
+        <button id="btnVoiceAi" class="glass-panel rounded-xl px-2 py-1.5 text-[11px] text-cyan-300 border-cyan-400/35 hover:text-white transition whitespace-nowrap" onclick="toggleVoiceOfficer()" title="ATENA Türkçe Sesli Komuta Subayı">
+          <span id="voiceAiLabel">AI Ses: AÇIK</span>
+        </button>
+        <button id="btnAudio" class="glass-panel rounded-xl px-2 py-1.5 text-[11px] text-slate-300 hover:text-sky-300 transition whitespace-nowrap" onclick="toggleAudio()" title="Sinematik Uzay Ambiyans Sesi">
           <span id="audioLabel">Ses: KAPALI</span>
         </button>
-        <button id="btnCinema" class="amber-btn rounded-xl px-2.5 py-2 text-xs font-medium whitespace-nowrap" onclick="toggleCinemaMode()" title="Tam Ekran IMAX Sinema Turu">
-          Sinema Modu
+        <button id="btnCinema" class="amber-btn rounded-xl px-2 py-1.5 text-[11px] font-medium whitespace-nowrap" onclick="toggleCinemaMode()" title="Tam Ekran IMAX Sinema Turu">
+          Sinema
         </button>
-        <button id="togglePanelsBtn" class="glass-panel rounded-xl px-2.5 py-2 text-xs text-slate-200 hover:text-sky-300 transition whitespace-nowrap" onclick="toggleHudPanels()">
+        <button id="togglePanelsBtn" class="glass-panel rounded-xl px-2 py-1.5 text-[11px] text-slate-200 hover:text-sky-300 transition whitespace-nowrap" onclick="toggleHudPanels()">
           <span id="togglePanelsLabel">HUD Gizle</span>
         </button>
       </div>
     </div>
   </header>
+
+  <!-- ATENA AI VOICE SUBTITLE TOAST -->
+  <div id="voiceToast" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-30 pointer-events-none px-4 max-w-[680px]">
+    <div class="glass-panel rounded-xl px-4 py-2 flex items-center gap-2.5 border-cyan-400/45 bg-slate-950/85">
+      <span class="w-2 h-2 rounded-full bg-cyan-400 pulse-soft shrink-0"></span>
+      <span class="mono text-[10px] text-cyan-300 font-bold tracking-wider shrink-0">ATENA AI:</span>
+      <span id="voiceToastText" class="text-xs text-slate-100 leading-snug">Sistemler çevrimiçi.</span>
+    </div>
+  </div>
 
   <!-- FLOATING TOP-CENTER DEFENSE ALERT BANNER -->
   <div id="defenseAlertBanner" class="hidden fixed top-[66px] left-1/2 -translate-x-1/2 z-30 pointer-events-none px-4">
@@ -541,6 +554,28 @@
         He-3 Darbesi — Kalkanları %100 Doldur
       </button>
 
+      <!-- Super-Weapons, Orbital Satellites & Repair Drones -->
+      <div class="border-t border-slate-700/60 pt-2 space-y-1.5">
+        <div class="text-[10.5px] font-semibold uppercase tracking-wider text-amber-300">Süper Silahlar, Uydular &amp; Bakım</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="btnHelios" class="amber-btn rounded-xl py-1.5 px-2 text-[10.5px] font-semibold" onclick="fireHeliosSolarLaser()">
+            Helios Güneş Lazeri
+          </button>
+          <button id="btnSatRing" class="shield-btn rounded-xl py-1.5 px-2 text-[10.5px] font-semibold" onclick="toggleAegisSatellites()">
+            12x Uydu: AÇIK
+          </button>
+          <button id="btnRepairDrones" class="emerald-btn rounded-xl py-1.5 px-2 text-[10.5px] font-semibold" onclick="deployRepairDrones()">
+            Onarım Robotları
+          </button>
+          <button id="btnSolarStorm" class="danger-btn rounded-xl py-1.5 px-2 text-[10.5px] font-semibold" onclick="triggerSolarStormCME()">
+            Güneş Fırtınası (CME)
+          </button>
+        </div>
+        <button id="btnAstShower" class="item-btn w-full rounded-xl py-1.5 px-2 text-[10.5px] text-amber-200 hover:text-white" onclick="triggerAsteroidShower()">
+          Asteroit Kuşağı Yağmuru Simülasyonu (6x)
+        </button>
+      </div>
+
       <!-- Attack Scenarios -->
       <div class="border-t border-slate-700/60 pt-2">
         <div class="flex items-center justify-between mb-1.5">
@@ -550,6 +585,93 @@
           </button>
         </div>
         <div id="scenarioList" class="flex flex-col gap-1.5"></div>
+      </div>
+    </div>
+
+    <!-- FIRST-PERSON COCKPIT, BRIDGE & BIOSPHERE WALK CONTROLS -->
+    <div id="left-cockpit" class="hidden glass-panel rounded-2xl p-3.5 flex-col gap-2.5 max-h-full overflow-y-auto thin-scroll pointer-events-auto">
+      <div class="flex items-center justify-between border-b border-slate-700/60 pb-2">
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-sky-300">1. Şahıs &amp; Kokpit Modu</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">İstasyon İçi Yürüyüş &amp; Manuel Uçuş</p>
+        </div>
+        <span class="mono text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-400/40">FPS CANLI</span>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <button id="fps-bridge" class="item-btn active rounded-xl px-3 py-2 text-left" onclick="setCockpitView('bridge')">
+          <div class="text-xs font-semibold text-slate-100">1. Kaptan Köşkü (360° Kupola)</div>
+          <div class="text-[10.5px] text-slate-400 mt-0.5">Zırhlı cam köprüden dev Dünya ve savaşı içeriden izleyin</div>
+        </button>
+        <button id="fps-biosphere" class="item-btn rounded-xl px-3 py-2 text-left" onclick="setCockpitView('biosphere')">
+          <div class="text-xs font-semibold text-emerald-200">2. Alpha Biyosfer Serası (0.85G)</div>
+          <div class="text-[10.5px] text-slate-400 mt-0.5">Hidroponik yeşil tünelde WASD ile yürüyün, dışarıda Dünya döner</div>
+        </button>
+        <button id="fps-pilot" class="item-btn rounded-xl px-3 py-2 text-left" onclick="setCockpitView('pilot')">
+          <div class="text-xs font-semibold text-amber-200">3. Ares-IX Kokpit (Manuel Uçuş)</div>
+          <div class="text-[10.5px] text-slate-400 mt-0.5">WASD + Q/E ile gemiyi sürün, SPACE ile çift füzyon lazeri ateşleyin!</div>
+        </button>
+      </div>
+
+      <div class="rounded-xl bg-slate-950/75 border border-slate-700/50 p-2.5 space-y-1.5 text-[11px] mono">
+        <div class="text-[10px] text-sky-300 uppercase">Klavye &amp; Fare Kontrolleri</div>
+        <div class="flex justify-between"><span class="text-slate-400">W / S</span><span class="text-slate-200">İleri / Geri İtki (Yürü)</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">A / D</span><span class="text-slate-200">Sola / Sağa Manevra</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Q / E</span><span class="text-slate-200">Yüksel / Alçal (Ares-IX)</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">BOŞLUK</span><span class="text-amber-300">Çift Füzyon Lazeri Ateşle</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">FARE SÜRÜKLE</span><span class="text-slate-200">360° Kokpit Bakışı</span></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5">
+        <button class="amber-btn rounded-xl py-2 px-2 text-[11px] font-semibold" onclick="firePilotLasers()">
+          Lazer Ateşle (Space)
+        </button>
+        <button class="item-btn rounded-xl py-2 px-2 text-[11px] text-sky-200" onclick="resetCockpitPosition()">
+          Konumu Sıfırla
+        </button>
+      </div>
+      <button class="danger-btn w-full rounded-xl py-2 px-2 text-[11px] font-semibold" onclick="spawnCockpitSkirmish()">
+        Kokpit Önünde Uzaylı Çatışması Başlat!
+      </button>
+    </div>
+
+    <!-- ARTEMIS LUNAR SURFACE BASE & HE-3 LOGISTICS CONTROLS -->
+    <div id="left-lunar" class="hidden glass-panel rounded-2xl p-3.5 flex-col gap-2.5 max-h-full overflow-y-auto thin-scroll pointer-events-auto">
+      <div class="flex items-center justify-between border-b border-slate-700/60 pb-2">
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-amber-300">ARTEMİS-AY Üssü</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Shackleton Krateri • 58.000 km</p>
+        </div>
+        <span class="mono text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/40">0.165G AY</span>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Ay Güney Kutbu'ndaki <strong>ARTEMİS-AY</strong> madencilik üssü, regolitten <strong>Helyum-3</strong> ve krater buzundan <strong>LH2/O₂</strong> üretip otonom kargo mekikleriyle SELENE-L1 reaktörünü ve AEGIS kalkanını canlı besler.
+      </p>
+
+      <div class="space-y-1.5">
+        <button id="btnLaunchHe3" class="amber-btn w-full rounded-xl py-2.5 px-3 text-xs font-semibold tracking-wide" onclick="launchLunarCargoShuttle()">
+          He-3 Kargo Mekiği Fırlat → SELENE-L1
+        </button>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button class="action-btn rounded-xl py-2 px-2 text-[11px] font-semibold" onclick="upgradeLunarMiners()">
+            +1 He-3 Madenci
+          </button>
+          <button class="shield-btn rounded-xl py-2 px-2 text-[11px] font-semibold" onclick="upgradeLunarRefinery()">
+            Rafineri Hızlandır
+          </button>
+        </div>
+        <button id="btnAutoLogistics" class="emerald-btn w-full rounded-xl py-1.5 px-2.5 text-[11px] font-semibold flex items-center justify-between" onclick="toggleAutoLogistics()">
+          <span>Otonom L1 Yakıt İkmali</span>
+          <span id="autoLogisticsLabel" class="mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-950/70 text-emerald-200">AÇIK</span>
+        </button>
+      </div>
+
+      <div class="rounded-xl bg-slate-950/75 border border-slate-700/50 p-2.5 space-y-1.5 text-xs mono">
+        <div class="text-[10px] text-amber-300 uppercase">Üs Altyapı Kapasitesi</div>
+        <div class="flex justify-between"><span class="text-slate-400">Aktif Madenci</span><span id="lunMinersVal" class="text-slate-100">4 Ünite</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Rafineri Seviyesi</span><span id="lunRefVal" class="text-sky-300">Seviye 2</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Üretim Hızı</span><span id="lunRateVal" class="text-emerald-300">+8.0 t/dk</span></div>
       </div>
     </div>
   </aside>
@@ -670,6 +792,9 @@
           <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-soft"></span>
           <span id="orbitStatusText">Düşük Yörünge Stabil — Görev Hazır</span>
         </div>
+        <button id="btnPlanetaryLanding" class="emerald-btn w-full py-2.5 px-3 rounded-xl text-xs font-semibold tracking-wide" onclick="startPlanetaryLanding()">
+          Yüzeye İniş Yap &amp; Koloni Kur ↓
+        </button>
         <div class="grid grid-cols-2 gap-2">
           <button class="action-btn py-2 px-2 rounded-xl text-[11px] font-semibold" onclick="triggerOrbitalScan()">
             Yüzey Taraması
@@ -680,6 +805,46 @@
         </div>
         <button class="item-btn w-full py-2 px-3 rounded-xl text-xs font-medium text-sky-200 hover:text-white" onclick="returnToStation()">
           ← SELENE-L1 Üssüne Dönüş Uçuşu
+        </button>
+      </div>
+
+      <!-- ATMOSPHERIC ENTRY / DESCENT CONTROLS -->
+      <div id="descentControls" class="hidden space-y-2 border-t border-amber-500/40 pt-2.5">
+        <div class="flex items-center justify-between text-[11px] mono">
+          <span class="text-amber-300 font-semibold">ATMOSFER GİRİŞİ &amp; ISI KALKANI</span>
+          <span id="descentAltVal" class="text-amber-200">120 km</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+          <div id="descentBar" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-orange-400 to-emerald-400 transition-all duration-150" style="width:0%"></div>
+        </div>
+        <div class="flex justify-between text-[10px] mono text-slate-400">
+          <span>Isı Kalkanı: <strong id="heatShieldVal" class="text-orange-300">420 °C</strong></span>
+          <span class="text-amber-300">RETRO İTKİ AKTİF</span>
+        </div>
+      </div>
+
+      <!-- PLANETARY SURFACE COLONY & ROVER CONTROLS -->
+      <div id="surfaceControls" class="hidden space-y-2 border-t border-emerald-500/40 pt-2.5">
+        <div class="text-[11px] text-emerald-300 mono flex items-center justify-between">
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-soft"></span>
+            <span id="surfaceLocationLabel">Yüzey Üssü Aktif</span>
+          </span>
+          <span id="surfaceColonyCount" class="text-amber-300">0 Kubbe</span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="btnRoverToggle" class="amber-btn py-2 px-2 rounded-xl text-[11px] font-semibold" onclick="toggleRoverDrive()">
+            Keşif Aracı (Rover) Sür
+          </button>
+          <button class="emerald-btn py-2 px-2 rounded-xl text-[11px] font-semibold" onclick="buildSurfaceColony()">
+            + Koloni Kubbesi Kur
+          </button>
+        </div>
+        <div class="text-[10px] mono text-slate-400 bg-slate-950/70 rounded-lg px-2 py-1 border border-slate-700/50">
+          Rover Kontrolleri: <strong class="text-slate-200">W/A/S/D</strong> veya Otonom Gezinti
+        </div>
+        <button class="action-btn w-full py-2 px-3 rounded-xl text-xs font-semibold" onclick="launchFromSurface()">
+          ↑ Yörüngeye Kalkış Yap
         </button>
       </div>
 
@@ -739,6 +904,24 @@
         <div id="lyr-grav"   class="rounded-lg py-1 px-0.5 bg-violet-500/15 text-violet-200 border border-violet-400/35">L1-ÇEKİM</div>
       </div>
 
+      <!-- Module Integrity & Space Weather Card -->
+      <div class="rounded-xl bg-slate-950/75 border border-slate-700/50 p-2.5 space-y-1.5">
+        <div class="flex items-center justify-between text-[10px] mono">
+          <span class="text-slate-400 uppercase">ÜS MODÜL BÜTÜNLÜĞÜ &amp; UZAY HAVASI</span>
+          <span id="cmeStatusBadge" class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">GÜNEŞ SAKİN</span>
+        </div>
+        <div class="grid grid-cols-2 gap-x-2.5 gap-y-1 text-[10px] mono">
+          <div class="flex justify-between"><span class="text-slate-400">Güneş Panelleri</span><span id="modHp-solar" class="text-emerald-300">100%</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Dış Zırh Gövde</span><span id="modHp-armor" class="text-emerald-300">100%</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Kalkan Jeneratör</span><span id="modHp-shield" class="text-emerald-300">100%</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Kuantum Sensör</span><span id="modHp-sensor" class="text-emerald-300">100%</span></div>
+        </div>
+        <div class="flex items-center justify-between text-[10px] mono text-slate-400 border-t border-slate-800 pt-1">
+          <span>AEGIS 12x Uydu Ağı: <strong id="satRingStatus" class="text-cyan-300">AKTİF (+5.5%/sn)</strong></span>
+          <span id="repairStatusBadge" class="text-slate-400">Onarım Hazır</span>
+        </div>
+      </div>
+
       <!-- Live Tactical Defense Radar SVG -->
       <div class="rounded-xl bg-slate-950/85 border border-slate-700/50 p-2">
         <div class="flex items-center justify-between text-[10px] mono text-slate-400 mb-1">
@@ -768,6 +951,94 @@
       <div class="rounded-xl bg-slate-950/75 border border-slate-700/50 p-2.5">
         <div class="text-[10px] mono uppercase tracking-wider text-slate-400 mb-1">Savunma Harekat Günlüğü</div>
         <div id="defenseLog" class="text-[11px] mono text-slate-300 space-y-1 max-h-[112px] overflow-y-auto thin-scroll"></div>
+      </div>
+    </div>
+
+    <!-- COCKPIT & FIRST-PERSON TELEMETRY CARD -->
+    <div id="right-cockpit" class="hidden glass-panel rounded-2xl p-4 flex-col gap-3 max-h-full overflow-y-auto thin-scroll pointer-events-auto">
+      <div class="flex items-start justify-between gap-2 border-b border-slate-700/60 pb-2.5">
+        <div>
+          <div class="mono text-[11px] text-sky-400 tracking-widest">1. ŞAHIS &amp; KOKPİT TELEMETRİSİ</div>
+          <h3 id="cockpitViewTitle" class="text-base font-semibold text-slate-100 mt-0.5">Kaptan Köşkü (360° Kupola)</h3>
+        </div>
+        <span id="cockpitModeBadge" class="mono text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/35 shrink-0">KÖPRÜ</span>
+      </div>
+
+      <p id="cockpitViewDesc" class="text-xs leading-relaxed text-slate-300">
+        SELENE-L1 Komuta Kulesi 360° panoramik zırhlı cam kupolasından dışarıdaki dev Dünya'yı, Ay'ı ve canlı uzaylı savunma savaşını içeriden yönetiyorsunuz.
+      </p>
+
+      <div class="grid grid-cols-2 gap-2 text-xs mono">
+        <div class="rounded-xl bg-slate-900/75 border border-slate-700/50 p-2">
+          <div class="text-[10px] text-slate-400">HIZ / HAREKET</div>
+          <div id="cockpitSpeedVal" class="text-sm font-semibold text-sky-300 mt-0.5">0.0 m/s</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/75 border border-slate-700/50 p-2">
+          <div class="text-[10px] text-slate-400">PİLOT İMHA</div>
+          <div id="cockpitKillsVal" class="text-sm font-semibold text-amber-300 mt-0.5">0 Hedef</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/75 border border-slate-700/50 p-2">
+          <div class="text-[10px] text-slate-400">KONUM (X, Y, Z)</div>
+          <div id="cockpitPosVal" class="text-[11px] font-semibold text-slate-200 mt-0.5">0.0, 6.2, 0.4</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/75 border border-slate-700/50 p-2">
+          <div class="text-[10px] text-slate-400">YAPAY YERÇEKİMİ</div>
+          <div id="cockpitGravVal" class="text-sm font-semibold text-emerald-300 mt-0.5">0.15 G</div>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-slate-950/75 border border-slate-700/50 p-2.5 text-[11px] text-slate-300 space-y-1">
+        <div class="text-[10px] mono uppercase text-amber-300">Taktik İpucu</div>
+        <p id="cockpitTipText" class="leading-relaxed">Fareyi sürükleyerek 360° etrafa bakın. "Ares-IX Kokpit" modunda WASD+Q/E ile özgürce uçup SPACE tuşuyla uzaylı gemilerini bizzat vurabilirsiniz!</p>
+      </div>
+    </div>
+
+    <!-- ARTEMIS LUNAR BASE & HE-3 LOGISTICS TELEMETRY CARD -->
+    <div id="right-lunar" class="hidden glass-panel rounded-2xl p-4 flex-col gap-3 max-h-full overflow-y-auto thin-scroll pointer-events-auto">
+      <div class="flex items-start justify-between gap-2 border-b border-slate-700/60 pb-2.5">
+        <div>
+          <div class="mono text-[11px] text-amber-400 tracking-widest">SHACKLETON KRATERİ TELEMETRİ</div>
+          <h3 class="text-base font-semibold text-slate-100 mt-0.5">He-3 &amp; Buz Lojistik Hattı</h3>
+        </div>
+        <span class="mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 shrink-0">HAT AKTİF</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 text-xs mono">
+        <div class="rounded-xl bg-slate-900/75 border border-slate-700/50 p-2">
+          <div class="text-[10px] text-slate-400">HELYUM-3 STOK</div>
+          <div id="lunHe3Val" class="text-sm font-bold text-amber-300 mt-0.5">120.0 t</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/75 border border-slate-700/50 p-2">
+          <div class="text-[10px] text-slate-400">KRATER BUZU / LH2</div>
+          <div id="lunIceVal" class="text-sm font-bold text-sky-300 mt-0.5">240.0 t</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/75 border border-slate-700/50 p-2">
+          <div class="text-[10px] text-slate-400">L1 TESLİM TOPLAM</div>
+          <div id="lunDeliveredVal" class="text-sm font-bold text-emerald-300 mt-0.5">480 t</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/75 border border-slate-700/50 p-2">
+          <div class="text-[10px] text-slate-400">REAKTÖR BESLEME</div>
+          <div id="lunReactorFeed" class="text-sm font-bold text-cyan-300 mt-0.5">480 MW</div>
+        </div>
+      </div>
+
+      <!-- Shuttle Transfer Progress -->
+      <div class="rounded-xl bg-slate-950/75 border border-slate-700/50 p-2.5 space-y-1.5">
+        <div class="flex items-center justify-between text-[11px] mono">
+          <span class="text-amber-300 font-semibold">KARGO MEKİĞİ: ARTEMİS → L1</span>
+          <span id="lunShuttlePct" class="text-slate-300">BEKLEMEDE</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+          <div id="lunShuttleBar" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-sky-400 to-emerald-400 transition-all duration-150" style="width:0%"></div>
+        </div>
+        <div class="text-[10px] mono text-slate-400">
+          Her teslimat SELENE-L1 kapasitörünü <strong class="text-amber-200">+35%</strong>, kalkanları <strong class="text-cyan-200">+18%</strong> doldurur.
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-slate-950/75 border border-slate-700/50 p-2.5">
+        <div class="text-[10px] mono uppercase tracking-wider text-slate-400 mb-1">Ay Lojistik Günlüğü</div>
+        <div id="lunarLog" class="text-[11px] mono text-slate-300 space-y-1 max-h-[124px] overflow-y-auto thin-scroll"></div>
       </div>
     </div>
   </aside>
@@ -2552,6 +2823,67 @@ const soundEngine = {
 };
 
 /* ============================================================================
+   5B. ATENA AI TURKISH VOICE COMMAND OFFICER (WEB SPEECH API + SUBTITLE TOAST)
+   ============================================================================ */
+const voiceOfficer = {
+  enabled: true,
+  lastSpokenAt: 0,
+  toastTimer: null,
+  trVoice: null,
+  pickVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    this.trVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith("tr")) || null;
+    return this.trVoice;
+  },
+  speak(text, priority = false) {
+    if (!text) return;
+    const now = performance.now();
+    if (!priority && now - this.lastSpokenAt < 2600) return;
+    this.lastSpokenAt = now;
+
+    // Show live bridge subtitle toast even if browser has no TTS voices
+    const toast = document.getElementById("voiceToast");
+    const toastTxt = document.getElementById("voiceToastText");
+    if (toast && toastTxt) {
+      toastTxt.textContent = text;
+      toast.classList.remove("hidden");
+      clearTimeout(this.toastTimer);
+      this.toastTimer = setTimeout(() => toast.classList.add("hidden"), 5600);
+    }
+
+    if (!this.enabled || !("speechSynthesis" in window)) return;
+    try {
+      if (priority) window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "tr-TR";
+      u.rate = 1.03;
+      u.pitch = 1.04;
+      u.volume = 0.92;
+      const v = this.trVoice || this.pickVoice();
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  },
+  toggle() {
+    this.enabled = !this.enabled;
+    if (!this.enabled && "speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    const lbl = document.getElementById("voiceAiLabel");
+    const btn = document.getElementById("btnVoiceAi");
+    if (lbl) lbl.textContent = this.enabled ? "AI Ses: AÇIK" : "AI Ses: KAPALI";
+    if (btn) btn.classList.toggle("text-emerald-300", this.enabled);
+    if (this.enabled) this.speak("ATENA yapay zeka sesli komuta subayı aktif. Tüm SELENE L1 sistemleri emrinizde.", true);
+    return this.enabled;
+  }
+};
+if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+  window.speechSynthesis.onvoiceschanged = () => voiceOfficer.pickVoice();
+}
+function toggleVoiceOfficer() { voiceOfficer.toggle(); }
+
+/* ============================================================================
    6. APPLICATION STATE & ENGINE GLOBALS
    ============================================================================ */
 const state = {
@@ -2582,7 +2914,33 @@ const state = {
     phase: "docked", targetIdx: 4, shipId: "ares",
     progress: 0, undockT: 0, timeWarp: 1,
     elapsedDays: 0, totalDays: 12, speedKms: 0, fuelPct: 100,
-    scanPulse: 0, scanning: false, probes: []
+    scanPulse: 0, scanning: false, probes: [],
+    descentT: 0, landingAltKm: 120, heatShieldTemp: 45,
+    roverDeployed: false, roverDriving: false,
+    roverPos: [2.8, 0, 2.2], roverYaw: 0.45,
+    coloniesByPlanet: {}
+  },
+  cockpit: {
+    view: "bridge", // bridge | biosphere | pilot
+    walkPos: [0, 0.0, 2.0],
+    pilotPos: [2.2, 2.4, 15.0],
+    pilotVel: [0, 0, 0],
+    pilotSpeed: 0,
+    pilotKills: 0,
+    pilotLaserCd: 0,
+    keys: {}
+  },
+  lunar: {
+    he3: 120.0,
+    ice: 240.0,
+    miners: 4,
+    refineryLvl: 2,
+    deliveredHe3: 480,
+    autoLogistics: true,
+    shuttleActive: false,
+    shuttleT: 0,
+    autoTimer: 6.0,
+    lastUiSync: 0
   },
   defense: {
     shieldsActive: true,
@@ -2603,6 +2961,8 @@ const state = {
     lasers: [],
     railBeams: [],
     gravBeams: [],
+    heliosBeams: [],
+    pilotBeams: [],
     explosions: [],
     empWaves: [],
     earthImpacts: [],
@@ -2614,6 +2974,21 @@ const state = {
     ciwsCooldown: 0,
     railCooldown: 0,
     gravCooldown: 0,
+    heliosCooldown: 0,
+    satellitesActive: true,
+    satLaserCd: 0,
+    cmeActive: false,
+    cmeTimer: 0,
+    cmeParticles: Array.from({ length: 42 }, (_, i) => ({
+      offset: (i / 42) * 140 - 40,
+      y: ((i * 37) % 34) - 17,
+      z: ((i * 53) % 56) - 28,
+      spd: 24 + (i % 7) * 5
+    })),
+    modulesHp: { solar: 100, armor: 100, shield: 100, sensor: 100 },
+    repairActive: false,
+    repairTimer: 0,
+    weldingSparks: [],
     lastUiSync: 0,
     mothershipBeamActive: false,
     mothershipBeamStart: [0, 0, 0],
@@ -3408,6 +3783,12 @@ function registerShieldImpact(target, hitPos, heavy = false) {
   const arr = target === "earth" ? d.earthImpacts : d.stationImpacts;
   arr.unshift({ dir, age: 0.0 });
   if (arr.length > 6) arr.pop();
+  // Minor module wear on heavy station hits so repair drones have live restoration work
+  if (target === "station") {
+    const keys = ["solar", "armor", "shield", "sensor"];
+    const k = keys[Math.floor(Math.random() * keys.length)];
+    d.modulesHp[k] = Math.max(24, d.modulesHp[k] - (heavy ? 5.5 : 2.0));
+  }
   soundEngine.playShieldHit(heavy);
 }
 
@@ -3423,8 +3804,10 @@ function updateDefenseSimulation(dt) {
   }
   if (d.overchargeFlash > 0) d.overchargeFlash = Math.max(0, d.overchargeFlash - dt * 1.4);
   if (d.victoryBannerTimer > 0) d.victoryBannerTimer = Math.max(0, d.victoryBannerTimer - dt);
+  if (d.heliosCooldown > 0) d.heliosCooldown = Math.max(0, d.heliosCooldown - dt);
+  if (d.satLaserCd > 0) d.satLaserCd = Math.max(0, d.satLaserCd - dt);
 
-  // Shield regeneration & Overdrive capacitor drain
+  // Shield regeneration & Overdrive capacitor drain (boosted by 12x AEGIS Satellites & Solar Module health)
   const modeDrain = d.shieldMode === "overdrive" ? 7.5 : -5.5;
   d.capacitor = Math.max(0, Math.min(100, d.capacitor - modeDrain * dt));
   if (d.shieldMode === "overdrive" && d.capacitor <= 2) {
@@ -3432,11 +3815,94 @@ function updateDefenseSimulation(dt) {
     addDefenseLog("Kapasitör eşiğe ulaştı — Kalkan otomatik olarak Dengeli Kuantum moduna döndü.");
   }
 
+  const solarEff = 0.55 + 0.45 * (d.modulesHp.solar / 100);
+  const satBonus = d.satellitesActive ? 5.5 : 0.0;
   if (d.shieldsActive) {
-    const earthRegen = (d.powerEarth / 50) * (d.shieldMode === "overdrive" ? 9.0 : 3.2);
-    const statRegen  = (d.powerStation / 30) * (d.shieldMode === "overdrive" ? 9.0 : 3.4);
+    const earthRegen = ((d.powerEarth / 50) * (d.shieldMode === "overdrive" ? 9.0 : 3.2) + satBonus) * solarEff;
+    const statRegen  = (d.powerStation / 30) * (d.shieldMode === "overdrive" ? 9.0 : 3.4) * solarEff;
     d.earthShield = Math.min(100, d.earthShield + earthRegen * dt);
     d.stationShield = Math.min(100, d.stationShield + statRegen * dt);
+  }
+
+  // 12x AEGIS Orbital Satellites active point-defense laser zaps near Earth
+  if (d.satellitesActive && d.enemies.length > 0 && d.satLaserCd <= 0) {
+    d.satLaserCd = 0.45;
+    let best = null, bestDist = 78.0;
+    for (const e of d.enemies) {
+      const dist = Math.hypot(e.pos[0] - EARTH_L1_POS[0], e.pos[1] - EARTH_L1_POS[1], e.pos[2] - EARTH_L1_POS[2]);
+      if (dist < bestDist) { bestDist = dist; best = e; }
+    }
+    if (best) {
+      const satIdx = Math.floor(state.time * 3) % 12;
+      const satAng = satIdx * (Math.PI * 2 / 12) + state.time * 0.28;
+      const satPos = [
+        EARTH_L1_POS[0] + Math.cos(satAng) * 39.2,
+        EARTH_L1_POS[1] + Math.sin(satAng * 2.0) * 8.5,
+        EARTH_L1_POS[2] + Math.sin(satAng) * 39.2
+      ];
+      d.lasers.push({ start: satPos, end: [...best.pos], age: 0, col: [0.18, 1.35, 1.65] });
+      best.hp -= 16;
+      if (best.hp <= 0) {
+        const idx = d.enemies.indexOf(best);
+        if (idx >= 0) d.enemies.splice(idx, 1);
+        d.destroyedCount++;
+        d.explosions.push({ pos: [...best.pos], age: 0, maxR: 2.0, col: [0.35, 1.35, 1.6] });
+        addDefenseLog(`AEGIS UYDU AĞI: ${best.label} yörünge çemberinde imha edildi!`);
+      }
+    }
+  }
+
+  // Coronal Mass Ejection (CME) Solar Storm simulation
+  if (d.cmeActive) {
+    d.cmeTimer -= dt;
+    for (const pt of d.cmeParticles) {
+      pt.offset += pt.spd * dt;
+      if (pt.offset > 95) pt.offset = -55;
+    }
+    if (d.shieldsActive && d.earthShield > 5) {
+      d.earthShield = Math.max(8, d.earthShield - 2.4 * dt);
+      d.stationShield = Math.max(8, d.stationShield - 2.1 * dt);
+      d.absorbedTJ += 3.2 * dt;
+    } else {
+      d.modulesHp.solar = Math.max(20, d.modulesHp.solar - 4.8 * dt);
+      d.modulesHp.sensor = Math.max(20, d.modulesHp.sensor - 3.6 * dt);
+      d.earthDamage = Math.min(100, d.earthDamage + 0.35 * dt);
+    }
+    if (d.cmeTimer <= 0) {
+      d.cmeActive = false;
+      addDefenseLog("GÜNEŞ FIRTINASI (CME) DİNDİ: Kutup auroraları normale dönüyor. Manyetik kalkan tam görev yaptı.");
+      voiceOfficer.speak("Güneş fırtınası tehlikesi sona erdi. Dünya ve SELENE L1 radyasyondan başarıyla korundu.");
+      updateDefenseUI();
+    }
+  }
+
+  // Maintenance Repair Drones & Live Welding Sparks restoring damaged station modules
+  if (d.repairActive) {
+    d.repairTimer -= dt;
+    let allFull = true;
+    for (const k of ["solar", "armor", "shield", "sensor"]) {
+      if (d.modulesHp[k] < 100) {
+        d.modulesHp[k] = Math.min(100, d.modulesHp[k] + 14.5 * dt);
+        if (d.modulesHp[k] < 99.9) allFull = false;
+      }
+    }
+    if (Math.random() < 0.65) {
+      const a = state.time * 1.9 + Math.random() * Math.PI * 2;
+      const rad = 4.6 + Math.random() * 2.2;
+      d.weldingSparks.push({
+        pos: [Math.cos(a) * rad, (Math.random() - 0.5) * 6.5, Math.sin(a) * rad],
+        age: 0
+      });
+    }
+    if (allFull && d.repairTimer <= 0) {
+      d.repairActive = false;
+      addDefenseLog("ONARIM TAMAMLANDI: Tüm SELENE-L1 güneş panelleri, zırh ve sensör modülleri %100 bütünlüğe ulaştı.");
+      voiceOfficer.speak("Onarım robotları görevini tamamladı. İstasyon bütünlüğü yüzde yüz.");
+    }
+  }
+  for (let i = d.weldingSparks.length - 1; i >= 0; i--) {
+    d.weldingSparks[i].age += dt;
+    if (d.weldingSparks[i].age > 0.36) d.weldingSparks.splice(i, 1);
   }
 
   // Update EMP Shockwaves
@@ -3749,6 +4215,7 @@ function updateDefenseSimulation(dt) {
   if (d.activeScenarioId && d.enemies.length === 0) {
     const sc = DEFENSE_SCENARIOS.find(s => s.id === d.activeScenarioId);
     addDefenseLog(`ZAFER! "${sc ? sc.name : 'Saldırı'}" püskürtüldü — Dünya %${(100 - d.earthDamage).toFixed(1)} korundu!`);
+    voiceOfficer.speak(`Zafer! Uzaylı saldırısı tamamen püskürtüldü. Dünya güvende.`);
     d.activeScenarioId = null;
     d.mothershipBeamActive = false;
     d.victoryBannerTimer = 5.5;
@@ -3756,7 +4223,7 @@ function updateDefenseSimulation(dt) {
     updateDefenseUI();
   }
 
-  // Age lasers, railgun beams, gravity beams & explosions
+  // Age lasers, railgun beams, gravity beams, Helios solar beams, pilot beams & explosions
   for (let i = d.lasers.length - 1; i >= 0; i--) {
     d.lasers[i].age += dt;
     if (d.lasers[i].age > 0.22) d.lasers.splice(i, 1);
@@ -3769,6 +4236,14 @@ function updateDefenseSimulation(dt) {
     d.gravBeams[i].age += dt;
     if (d.gravBeams[i].age > 0.85) d.gravBeams.splice(i, 1);
   }
+  for (let i = d.heliosBeams.length - 1; i >= 0; i--) {
+    d.heliosBeams[i].age += dt;
+    if (d.heliosBeams[i].age > 1.35) d.heliosBeams.splice(i, 1);
+  }
+  for (let i = d.pilotBeams.length - 1; i >= 0; i--) {
+    d.pilotBeams[i].age += dt;
+    if (d.pilotBeams[i].age > 0.24) d.pilotBeams.splice(i, 1);
+  }
   for (let i = d.explosions.length - 1; i >= 0; i--) {
     d.explosions[i].age += dt;
     if (d.explosions[i].age > 0.62) d.explosions.splice(i, 1);
@@ -3780,9 +4255,82 @@ function updateDefenseSimulation(dt) {
   }
 }
 
+const HELIOS_MIRROR_POS = [13.8, 9.2, -5.5];
+
 function drawDefenseBattleAndShields() {
   const d = state.defense;
-  const inDefView = (state.mode === "defense") || (state.activeModule === "aegis") || (d.enemies.length > 0);
+  const inDefView = (state.mode === "defense") || (state.mode === "cockpit") || (state.activeModule === "aegis") || (d.enemies.length > 0) || d.cmeActive;
+
+  // 0A. Draw Orbital "HELIOS" Golden Hexagonal Solar Concentrator Mirror Array
+  {
+    const hm = mat4Mul(mat4Translate(...HELIOS_MIRROR_POS), mat4Mul(mat4RotY(-0.55 + Math.sin(state.time * 0.25) * 0.08), mat4RotX(0.32)));
+    const firing = d.heliosBeams.length > 0 ? 1.0 : 0.0;
+    drawStruct(meshes.cylHex, mat4Mul(hm, mat4Scale(2.5, 0.14, 2.5)), [0.95, 0.74, 0.24], {
+      emissive: [0.42 + firing * 1.4, 0.28 + firing * 1.05, 0.06 + firing * 0.4], metal: 0.96, rough: 0.12, pattern: 5
+    });
+    drawStruct(meshes.torusThin, mat4Mul(hm, mat4Scale(2.75, 2.75, 2.75)), [0.78, 0.84, 0.90], { metal: 0.9 });
+    drawStruct(meshes.cone, mat4Mul(hm, mat4Mul(mat4Translate(0, 1.3, 0), mat4Scale(0.32, 1.8, 0.32))), [0.95, 0.82, 0.38], {
+      emissive: [0.6 + firing * 1.3, 0.45 + firing * 1.1, 0.15 + firing * 0.5]
+    });
+    if (firing > 0) {
+      drawFx(meshes.sphereLow, mat4Mul(mat4Translate(...HELIOS_MIRROR_POS), mat4Scale(3.6, 3.6, 3.6)), [1.75, 1.35, 0.42], 0.48, 2);
+    }
+  }
+
+  // 0B. Draw 12x AEGIS Orbital Defense Satellites Ring circling Giant Earth (R = 39.2)
+  if (d.satellitesActive) {
+    const satPositions = [];
+    for (let k = 0; k < 12; k++) {
+      const ang = k * (Math.PI * 2 / 12) + state.time * 0.28;
+      const sp = [
+        EARTH_L1_POS[0] + Math.cos(ang) * 39.2,
+        EARTH_L1_POS[1] + Math.sin(ang * 2.0) * 8.5,
+        EARTH_L1_POS[2] + Math.sin(ang) * 39.2
+      ];
+      satPositions.push(sp);
+      const sm = mat4Mul(mat4Translate(...sp), mat4RotY(-ang));
+      drawStruct(meshes.box, mat4Mul(sm, mat4Scale(1.15, 0.45, 0.45)), [0.85, 0.92, 0.98], { emissive: [0.22, 0.95, 1.45], metal: 0.9 });
+      drawStruct(meshes.box, mat4Mul(sm, mat4Scale(0.22, 0.10, 2.1)), [0.16, 0.42, 0.78], { emissive: [0.08, 0.35, 0.75], pattern: 4 });
+    }
+    if (inDefView) {
+      for (let k = 0; k < 12; k++) {
+        drawBeamBetween(satPositions[k], satPositions[(k + 1) % 12], 0.08, [0.22, 1.08, 1.45], 0.36, 1);
+      }
+    }
+  }
+
+  // 0C. Draw Autonomous Maintenance Repair Drones & Live Welding Sparks around SELENE-L1
+  if (d.repairActive) {
+    for (let k = 0; k < 4; k++) {
+      const a = state.time * 1.45 + k * (Math.PI * 0.5);
+      const rad = 5.4 + Math.sin(state.time * 2.1 + k) * 0.8;
+      const rp = [Math.cos(a) * rad, -2.5 + k * 2.0 + Math.sin(state.time * 3 + k) * 0.6, Math.sin(a) * rad];
+      const rm = mat4Mul(mat4Translate(...rp), mat4RotY(-a));
+      drawStruct(meshes.sphereLow, mat4Mul(rm, mat4Scale(0.32, 0.24, 0.38)), [0.95, 0.78, 0.22], { emissive: [0.8, 0.6, 0.15], metal: 0.85 });
+      const hullPt = [rp[0] * 0.55, rp[1] * 0.85, rp[2] * 0.55];
+      drawBeamBetween(rp, hullPt, 0.055, [0.45, 1.35, 1.75], 0.85, 2);
+    }
+    for (const sp of d.weldingSparks) {
+      const fade = 1.0 - sp.age / 0.36;
+      const r = 0.22 + sp.age * 0.9;
+      drawFx(meshes.sphereLow, mat4Mul(mat4Translate(...sp.pos), mat4Scale(r, r, r)), [1.75, 1.25, 0.45], fade * 0.9, 2);
+    }
+  }
+
+  // 0D. Draw Coronal Mass Ejection (CME) Solar Storm Radiation Sheets & Giant Earth Polar Auroras!
+  if (d.cmeActive) {
+    const sDir = curSunDir;
+    for (const pt of d.cmeParticles) {
+      const p1 = [sDir[0] * (-pt.offset) + pt.z * 0.4, pt.y, sDir[2] * (-pt.offset) - pt.z * 0.6];
+      const p2 = [p1[0] - sDir[0] * 7.5, p1[1] - sDir[1] * 3.0, p1[2] - sDir[2] * 7.5];
+      drawBeamBetween(p1, p2, 0.12, [1.65, 0.95, 0.22], 0.55, 2);
+    }
+    const pulse = 0.75 + 0.28 * Math.sin(state.time * 5.2);
+    const nPole = [EARTH_L1_POS[0], EARTH_L1_POS[1] + EARTH_L1_RADIUS * 0.92, EARTH_L1_POS[2]];
+    const sPole = [EARTH_L1_POS[0], EARTH_L1_POS[1] - EARTH_L1_RADIUS * 0.92, EARTH_L1_POS[2]];
+    drawFx(meshes.torusThin, mat4Mul(mat4Translate(...nPole), mat4Mul(mat4RotX(Math.PI * 0.5), mat4Scale(13.5, 13.5, 4.5))), [0.18, 1.55, 0.92], 0.72 * pulse, 1);
+    drawFx(meshes.torusThin, mat4Mul(mat4Translate(...sPole), mat4Mul(mat4RotX(Math.PI * 0.5), mat4Scale(13.5, 13.5, 4.5))), [0.22, 1.38, 1.45], 0.68 * pulse, 1);
+  }
 
   // 1. Draw Active Alien Vessels, Dropships, Asteroids & Friendly KALKAN-IHA Squadron
   for (const e of d.enemies) drawAlienCraft(e);
@@ -3802,10 +4350,21 @@ function drawDefenseBattleAndShields() {
     drawFx(meshes.sphereLow, mat4Mul(mat4Translate(...d.mothershipBeamEnd), mat4Scale(1.85, 1.85, 1.85)), [1.6, 0.55, 0.75], 0.65, 2);
   }
 
-  // 4. Draw CIWS Lasers, GÖK-MIZRAK Orbital Railgun Beams, L1 Gravity Deflector Beams & Explosions
+  // 4. Draw CIWS Lasers, GÖK-MIZRAK Railgun, L1 Gravity Deflector, HELIOS Solar Laser, Pilot Beams & Explosions
   for (const l of d.lasers) {
     const fade = 1.0 - l.age / 0.22;
     drawBeamBetween(l.start, l.end, 0.085 * fade, l.col, 0.95 * fade, 2);
+  }
+  for (const pb of d.pilotBeams) {
+    const fade = 1.0 - pb.age / 0.24;
+    drawBeamBetween(pb.start, pb.end, 0.11 * fade, [0.35, 1.45, 1.85], 0.98 * fade, 2);
+  }
+  for (const hb of d.heliosBeams) {
+    const fade = 1.0 - hb.age / 1.35;
+    drawBeamBetween(hb.start, hb.end, 0.85 * fade, [1.85, 1.25, 0.22], 0.92 * fade, 1);
+    drawBeamBetween(hb.start, hb.end, 0.34 * fade, [1.95, 1.92, 1.75], 1.0 * fade, 2);
+    const flareR = 2.0 + hb.age * 5.2;
+    drawFx(meshes.sphereLow, mat4Mul(mat4Translate(...hb.end), mat4Scale(flareR, flareR, flareR)), [1.85, 1.35, 0.35], 0.72 * fade, 2);
   }
   for (const rb of d.railBeams) {
     const fade = 1.0 - rb.age / 0.65;
@@ -3844,13 +4403,13 @@ function drawDefenseBattleAndShields() {
     drawBeamBetween([0, 7.15, 0], relayEnd, inDefView ? 0.24 : 0.08, sc, relayAlpha, 1);
 
     // Earth Planetary Hexagonal Aegis Shield Dome (fine 15.5 hex lattice over giant Earth)
-    const earthInt = (inDefView ? 0.78 : 0.24) + d.overchargeFlash * 0.45;
+    const earthInt = (inDefView ? 0.78 : 0.24) + d.overchargeFlash * 0.45 + (d.cmeActive ? 0.28 : 0);
     drawShieldDome(EARTH_L1_POS, EARTH_SHIELD_RADIUS, d.earthShield / 100, earthInt, 15.5, d.earthImpacts);
   }
 
   // 7. Draw SELENE-L1 Station Hexagonal Aegis Shield Dome
   if (d.shieldsActive && d.stationShield > 1 && (inDefView || d.stationImpacts.length > 0 || d.overchargeFlash > 0.05)) {
-    const statInt = (inDefView ? 0.68 : 0.25) + d.overchargeFlash * 0.55;
+    const statInt = (inDefView ? 0.68 : 0.25) + d.overchargeFlash * 0.55 + (d.cmeActive ? 0.25 : 0);
     drawShieldDome([0, 0.2, 0], STATION_SHIELD_RADIUS, d.stationShield / 100, statInt, 7.0, d.stationImpacts);
   }
 }
@@ -3894,20 +4453,37 @@ function renderFrame(ts) {
 
   updateFlightSimulation(dt);
   updateDefenseSimulation(dt);
+  updateLunarSimulation(dt);
+  updateCockpitSimulation(dt);
   updateCamera(dt);
 
   const aspect = canvas.width / Math.max(canvas.height, 1);
-  const fov = 42 * Math.PI / 180;
+  const fov = (state.mode === "cockpit" ? 56 : 42) * Math.PI / 180;
   const proj = mat4Perspective(fov, aspect, 0.12, 4500.0);
 
   const cp = Math.cos(state.camPitch), sp = Math.sin(state.camPitch);
   const cy = Math.cos(state.camYaw), sy = Math.sin(state.camYaw);
-  const eye = [
-    state.camTarget[0] + state.camDist * cp * sy,
-    state.camTarget[1] + state.camDist * sp,
-    state.camTarget[2] + state.camDist * cp * cy
-  ];
-  const view = mat4LookAt(eye, state.camTarget, [0, 1, 0]);
+  let eye, lookTarget;
+  if (state.mode === "cockpit") {
+    const ck = state.cockpit;
+    if (ck.view === "bridge") {
+      eye = [0.0, 6.25, 0.35];
+    } else if (ck.view === "biosphere") {
+      eye = [ck.walkPos[0], 1.48, ck.walkPos[2]];
+    } else {
+      eye = [ck.pilotPos[0], ck.pilotPos[1], ck.pilotPos[2]];
+    }
+    const fwd = [-cp * sy, -sp, -cp * cy];
+    lookTarget = [eye[0] + fwd[0] * 12.0, eye[1] + fwd[1] * 12.0, eye[2] + fwd[2] * 12.0];
+  } else {
+    eye = [
+      state.camTarget[0] + state.camDist * cp * sy,
+      state.camTarget[1] + state.camDist * sp,
+      state.camTarget[2] + state.camDist * cp * cy
+    ];
+    lookTarget = state.camTarget;
+  }
+  const view = mat4LookAt(eye, lookTarget, [0, 1, 0]);
   curVP = mat4Mul(proj, view);
   curCamPos = eye;
 
@@ -3927,17 +4503,25 @@ function renderFrame(ts) {
   gl.clearColor(0.004, 0.008, 0.017, 1.0);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-  drawSkybox(eye, state.camTarget, aspect, Math.tan(fov * 0.5));
+  drawSkybox(eye, lookTarget, aspect, Math.tan(fov * 0.5));
 
   const f = state.flight;
   if (state.mode === "observatory" && state.obsSubMode === "planet") {
     renderObservatoryPlanetScene();
   } else if (state.mode === "observatory" && state.obsSubMode === "scale") {
     renderTrueScaleLineupScene();
+  } else if (state.mode === "cockpit" && state.cockpit.view === "biosphere") {
+    renderBiosphereWalkScene();
+  } else if (state.mode === "lunar") {
+    renderLunarBaseScene();
   } else if (state.mode === "fleet" && f.phase === "cruise") {
     renderInterplanetaryCruiseScene(false);
   } else if (state.mode === "fleet" && f.phase === "orbit") {
     renderTargetOrbitScene();
+  } else if (state.mode === "fleet" && f.phase === "descending") {
+    renderPlanetaryDescentScene();
+  } else if (state.mode === "fleet" && f.phase === "landed") {
+    renderPlanetarySurfaceScene();
   } else if (state.mode === "fleet" && f.phase === "returning") {
     renderInterplanetaryCruiseScene(true);
   } else {
@@ -4139,6 +4723,205 @@ function renderTargetOrbitScene() {
   }
 }
 
+/* ---------- 11B. ALPHA BIOSPHERE GREENHOUSE 1ST-PERSON WALK SCENE (0.85G) ---------- */
+function renderBiosphereWalkScene() {
+  // Giant Earth towering right outside the transparent curved greenhouse dome!
+  drawPlanetSphere(2, [-14, 18, -56], 24.0, 0.41, state.time * 0.03, { lowRes: true });
+  drawPlanetSphere(3, [22, 16, -42], 6.4, 0.11, state.time * 0.02, { lowRes: true });
+
+  // Central polished ceramic walkway
+  drawStruct(meshes.box, mat4Mul(mat4Translate(0, -0.1, -6), mat4Scale(3.4, 0.18, 46.0)), [0.22, 0.27, 0.34], { metal: 0.55, rough: 0.35 });
+  // Glowing blue center aisle guide strips
+  for (const s of [-1.25, 1.25]) {
+    drawStruct(meshes.box, mat4Mul(mat4Translate(s, 0.01, -6), mat4Scale(0.08, 0.04, 44.0)), [0.25, 0.95, 1.35], { emissive: [0.25, 1.05, 1.45] });
+  }
+  // Left & Right Hydroponic Green Planter Beds, Terrarium Foliage & LED Grow Bars
+  for (let i = -8; i <= 8; i++) {
+    const z = i * 2.6 - 6.0;
+    for (const s of [-1, 1]) {
+      // Planter trough
+      drawStruct(meshes.box, mat4Mul(mat4Translate(s * 2.55, 0.35, z), mat4Scale(1.65, 0.65, 2.15)), [0.35, 0.42, 0.48], { metal: 0.6 });
+      // Lush green hydroponic canopy spheres & trees
+      const hMod = 0.85 + Math.sin(i * 1.7 + s) * 0.22;
+      drawStruct(meshes.sphereLow, mat4Mul(mat4Translate(s * 2.55, 0.95 * hMod, z), mat4Scale(0.78, 0.55 * hMod, 0.85)), [0.12, 0.58, 0.24], {
+        emissive: [0.04, 0.24, 0.08], rough: 0.78
+      });
+      if (i % 2 === 0) {
+        // Vertical bio-tree trunk + glowing oxygen crown
+        drawStruct(meshes.cyl, mat4Mul(mat4Translate(s * 2.9, 1.45, z), mat4Scale(0.10, 1.35, 0.10)), [0.34, 0.24, 0.16], { rough: 0.88 });
+        drawStruct(meshes.sphereLow, mat4Mul(mat4Translate(s * 2.9, 2.35, z), mat4Scale(0.85, 0.68, 0.85)), [0.16, 0.68, 0.30], { emissive: [0.06, 0.28, 0.12] });
+      }
+    }
+    // Curved geodesic structural greenhouse ribs arching overhead
+    drawStruct(meshes.torusThin, mat4Mul(mat4Translate(0, 0.2, z), mat4Scale(4.35, 4.15, 0.65)), [0.68, 0.76, 0.84], { metal: 0.88 });
+    if (i % 2 === 0) {
+      drawStruct(meshes.box, mat4Mul(mat4Translate(0, 4.05, z), mat4Scale(1.8, 0.08, 0.24)), [0.85, 0.96, 1.0], { emissive: [0.85, 1.15, 1.35] });
+    }
+  }
+  // End airlock bulkhead with glowing "ALPHA-0.85G" frame
+  drawStruct(meshes.cylOct, mat4Mul(mat4Translate(0, 1.8, -28.5), mat4Mul(mat4RotX(Math.PI * 0.5), mat4Scale(3.9, 0.6, 3.9))), [0.24, 0.30, 0.38], { metal: 0.85 });
+  drawStruct(meshes.torusThin, mat4Mul(mat4Translate(0, 1.8, -28.0), mat4Scale(1.65, 1.65, 1.65)), [0.22, 1.0, 1.4], { emissive: [0.32, 1.25, 1.6] });
+}
+
+/* ---------- 11C. ARTEMIS-AY SHACKLETON CRATER LUNAR BASE & HE-3 LOGISTICS ---------- */
+function renderLunarBaseScene() {
+  const lun = state.lunar;
+  // Giant Blue Earth hanging majestically in the black lunar sky!
+  drawPlanetSphere(2, [-18, 22, -62], 14.5, 0.41, state.time * 0.025, { lowRes: true });
+
+  // Shackleton Crater Regolith Floor & Distant Rim Mountains
+  drawStruct(meshes.cyl, mat4Mul(mat4Translate(0, -1.2, 0), mat4Scale(36.0, 2.2, 36.0)), [0.34, 0.35, 0.38], { metal: 0.12, rough: 0.92, pattern: 1 });
+  for (let k = 0; k < 14; k++) {
+    const a = (k / 14) * Math.PI * 2;
+    const rad = 24.0 + (k % 3) * 3.8;
+    const h = 3.2 + (k % 4) * 1.4;
+    drawStruct(meshes.cone, mat4Mul(mat4Translate(Math.cos(a) * rad, h * 0.45 - 0.3, Math.sin(a) * rad), mat4Scale(5.2, h, 5.2)), [0.28, 0.29, 0.32], { rough: 0.94 });
+  }
+
+  // 4 Pressurized Geodesic Lunar Habitat Domes connected by pressurized tubes
+  const domes = [
+    [-4.2, 0.0, -2.5, 2.2],
+    [ 2.6, 0.0, -3.2, 1.8],
+    [-2.4, 0.0,  3.2, 1.6],
+    [ 3.8, 0.0,  2.8, 1.5]
+  ];
+  for (const [dx, dy, dz, r] of domes) {
+    drawStruct(meshes.sphereMed, mat4Mul(mat4Translate(dx, dy, dz), mat4Scale(r, r * 0.72, r)), [0.76, 0.84, 0.92], { metal: 0.78, rough: 0.24 });
+    drawStruct(meshes.torusThin, mat4Mul(mat4Translate(dx, 0.12, dz), mat4Mul(mat4RotX(Math.PI * 0.5), mat4Scale(r * 1.05, r * 1.05, r * 1.05))), [0.22, 0.92, 1.35], { emissive: [0.22, 1.05, 1.45] });
+    drawFx(meshes.sphereLow, mat4Mul(mat4Translate(dx, r * 0.28, dz), mat4Scale(r * 0.92, r * 0.62, r * 0.92)), [0.95, 0.82, 0.42], 0.22, 2);
+  }
+  // Pressurized connector corridors
+  drawBeamBetween([-4.2, 0.55, -2.5], [2.6, 0.55, -3.2], 0.36, [0.72, 0.78, 0.85], 0.85, 0);
+  drawBeamBetween([-4.2, 0.55, -2.5], [-2.4, 0.55, 3.2], 0.34, [0.72, 0.78, 0.85], 0.85, 0);
+  drawBeamBetween([-2.4, 0.55,  3.2], [3.8, 0.55,  2.8], 0.32, [0.72, 0.78, 0.85], 0.85, 0);
+
+  // He-3 Regolith Refinery & Crater Ice Electrolysis Towers
+  const refSpin = state.time * (0.45 + lun.refineryLvl * 0.18);
+  drawStruct(meshes.cylHex, mat4Mul(mat4Translate(-8.2, 1.8, 1.2), mat4Mul(mat4RotY(refSpin), mat4Scale(1.4, 3.6, 1.4))), [0.88, 0.68, 0.24], { emissive: [0.35, 0.24, 0.05], metal: 0.9 });
+  drawStruct(meshes.sphereMed, mat4Mul(mat4Translate(-8.2, 3.9, 1.2), mat4Scale(1.05, 1.05, 1.05)), [0.25, 0.95, 1.4], { emissive: [0.25, 1.15, 1.6] });
+
+  // Active Autonomous He-3 Lunar Mining Rovers circling the regolith field
+  const nMiners = Math.min(8, lun.miners);
+  for (let m = 0; m < nMiners; m++) {
+    const ma = state.time * 0.35 + m * (Math.PI * 2 / nMiners);
+    const mr = 9.5 + (m % 2) * 3.4;
+    const mx = Math.cos(ma) * mr, mz = Math.sin(ma) * mr;
+    const mm = mat4Mul(mat4Translate(mx, 0.32, mz), mat4RotY(-ma));
+    drawStruct(meshes.box, mat4Mul(mm, mat4Scale(0.95, 0.42, 0.68)), [0.92, 0.72, 0.22], { metal: 0.75 });
+    drawStruct(meshes.sphereLow, mat4Mul(mm, mat4Mul(mat4Translate(0.45, 0.22, 0), mat4Scale(0.14, 0.14, 0.14))), [1.6, 1.2, 0.3], { emissive: [1.5, 1.1, 0.2] });
+  }
+
+  // Mass-Driver Launch Pad & Ascending He-3 Cargo Shuttle -> SELENE-L1!
+  const padPos = [8.6, 0.15, -1.2];
+  drawStruct(meshes.cylOct, mat4Mul(mat4Translate(...padPos), mat4Scale(2.8, 0.25, 2.8)), [0.26, 0.30, 0.38], { metal: 0.85 });
+  drawStruct(meshes.torusThin, mat4Mul(mat4Translate(padPos[0], 0.32, padPos[2]), mat4Mul(mat4RotX(Math.PI * 0.5), mat4Scale(2.6, 2.6, 2.6))), [1.45, 0.85, 0.20], { emissive: [1.35, 0.75, 0.18] });
+
+  // Shuttle position: sits on pad when idle, rockets smoothly upward toward Earth/L1 when active!
+  const shY = lun.shuttleActive ? 0.9 + Math.pow(lun.shuttleT, 1.75) * 46.0 : 0.9;
+  const shX = padPos[0] - (lun.shuttleActive ? lun.shuttleT * 9.0 : 0);
+  const shZ = padPos[2] - (lun.shuttleActive ? lun.shuttleT * 14.0 : 0);
+  const shM = mat4Mul(mat4Translate(shX, shY, shZ), mat4Mul(mat4RotX(-Math.PI * 0.5 + (lun.shuttleActive ? lun.shuttleT * 0.35 : 0)), mat4Scale(0.75, 0.75, 0.75)));
+  drawSpacecraft("valkyrie", shM, lun.shuttleActive ? 1.0 : 0.0, lun.shuttleActive ? 0.8 : 0.0, 0.0);
+  if (lun.shuttleActive) {
+    drawBeamBetween([padPos[0], 0.4, padPos[2]], [shX, shY - 1.2, shZ], 0.25 * (1.0 - lun.shuttleT * 0.7), [1.55, 0.92, 0.25], 0.65, 2);
+  }
+}
+
+/* ---------- 11D. PLANETARY ATMOSPHERIC DESCENT & HEAT-SHIELD PLASMA SCENE ---------- */
+function renderPlanetaryDescentScene() {
+  const f = state.flight, pl = PLANETS[f.targetIdx];
+  const t = f.descentT; // 0 -> 1
+  // Rising monumental planet horizon right below the descending spacecraft
+  const pScale = 44.0;
+  const pY = -49.5 + t * 4.5;
+  drawPlanetSphere(pl.id, [0, pY, -12], pScale, pl.tilt * 0.3, state.time * 0.06, { lowRes: false });
+
+  // Vibrating spacecraft plunging nose-down through upper atmosphere
+  const shake = Math.sin(t * Math.PI) * 0.09;
+  const sx = Math.sin(state.time * 42) * shake;
+  const sy = Math.cos(state.time * 37) * shake;
+  const sm = mat4Mul(mat4Translate(sx, sy, 0), mat4Mul(mat4RotX(0.45 - t * 0.38), mat4Scale(1.15, 1.15, 1.15)));
+  drawSpacecraft(f.shipId, sm, 0.85, 0.9, 0.0);
+
+  // Fiery Orange-White Atmospheric Entry Heat-Shield Plasma Bow-Shock Cone!
+  const heatGlow = Math.sin(t * Math.PI);
+  if (heatGlow > 0.05) {
+    const pm = mat4Mul(mat4Translate(sx, sy - 0.55, 0.75), mat4Mul(mat4RotX(Math.PI * 0.65), mat4Scale(1.75, 2.25, 1.75)));
+    drawFx(meshes.cone, pm, [1.95, 0.78, 0.16], 0.72 * heatGlow, 1);
+    drawFx(meshes.sphereLow, mat4Mul(mat4Translate(sx, sy - 0.35, 1.25), mat4Scale(1.45, 0.75, 1.45)), [1.95, 1.45, 0.65], 0.62 * heatGlow, 2);
+  }
+}
+
+/* ---------- 11E. PLANETARY SURFACE LANDING, DRIVABLE ROVER & COLONY BUILDER ---------- */
+const SURFACE_THEMES = {
+  mercury: { ground: [0.36, 0.34, 0.33], rock: [0.26, 0.25, 0.24], skyOrb: 2, label: "Caloris Havzası" },
+  venus:   { ground: [0.58, 0.42, 0.20], rock: [0.46, 0.30, 0.14], skyOrb: 2, label: "Maxwell Montes" },
+  earth:   { ground: [0.20, 0.40, 0.24], rock: [0.34, 0.38, 0.42], skyOrb: 3, label: "Anadolu Uzay Limanı" },
+  moon:    { ground: [0.35, 0.36, 0.39], rock: [0.26, 0.27, 0.30], skyOrb: 2, label: "Tycho Üs Alanı" },
+  mars:    { ground: [0.56, 0.25, 0.15], rock: [0.42, 0.17, 0.10], skyOrb: 3, label: "Valles Marineris" },
+  jupiter: { ground: [0.52, 0.42, 0.32], rock: [0.40, 0.32, 0.24], skyOrb: 5, label: "Europa Buz Platformu" },
+  saturn:  { ground: [0.56, 0.42, 0.18], rock: [0.42, 0.30, 0.12], skyOrb: 6, label: "Titan Metan Düzlüğü" },
+  uranus:  { ground: [0.32, 0.50, 0.56], rock: [0.24, 0.38, 0.44], skyOrb: 7, label: "Miranda Buz Krateri" },
+  neptune: { ground: [0.22, 0.34, 0.52], rock: [0.16, 0.26, 0.42], skyOrb: 8, label: "Triton Azot Gayzeri" }
+};
+
+function renderPlanetarySurfaceScene() {
+  const f = state.flight, pl = PLANETS[f.targetIdx];
+  const th = SURFACE_THEMES[pl.key] || SURFACE_THEMES.mars;
+
+  // Parent/companion world looming in the alien horizon sky!
+  drawPlanetSphere(th.skyOrb, [-20, 20, -68], th.skyOrb >= 5 ? 20.0 : 12.0, 0.35, state.time * 0.03, {
+    hasRings: th.skyOrb === 6, ringInner: 24.5, ringOuter: 42.0, lowRes: true
+  });
+
+  // Procedural 3D Planetary Terrain Floor & Canyon Ridges
+  drawStruct(meshes.cyl, mat4Mul(mat4Translate(0, -1.2, 0), mat4Scale(38.0, 2.2, 38.0)), th.ground, { metal: 0.08, rough: 0.94, pattern: 1 });
+  for (let k = 0; k < 16; k++) {
+    const a = (k / 16) * Math.PI * 2 + 0.2;
+    const dist = 16.5 + (k % 3) * 4.5;
+    const h = 2.0 + (k % 4) * 1.45;
+    drawStruct(meshes.cone, mat4Mul(mat4Translate(Math.cos(a) * dist, h * 0.42 - 0.25, Math.sin(a) * dist), mat4Scale(4.2, h, 4.2)), th.rock, { rough: 0.95 });
+  }
+
+  // Landed Spacecraft resting on deployed landing struts
+  const shipM = mat4Mul(mat4Translate(-3.2, 1.35, -1.6), mat4Mul(mat4RotY(0.55), mat4Scale(0.95, 0.95, 0.95)));
+  drawSpacecraft(f.shipId, shipM, 0.0, 0.0, 0.0);
+  // 4 Landing legs beneath spacecraft
+  for (const [lx, lz] of [[-4.1,-2.4],[-2.3,-2.4],[-4.1,-0.8],[-2.3,-0.8]]) {
+    drawBeamBetween([-3.2, 1.1, -1.6], [lx, 0.0, lz], 0.09, [0.75, 0.80, 0.88], 0.95, 0);
+  }
+
+  // Deployed 6-Wheeled 3D Planetary Exploration Rover (Keşif Aracı)
+  const rx = f.roverPos[0], rz = f.roverPos[2];
+  const rm = mat4Mul(mat4Translate(rx, 0.42, rz), mat4RotY(f.roverYaw));
+  drawStruct(meshes.box, mat4Mul(rm, mat4Scale(1.15, 0.40, 1.65)), [0.92, 0.94, 0.96], { metal: 0.78 });
+  drawStruct(meshes.box, mat4Mul(rm, mat4Mul(mat4Translate(0, 0.35, -0.2), mat4Scale(0.85, 0.24, 0.72))), [0.95, 0.72, 0.20], { emissive: [0.35, 0.25, 0.06], metal: 0.85 });
+  // Mast camera with cyan laser scanner
+  drawStruct(meshes.cyl, mat4Mul(rm, mat4Mul(mat4Translate(0, 0.65, 0.45), mat4Scale(0.08, 0.65, 0.08))), [0.7, 0.76, 0.84], { metal: 0.9 });
+  drawStruct(meshes.box, mat4Mul(rm, mat4Mul(mat4Translate(0, 0.98, 0.48), mat4Scale(0.32, 0.16, 0.22))), [0.22, 0.95, 1.4], { emissive: [0.35, 1.25, 1.6] });
+  // 6 Rover wheels
+  for (const sx of [-0.68, 0.68]) {
+    for (const sz of [-0.62, 0.0, 0.62]) {
+      drawStruct(meshes.cyl, mat4Mul(rm, mat4Mul(mat4Translate(sx, -0.22, sz), mat4Mul(mat4RotZ(Math.PI * 0.5), mat4Scale(0.22, 0.18, 0.22)))), [0.16, 0.18, 0.22], { rough: 0.88 });
+    }
+  }
+
+  // Constructed Persistent 3D Colony Habitat Domes & Solar Comm Towers on this planet!
+  const domes = f.coloniesByPlanet[pl.key] || [];
+  domes.forEach((dm, idx) => {
+    drawStruct(meshes.sphereMed, mat4Mul(mat4Translate(dm.x, 0.0, dm.z), mat4Scale(dm.r, dm.r * 0.72, dm.r)), [0.80, 0.88, 0.95], { metal: 0.76, rough: 0.22 });
+    drawStruct(meshes.torusThin, mat4Mul(mat4Translate(dm.x, 0.14, dm.z), mat4Mul(mat4RotX(Math.PI * 0.5), mat4Scale(dm.r * 1.05, dm.r * 1.05, dm.r * 1.05))), [0.20, 1.15, 0.85], { emissive: [0.22, 1.25, 0.95] });
+    drawFx(meshes.sphereLow, mat4Mul(mat4Translate(dm.x, dm.r * 0.30, dm.z), mat4Scale(dm.r * 0.9, dm.r * 0.6, dm.r * 0.9)), [0.95, 0.82, 0.42], 0.28, 2);
+    // Solar Beacon Tower beside each dome
+    drawStruct(meshes.cyl, mat4Mul(mat4Translate(dm.x + dm.r + 0.55, 1.2, dm.z), mat4Scale(0.10, 2.4, 0.10)), [0.72, 0.78, 0.86], { metal: 0.9 });
+    drawStruct(meshes.sphereLow, mat4Mul(mat4Translate(dm.x + dm.r + 0.55, 2.48, dm.z), mat4Scale(0.22, 0.22, 0.22)), [0.22, 1.35, 1.65], { emissive: [0.3, 1.45, 1.8] });
+    if (idx > 0) {
+      const prev = domes[idx - 1];
+      drawBeamBetween([prev.x, 0.45, prev.z], [dm.x, 0.45, dm.z], 0.22, [0.72, 0.80, 0.88], 0.9, 0);
+    }
+  });
+}
+
 /* ============================================================================
    12. 2D TACTICAL HUD VECTORS & NON-OVERLAPPING 3D ARCHITECTURAL PINS
    ============================================================================ */
@@ -4151,7 +4934,65 @@ function render2DOverlay(vp) {
     return;
   }
 
+  // First-Person Cockpit / 360° Bridge Cupola / Biosphere HUD Frame
+  if (state.mode === "cockpit") {
+    hudCtx.save();
+    const view = state.cockpit.view;
+    if (view === "bridge") {
+      // Panoramic 360° Command Citadel Armored Glass Struts
+      hudCtx.strokeStyle = "rgba(56, 189, 248, 0.30)";
+      hudCtx.lineWidth = 4;
+      hudCtx.beginPath();
+      hudCtx.moveTo(0, h * 0.18); hudCtx.lineTo(w * 0.22, h * 0.08); hudCtx.lineTo(w * 0.78, h * 0.08); hudCtx.lineTo(w, h * 0.18);
+      hudCtx.moveTo(w * 0.22, h * 0.08); hudCtx.lineTo(w * 0.16, h);
+      hudCtx.moveTo(w * 0.78, h * 0.08); hudCtx.lineTo(w * 0.84, h);
+      hudCtx.stroke();
+      hudCtx.fillStyle = "rgba(56, 189, 248, 0.75)";
+      hudCtx.font = "600 11px ui-monospace, monospace";
+      hudCtx.textAlign = "center";
+      hudCtx.fillText("SELENE-L1 KAPTAN KÖŞKÜ • 360° ZIRHLI KUPOLA", w * 0.5, 92);
+      hudCtx.textAlign = "left";
+    } else if (view === "pilot") {
+      // Ares-IX Fighter Cockpit Tactical Targeting Crosshair, Canopy Frame & Artificial Horizon
+      const cx = w * 0.5, cy = h * 0.5;
+      hudCtx.strokeStyle = "rgba(34, 211, 238, 0.65)";
+      hudCtx.lineWidth = 1.6;
+      hudCtx.beginPath();
+      hudCtx.arc(cx, cy, 24, 0, Math.PI * 2);
+      hudCtx.moveTo(cx - 38, cy); hudCtx.lineTo(cx - 12, cy);
+      hudCtx.moveTo(cx + 12, cy); hudCtx.lineTo(cx + 38, cy);
+      hudCtx.moveTo(cx, cy - 38); hudCtx.lineTo(cx, cy - 12);
+      hudCtx.moveTo(cx, cy + 12); hudCtx.lineTo(cx, cy + 38);
+      hudCtx.stroke();
+      // Artificial pitch ladder
+      hudCtx.strokeStyle = "rgba(251, 191, 36, 0.45)";
+      hudCtx.beginPath();
+      hudCtx.moveTo(cx - 110, cy); hudCtx.lineTo(cx - 72, cy);
+      hudCtx.moveTo(cx + 72, cy); hudCtx.lineTo(cx + 110, cy);
+      hudCtx.stroke();
+      // Canopy struts
+      hudCtx.strokeStyle = "rgba(15, 23, 42, 0.82)";
+      hudCtx.lineWidth = 8;
+      hudCtx.beginPath();
+      hudCtx.moveTo(0, h * 0.78); hudCtx.lineTo(w * 0.24, h * 0.92); hudCtx.lineTo(w * 0.76, h * 0.92); hudCtx.lineTo(w, h * 0.78);
+      hudCtx.stroke();
+      hudCtx.fillStyle = "#fde68a";
+      hudCtx.font = "600 11px ui-monospace, monospace";
+      hudCtx.textAlign = "center";
+      hudCtx.fillText(`ARES-IX MANUEL UÇUŞ • HIZ: ${(state.cockpit.pilotSpeed * 42).toFixed(0)} m/s • [BOŞLUK: ÇİFT FÜZYON LAZERİ]`, cx, h - 56);
+      hudCtx.textAlign = "left";
+    } else if (view === "biosphere") {
+      hudCtx.fillStyle = "rgba(52, 211, 153, 0.85)";
+      hudCtx.font = "600 11px ui-monospace, monospace";
+      hudCtx.textAlign = "center";
+      hudCtx.fillText("ALPHA YAŞAM HALKASI • 0.85G BİYOSFER SERASI (WASD İLE YÜRÜYÜN)", w * 0.5, 92);
+      hudCtx.textAlign = "left";
+    }
+    hudCtx.restore();
+  }
+
   const inStationScene = (state.mode === "station") || (state.mode === "defense") ||
+    (state.mode === "cockpit" && state.cockpit.view !== "biosphere") ||
     (state.mode === "observatory" && state.obsSubMode === "align") ||
     (state.mode === "fleet" && (state.flight.phase === "docked" || state.flight.phase === "undocking"));
 
@@ -4341,19 +5182,21 @@ function updateCamera(dt) {
     state.tgtDist = shot.dist + Math.sin(state.time * 0.35) * 1.1;
     state.tgtYaw = shot.yaw + Math.sin(state.time * 0.24) * 0.26;
     state.tgtPitch = shot.pitch + Math.cos(state.time * 0.18) * 0.06;
-  } else if (state.autoOrbit && !isDragging) {
+  } else if (state.autoOrbit && !isDragging && state.mode !== "cockpit") {
     if (state.mode === "station" && state.activeModule === "overview" && !state.userHasDragged) {
       state.tgtYaw = 0.08 + Math.sin(state.time * 0.20) * 0.18;
     } else if (state.mode === "defense" && !state.userHasDragged) {
       state.tgtYaw = 0.42 + Math.sin(state.time * 0.15) * 0.14;
     } else if (state.mode === "observatory" && state.obsSubMode === "scale" && !state.userHasDragged) {
       state.tgtYaw = Math.sin(state.time * 0.12) * 0.16;
+    } else if (state.mode === "lunar" && !state.userHasDragged) {
+      state.tgtYaw = 0.35 + Math.sin(state.time * 0.16) * 0.22;
     } else {
       const rate = (state.mode === "observatory" && state.obsSubMode === "planet") ? 0.075 : 0.055;
       state.tgtYaw += dt * rate;
     }
   }
-  const damp = state.cinemaMode ? 2.4 : 6.5;
+  const damp = state.cinemaMode ? 2.4 : (state.mode === "cockpit" ? 11.0 : 6.5);
   const k = 1 - Math.exp(-dt * damp);
   state.camYaw   += (state.tgtYaw   - state.camYaw)   * k;
   state.camPitch += (state.tgtPitch - state.camPitch) * k;
@@ -4391,7 +5234,8 @@ function updateFlightSimulation(dt) {
       soundEngine.chime(720);
       if (f.phase === "cruise") {
         f.phase = "orbit"; f.speedKms = 4.2 + pl.radius3D * 0.65;
-        addMissionLog(`${pl.name} düşük yörüngesine frenleme tamamlandı. Sensörler hazır.`);
+        addMissionLog(`${pl.name} düşük yörüngesine frenleme tamamlandı. Yüzeye iniş ve koloni kurulumu hazır.`);
+        voiceOfficer.speak(`${pl.name} düşük yörüngesine ulaşıldı. Yüzeye iniş için emrinizi bekliyorum.`);
         state.tgtTarget = [-1.4, -0.3, -1.5]; state.tgtDist = 11.2; state.tgtYaw = 0.55; state.tgtPitch = 0.16;
         updateFlightUI();
       } else {
@@ -4400,6 +5244,62 @@ function updateFlightSimulation(dt) {
         focusModule("hangar", false);
         updateFlightUI();
       }
+    }
+  } else if (f.phase === "descending") {
+    // Atmospheric Entry & Heat-Shield Descent sequence (~6 seconds)
+    f.descentT = Math.min(1.0, f.descentT + dt * 0.19);
+    f.landingAltKm = Math.max(0, Math.round((1.0 - f.descentT) * 120));
+    f.heatShieldTemp = Math.round(65 + Math.sin(f.descentT * Math.PI) * (pl.key === "moon" || pl.key === "mercury" ? 310 : 1680));
+    f.speedKms = Math.max(0.1, (1.0 - f.descentT) * 5.8);
+    soundEngine.setThrust(0.75);
+    const bar = document.getElementById("descentBar");
+    const altEl = document.getElementById("descentAltVal");
+    const heatEl = document.getElementById("heatShieldVal");
+    if (bar) bar.style.width = Math.round(f.descentT * 100) + "%";
+    if (altEl) altEl.textContent = f.landingAltKm + " km";
+    if (heatEl) heatEl.textContent = f.heatShieldTemp + " °C";
+    if (f.descentT >= 1.0) {
+      f.phase = "landed";
+      f.speedKms = 0;
+      f.roverDeployed = true;
+      f.roverDriving = true;
+      f.roverPos = [2.8, 0, 2.2];
+      soundEngine.setThrust(0.0);
+      soundEngine.chime(920);
+      const th = SURFACE_THEMES[pl.key] || SURFACE_THEMES.mars;
+      addMissionLog(`İNİŞ BAŞARILI! ${ship.tag} ${pl.name} (${th.label}) yüzeyine indi. 6 tekerlekli Keşif Aracı serbest bırakıldı!`);
+      voiceOfficer.speak(`${pl.name} yüzeyine başarılı iniş gerçekleştirildi. Keşif aracı konuşlandırıldı.`);
+      state.tgtTarget = [0.2, 0.8, 0.4]; state.tgtDist = 14.5; state.tgtYaw = 0.55; state.tgtPitch = 0.34;
+      updateFlightUI();
+    }
+  } else if (f.phase === "landed") {
+    soundEngine.setThrust(0.0);
+    // Drive 6-wheeled Rover via WASD or Autonomous Exploration loop
+    const ks = state.cockpit.keys;
+    let manual = false;
+    if (ks["w"] || ks["arrowup"]) {
+      f.roverPos[0] += Math.sin(f.roverYaw) * 3.4 * dt;
+      f.roverPos[2] += Math.cos(f.roverYaw) * 3.4 * dt;
+      manual = true;
+    }
+    if (ks["s"] || ks["arrowdown"]) {
+      f.roverPos[0] -= Math.sin(f.roverYaw) * 2.4 * dt;
+      f.roverPos[2] -= Math.cos(f.roverYaw) * 2.4 * dt;
+      manual = true;
+    }
+    if (ks["a"] || ks["arrowleft"])  { f.roverYaw += 1.8 * dt; manual = true; }
+    if (ks["d"] || ks["arrowright"]) { f.roverYaw -= 1.8 * dt; manual = true; }
+    if (!manual && f.roverDriving) {
+      f.roverYaw += dt * 0.36;
+      f.roverPos[0] += Math.sin(f.roverYaw) * 1.9 * dt;
+      f.roverPos[2] += Math.cos(f.roverYaw) * 1.9 * dt;
+    }
+    // Keep rover within crater plain radius 13.5
+    const rDist = Math.hypot(f.roverPos[0], f.roverPos[2]);
+    if (rDist > 13.5) {
+      f.roverPos[0] *= 13.5 / rDist;
+      f.roverPos[2] *= 13.5 / rDist;
+      f.roverYaw += 1.4;
     }
   } else if (f.phase === "orbit") {
     soundEngine.setThrust(0.0);
@@ -4424,6 +5324,95 @@ function updateFlightSimulation(dt) {
   if (state.mode === "fleet" && (state.time - state.lastTelemetryUpdate > 0.12)) {
     state.lastTelemetryUpdate = state.time;
     updateFlightTelemetryReadouts();
+  }
+}
+
+/* ---------- 13B. ARTEMIS-AY HE-3 MINING & LOGISTICS SIMULATION ---------- */
+function updateLunarSimulation(dt) {
+  const lun = state.lunar;
+  const prodRate = lun.miners * (1.0 + lun.refineryLvl * 0.5); // tons per minute equivalent scaled for fun live updates
+  lun.he3 = Math.min(999, lun.he3 + prodRate * 0.18 * dt);
+  lun.ice = Math.min(999, lun.ice + prodRate * 0.28 * dt);
+
+  if (lun.shuttleActive) {
+    lun.shuttleT += dt * 0.18;
+    if (lun.shuttleT >= 1.0) {
+      lun.shuttleActive = false;
+      lun.shuttleT = 0;
+      lun.deliveredHe3 += 40;
+      // Live pipeline actually refills SELENE-L1 capacitor & shields!
+      const d = state.defense;
+      d.capacitor = Math.min(100, d.capacitor + 35);
+      d.earthShield = Math.min(100, d.earthShield + 18);
+      d.stationShield = Math.min(100, d.stationShield + 18);
+      d.overchargeFlash = Math.max(d.overchargeFlash, 0.55);
+      soundEngine.chime(840);
+      addLunarLog("TESLİMAT TAMAMLANDI: 40t He-3 SELENE-L1 reaktörüne aktarıldı (+35% Kapasitör, +18% Kalkan)!");
+      addDefenseLog("ARTEMİS-AY İKMALİ: Helyum-3 kargo mekiği ulaştı — Kapasitör +35%, Kalkanlar +18%!");
+      if (state.mode === "lunar") voiceOfficer.speak("Artemis Ay kargo mekiği SELENE L1'e ulaştı. Reaktör kapasitörü ve kalkanlar dolduruldu.");
+      updateLunarUI();
+    }
+  } else if (lun.autoLogistics && lun.he3 >= 40) {
+    lun.autoTimer -= dt;
+    if (lun.autoTimer <= 0) {
+      lun.autoTimer = 14.0;
+      launchLunarCargoShuttle(true);
+    }
+  }
+
+  if (state.mode === "lunar" && state.time - lun.lastUiSync > 0.22) {
+    lun.lastUiSync = state.time;
+    updateLunarUI();
+  }
+}
+
+/* ---------- 13C. FIRST-PERSON BIOSPHERE WALK & ARES-IX MANUAL PILOT SIMULATION ---------- */
+function updateCockpitSimulation(dt) {
+  const ck = state.cockpit;
+  if (ck.pilotLaserCd > 0) ck.pilotLaserCd = Math.max(0, ck.pilotLaserCd - dt);
+  if (state.mode !== "cockpit") return;
+
+  const ks = ck.keys;
+  const cp = Math.cos(state.camPitch), sp = Math.sin(state.camPitch);
+  const cy = Math.cos(state.camYaw), sy = Math.sin(state.camYaw);
+  const fwd = [-cp * sy, -sp, -cp * cy];
+  const right = [cy, 0, -sy];
+
+  if (ck.view === "biosphere") {
+    const fFlat = vec3Norm([fwd[0], 0, fwd[2]]);
+    let vx = 0, vz = 0;
+    if (ks["w"] || ks["arrowup"])    { vx += fFlat[0]; vz += fFlat[2]; }
+    if (ks["s"] || ks["arrowdown"])  { vx -= fFlat[0]; vz -= fFlat[2]; }
+    if (ks["d"] || ks["arrowright"]) { vx += right[0]; vz += right[2]; }
+    if (ks["a"] || ks["arrowleft"])  { vx -= right[0]; vz -= right[2]; }
+    const spd = 4.2;
+    ck.walkPos[0] = Math.max(-1.3, Math.min(1.3, ck.walkPos[0] + vx * spd * dt));
+    ck.walkPos[2] = Math.max(-25.5, Math.min(13.5, ck.walkPos[2] + vz * spd * dt));
+    ck.pilotSpeed = Math.hypot(vx, vz) * spd * 0.25;
+  } else if (ck.view === "pilot") {
+    let ax = 0, ay = 0, az = 0;
+    if (ks["w"] || ks["arrowup"])    { ax += fwd[0]; ay += fwd[1]; az += fwd[2]; }
+    if (ks["s"] || ks["arrowdown"])  { ax -= fwd[0]; ay -= fwd[1]; az -= fwd[2]; }
+    if (ks["d"] || ks["arrowright"]) { ax += right[0]; az += right[2]; }
+    if (ks["a"] || ks["arrowleft"])  { ax -= right[0]; az -= right[2]; }
+    if (ks["q"]) ay += 1.0;
+    if (ks["e"]) ay -= 1.0;
+    const accel = 18.0;
+    ck.pilotVel[0] = (ck.pilotVel[0] + ax * accel * dt) * Math.exp(-dt * 2.2);
+    ck.pilotVel[1] = (ck.pilotVel[1] + ay * accel * dt) * Math.exp(-dt * 2.2);
+    ck.pilotVel[2] = (ck.pilotVel[2] + az * accel * dt) * Math.exp(-dt * 2.2);
+    ck.pilotPos[0] = Math.max(-45, Math.min(45, ck.pilotPos[0] + ck.pilotVel[0] * dt));
+    ck.pilotPos[1] = Math.max(-26, Math.min(28, ck.pilotPos[1] + ck.pilotVel[1] * dt));
+    ck.pilotPos[2] = Math.max(-50, Math.min(45, ck.pilotPos[2] + ck.pilotVel[2] * dt));
+    ck.pilotSpeed = Math.hypot(ck.pilotVel[0], ck.pilotVel[1], ck.pilotVel[2]);
+    if (ks[" "] && ck.pilotLaserCd <= 0) firePilotLasers();
+  } else {
+    ck.pilotSpeed = 0;
+  }
+
+  if (state.time - state.lastTelemetryUpdate > 0.14) {
+    state.lastTelemetryUpdate = state.time;
+    updateCockpitUI();
   }
 }
 
@@ -4467,6 +5456,16 @@ function initControls() {
   }, { passive: true });
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && state.cinemaMode) toggleCinemaMode();
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    const k = e.key.toLowerCase();
+    state.cockpit.keys[k] = true;
+    if (k === " " && state.mode === "cockpit" && state.cockpit.view === "pilot") {
+      e.preventDefault();
+      if (state.cockpit.pilotLaserCd <= 0) firePilotLasers();
+    }
+  });
+  window.addEventListener("keyup", (e) => {
+    state.cockpit.keys[e.key.toLowerCase()] = false;
   });
 }
 
@@ -4562,9 +5561,12 @@ function buildUI() {
   selectPlanet(4, false);
   selectShip("ares");
   selectFlightTarget(4);
-  addMissionLog("SELENE-L1 Sinema Motoru çevrimiçi. AEGIS Kalkan Ağı, 6 mekik ve 3 gezegenlerarası gemi aktif.");
-  addDefenseLog("AEGIS-L1 Kuantum Gezegen Kalkanı çevrimiçi. Dünya ve EML-1 tam koruma altında.");
+  addMissionLog("SELENE-L1 Sinema Motoru v3.0 çevrimiçi. AEGIS Kalkan Ağı, Helios Lazeri ve Gezegen İniş sistemi aktif.");
+  addDefenseLog("AEGIS-L1 Kuantum Kalkanı, 12x Uydu Ağı ve Helios Güneş Aynası tam koruma modunda.");
+  addLunarLog("ARTEMİS-AY Shackleton Krateri madencilik üssü çevrimiçi. He-3 lojistik hattı aktif.");
   updateDefenseUI();
+  updateLunarUI();
+  updateCockpitUI();
   buildSolarMapSvg();
 
   if (window.innerWidth < 720) { state.hudVisible = false; applyHudVisibility(); }
@@ -4573,7 +5575,7 @@ function buildUI() {
 function setMode(mode) {
   state.mode = mode;
   soundEngine.chime(540);
-  ["station", "defense", "observatory", "fleet"].forEach(m => {
+  ["station", "defense", "cockpit", "lunar", "observatory", "fleet"].forEach(m => {
     const tab = document.getElementById("tab-" + m);
     if (tab) tab.classList.toggle("active", m === mode);
     const l = document.getElementById("left-" + m), r = document.getElementById("right-" + m);
@@ -4583,7 +5585,7 @@ function setMode(mode) {
   const hint = document.getElementById("footerContextHint");
   if (mode === "station") {
     focusModule(state.activeModule);
-    hint.textContent = "Canlı EML-1 yörünge trafiği • AEGIS Kalkan Ağı & HDR Filmic Bloom Aktif";
+    hint.textContent = "Canlı EML-1 yörünge trafiği • AEGIS Kalkan Ağı, Helios Güneş Aynası & 12x Uydu Çemberi Aktif";
   } else if (mode === "defense") {
     state.userHasDragged = false;
     state.tgtTarget = [-11.5, 1.5, -18.0];
@@ -4591,7 +5593,18 @@ function setMode(mode) {
     state.tgtYaw = 0.42;
     state.tgtPitch = 0.14;
     updateDefenseUI();
-    hint.textContent = "AEGIS-L1 Gezegen Savunma Simülatörü • Dev Dünya kalkanını uzaylı istilasına karşı yönetin";
+    hint.textContent = "AEGIS-L1 Gezegen Savunma Simülatörü • Helios Lazeri, 12x Uydu, Onarım Robotları & CME Fırtınası";
+  } else if (mode === "cockpit") {
+    setCockpitView(state.cockpit.view, false);
+    hint.textContent = "1. Şahıs & Kokpit Modu • Fare ile 360° bakın, WASD+Q/E ile hareket edin, SPACE ile lazer ateşleyin";
+  } else if (mode === "lunar") {
+    state.userHasDragged = false;
+    state.tgtTarget = [0, 1.5, -0.5];
+    state.tgtDist = 21.5;
+    state.tgtYaw = 0.35;
+    state.tgtPitch = 0.36;
+    updateLunarUI();
+    hint.textContent = "ARTEMİS-AY Shackleton Krateri • Helyum-3 madenciliği ve otonom SELENE-L1 yakıt ikmal hattı";
   } else if (mode === "observatory") {
     setObsSubMode(state.obsSubMode);
     hint.textContent = "SELENE-L1 Kuantum Gözlemevi • Tüm gezegenler gerçek astronomik ölçeğinde (Dünya 1:1 referanslı)";
@@ -4600,9 +5613,11 @@ function setMode(mode) {
       state.tgtTarget = [0, -3.7, 1.0]; state.tgtDist = 9.2; state.tgtYaw = 0.42; state.tgtPitch = 0.16;
     } else if (state.flight.phase === "orbit") {
       state.tgtTarget = [-1.4, -0.3, -1.5]; state.tgtDist = 11.2;
+    } else if (state.flight.phase === "landed") {
+      state.tgtTarget = [0.2, 0.8, 0.4]; state.tgtDist = 14.5; state.tgtYaw = 0.55; state.tgtPitch = 0.34;
     }
     updateFlightUI();
-    hint.textContent = "Gezegenlerarası Filo Komutası • İstediğiniz gemiyi seçip herhangi bir gezegene fırlatın";
+    hint.textContent = "Gezegenlerarası Filo & Yüzey Koloni Komutası • Yörüngeye varın, yüzeye inin, Rover sürün ve Koloni kurun";
   }
 }
 
@@ -4739,6 +5754,7 @@ function startDefenseScenario(scenarioId) {
 
   soundEngine.playAlert();
   addDefenseLog(`ALARM [${sc.level}]: ${sc.name} başladı! ${d.enemies.length} uzaylı hedefi kilitlendi.`);
+  voiceOfficer.speak(`Dikkat! ${sc.name} tespit edildi. ${d.enemies.length} düşman hedefi kilitlendi, AEGIS savunma ağı devrede!`, true);
   updateDefenseUI();
 }
 
@@ -5089,6 +6105,35 @@ function updateDefenseUI() {
   document.getElementById("statDestroyed").textContent = d.destroyedCount;
   document.getElementById("statAbsorbed").textContent = d.absorbedTJ.toFixed(1);
 
+  // Sync v3.0 Module Integrity, Space Weather (CME), 12x Satellites & Repair Drones UI
+  for (const k of ["solar", "armor", "shield", "sensor"]) {
+    const el = document.getElementById("modHp-" + k);
+    if (el) {
+      const hp = Math.round(d.modulesHp[k]);
+      el.textContent = hp + "%";
+      el.className = hp >= 80 ? "text-emerald-300" : (hp >= 50 ? "text-amber-300" : "text-red-400");
+    }
+  }
+  const cmeEl = document.getElementById("cmeStatusBadge");
+  if (cmeEl) {
+    cmeEl.textContent = d.cmeActive ? `CME FIRTINASI ${Math.ceil(d.cmeTimer)}sn` : "GÜNEŞ SAKİN";
+    cmeEl.className = "px-1.5 py-0.5 rounded border " + (d.cmeActive
+      ? "bg-amber-500/25 text-amber-200 border-amber-400/55 pulse-soft"
+      : "bg-emerald-500/15 text-emerald-300 border-emerald-400/30");
+  }
+  const satBtn = document.getElementById("btnSatRing");
+  if (satBtn) satBtn.textContent = d.satellitesActive ? "12x Uydu: AÇIK" : "12x Uydu: KAPALI";
+  const satSt = document.getElementById("satRingStatus");
+  if (satSt) {
+    satSt.textContent = d.satellitesActive ? "AKTİF (+5.5%/sn)" : "DEVRE DIŞI";
+    satSt.className = d.satellitesActive ? "text-cyan-300" : "text-slate-500";
+  }
+  const repSt = document.getElementById("repairStatusBadge");
+  if (repSt) {
+    repSt.textContent = d.repairActive ? "ROBOTLAR KAYNAKTA..." : "Onarım Hazır";
+    repSt.className = d.repairActive ? "text-amber-300 pulse-soft" : "text-slate-400";
+  }
+
   drawDefenseRadarSvg();
 }
 
@@ -5295,22 +6340,35 @@ function jumpToFlightFromObservatory() { setMode("fleet"); selectFlightTarget(st
 
 function updateFlightUI() {
   const f = state.flight;
+  const pl = PLANETS[f.targetIdx];
   const badge = document.getElementById("flightPhaseBadge");
   const map = {
     docked: ["RIHTIMDA", "bg-sky-500/20 text-sky-300 border-sky-400/35"],
     undocking: ["AYRILIŞ", "bg-amber-500/20 text-amber-300 border-amber-400/35"],
     cruise: ["SEYİRDE", "bg-amber-500/25 text-amber-200 border-amber-400/50"],
     orbit: ["YÖRÜNGEDE", "bg-emerald-500/25 text-emerald-300 border-emerald-400/45"],
+    descending: ["İNİŞTE", "bg-orange-500/25 text-orange-200 border-orange-400/55"],
+    landed: ["YÜZEYDE", "bg-emerald-500/30 text-emerald-200 border-emerald-400/60"],
     returning: ["L1 DÖNÜŞ", "bg-sky-500/25 text-sky-200 border-sky-400/45"]
   };
   badge.textContent = map[f.phase][0];
   badge.className = "mono text-[10px] px-2 py-0.5 rounded border " + map[f.phase][1];
   document.getElementById("cruiseControls").classList.toggle("hidden", !(f.phase === "cruise" || f.phase === "returning" || f.phase === "undocking"));
   document.getElementById("orbitControls").classList.toggle("hidden", f.phase !== "orbit");
+  document.getElementById("descentControls").classList.toggle("hidden", f.phase !== "descending");
+  document.getElementById("surfaceControls").classList.toggle("hidden", f.phase !== "landed");
   const lb = document.getElementById("btnLaunchMission");
   if (f.phase === "orbit") {
-    document.getElementById("orbitStatusText").textContent = `${PLANETS[f.targetIdx].name} Düşük Yörüngesi — Stabil`;
-    lb.innerHTML = `<span>${PLANETS[f.targetIdx].name} / Yeni Hedefe Fırlat</span><span>→</span>`;
+    document.getElementById("orbitStatusText").textContent = `${pl.name} Düşük Yörüngesi — Stabil`;
+    lb.innerHTML = `<span>${pl.name} / Yeni Hedefe Fırlat</span><span>→</span>`;
+  } else if (f.phase === "landed") {
+    const th = SURFACE_THEMES[pl.key] || SURFACE_THEMES.mars;
+    const domes = f.coloniesByPlanet[pl.key] || [];
+    document.getElementById("surfaceLocationLabel").textContent = `${pl.name} • ${th.label}`;
+    document.getElementById("surfaceColonyCount").textContent = `${domes.length} Kubbe`;
+    const rb = document.getElementById("btnRoverToggle");
+    if (rb) rb.textContent = f.roverDriving ? "Rover Sürüşü: OTONOM" : "Rover Sürüşü: MANUEL";
+    lb.innerHTML = `<span>Yüzey Operasyonu Aktif</span>`;
   } else if (f.phase === "docked") lb.innerHTML = `<span>Uzay Aracını Fırlat</span><span>→</span>`;
   else lb.innerHTML = `<span>Sefer Sürüyor...</span>`;
   updateFlightTelemetryReadouts();
@@ -5318,20 +6376,20 @@ function updateFlightUI() {
 
 function updateFlightTelemetryReadouts() {
   const f = state.flight, pl = PLANETS[f.targetIdx];
-  const remKm = f.phase === "orbit" ? 420 : Math.max(0, Math.round(pl.distKm * (1 - f.progress)));
+  const remKm = (f.phase === "landed") ? 0 : (f.phase === "descending" ? f.landingAltKm : (f.phase === "orbit" ? 420 : Math.max(0, Math.round(pl.distKm * (1 - f.progress)))));
   const fmtKm = remKm >= 1e9 ? (remKm/1e9).toFixed(3)+" Mr km" : remKm >= 1e6 ? (remKm/1e6).toFixed(2)+" M km" : remKm.toLocaleString("tr-TR")+" km";
   document.getElementById("telSpeed").textContent = `${f.speedKms.toFixed(1)} km/s`;
   document.getElementById("telDist").textContent = f.phase === "docked" ? pl.distLabel : fmtKm;
   const d = Math.floor(f.elapsedDays), hrs = Math.floor((f.elapsedDays - d) * 24);
   document.getElementById("telElapsed").textContent = `${d}g ${String(hrs).padStart(2, "0")}s`;
   document.getElementById("telFuel").textContent = `${f.fuelPct.toFixed(1)}%`;
-  document.getElementById("flightProgressPct").textContent = (f.phase === "orbit" ? 100 : f.phase === "docked" ? 0 : Math.round(f.progress*100)) + "%";
+  document.getElementById("flightProgressPct").textContent = ((f.phase === "orbit" || f.phase === "descending" || f.phase === "landed") ? 100 : f.phase === "docked" ? 0 : Math.round(f.progress*100)) + "%";
   drawTransferRadar();
 }
 
 function drawTransferRadar() {
   const svg = document.getElementById("transferRadarSvg"), f = state.flight, pl = PLANETS[f.targetIdx];
-  const isRet = f.phase === "returning", t = f.phase === "orbit" ? 1 : f.phase === "docked" ? 0 : f.progress;
+  const isRet = f.phase === "returning", t = (f.phase === "orbit" || f.phase === "descending" || f.phase === "landed") ? 1 : f.phase === "docked" ? 0 : f.progress;
   const p0 = isRet ? {x:238,y:62} : {x:44,y:62}, p2 = isRet ? {x:44,y:62} : {x:238,y:62}, ctrlY = isRet ? 104 : 18;
   const cx = (1-t)*(1-t)*p0.x + 2*(1-t)*t*141 + t*t*p2.x, cy = (1-t)*(1-t)*p0.y + 2*(1-t)*t*ctrlY + t*t*p2.y;
   svg.innerHTML = `
@@ -5428,6 +6486,8 @@ function toggleCinemaMode() {
 function resetCameraView() {
   if (state.mode === "station") focusModule(state.activeModule);
   else if (state.mode === "defense") setMode("defense");
+  else if (state.mode === "cockpit") resetCockpitPosition();
+  else if (state.mode === "lunar") setMode("lunar");
   else if (state.mode === "observatory") setObsSubMode(state.obsSubMode);
   else setMode("fleet");
 }
@@ -5441,6 +6501,377 @@ function applyHudVisibility() {
   document.getElementById("rightPanel").style.transform = v ? "translateX(0)" : "translateX(24px)";
   document.getElementById("rightPanel").style.pointerEvents = v ? "" : "none";
   document.getElementById("togglePanelsLabel").textContent = state.hudVisible ? "HUD Gizle" : "Panelleri Aç";
+}
+
+/* ============================================================================
+   17. V3.0 ULTIMATE EDITION CONTROLLERS (HELIOS, SATELLITES, REPAIR, CME,
+       1ST-PERSON COCKPIT, ARTEMIS LUNAR BASE, PLANETARY LANDING & COLONIES)
+   ============================================================================ */
+
+/* ---------- 17A. SUPER-WEAPONS, 12x SATELLITES, REPAIR DRONES & SPACE WEATHER ---------- */
+function fireHeliosSolarLaser() {
+  const d = state.defense;
+  if (state.mode !== "defense" && state.mode !== "cockpit") setMode("defense");
+  // Prioritize Mothership -> Frigate -> any enemy -> demonstration target in space
+  let tgt = d.enemies.find(e => e.type === "mothership") || d.enemies.find(e => e.type === "frigate") || d.enemies[0];
+  const targetPos = tgt ? [...tgt.pos] : [-12.5, 11.5, -22.0];
+  d.heliosBeams.push({ start: [...HELIOS_MIRROR_POS], end: targetPos, age: 0 });
+  soundEngine.playEmpBlast();
+  if (tgt) {
+    tgt.hp -= 260;
+    d.explosions.push({ pos: [...tgt.pos], age: 0, maxR: tgt.type === "mothership" ? 4.8 : 2.6, col: [1.85, 1.35, 0.35] });
+    if (tgt.hp <= 0) {
+      const idx = d.enemies.indexOf(tgt);
+      if (idx >= 0) d.enemies.splice(idx, 1);
+      d.destroyedCount++;
+      addDefenseLog(`HELIOS GÜNEŞ LAZERİ: ${tgt.label} güneş ışınıyla eritilerek İMHA EDİLDİ!`);
+      voiceOfficer.speak(`Helios güneş aynası ateşlendi! ${tgt.label} tamamen eritildi.`, true);
+    } else {
+      addDefenseLog(`HELIOS GÜNEŞ LAZERİ: ${tgt.label} ağır hasar aldı (-260 HP, kalan: ${Math.max(0, Math.round(tgt.hp))})!`);
+      voiceOfficer.speak(`Helios güneş lazeri isabet etti! Düşman kalkanları eriyor.`, true);
+    }
+  } else {
+    addDefenseLog("HELIOS GÜNEŞ AYNASI: Yörünge kalibrasyon atışı tamamlandı — 1.2 GW odak hazır!");
+    voiceOfficer.speak("Helios güneş aynası kalibrasyon ışını ateşlendi. Sistem savaşa hazır.");
+  }
+  updateDefenseUI();
+}
+
+function toggleAegisSatellites() {
+  const d = state.defense;
+  d.satellitesActive = !d.satellitesActive;
+  soundEngine.chime(d.satellitesActive ? 780 : 340);
+  addDefenseLog(d.satellitesActive
+    ? "AEGIS 12x UYDU ÇEMBERİ AKTİF: Dünya yörüngesi +5.5%/sn ek kalkan yenilemesi ve otonom lazer koruması devrede."
+    : "UYARI: AEGIS 12x Uydu Çemberi bekleme moduna alındı.");
+  voiceOfficer.speak(d.satellitesActive ? "On iki AEGIS savunma uydusu Dünya yörüngesinde devreye alındı." : "AEGIS uydu çemberi devre dışı bırakıldı.");
+  updateDefenseUI();
+}
+
+function deployRepairDrones() {
+  const d = state.defense;
+  // If modules are all 100%, simulate minor micrometeorite wear so user immediately sees live repair welding!
+  const allFull = Object.values(d.modulesHp).every(v => v >= 99);
+  if (allFull) {
+    d.modulesHp.solar = 78; d.modulesHp.armor = 82; d.modulesHp.shield = 88; d.modulesHp.sensor = 84;
+  }
+  d.repairActive = true;
+  d.repairTimer = 6.5;
+  soundEngine.chime(640);
+  addDefenseLog("ONARIM ROBOTLARI SEVK EDİLDİ: 4 bakım dronu SELENE-L1 panellerinde plazma kaynağı yapıyor!");
+  voiceOfficer.speak("Bakım ve onarım robotları dış gövdeye sevk edildi. Güneş panelleri ve zırh onarılıyor.");
+  updateDefenseUI();
+}
+
+function triggerSolarStormCME() {
+  const d = state.defense;
+  if (state.mode !== "defense" && state.mode !== "cockpit") setMode("defense");
+  d.cmeActive = true;
+  d.cmeTimer = 14.0;
+  soundEngine.playAlert();
+  addDefenseLog("UYARI — DEV GÜNEŞ FIRTINASI (CME): Koronal kütle atımı EML-1'e ulaşıyor! Dünya kutuplarında auroralar parlıyor.");
+  voiceOfficer.speak("Dikkat! Şiddetli güneş patlaması ve koronal kütle atımı tespit edildi. Manyetik radyasyon kalkanı devrede!", true);
+  updateDefenseUI();
+}
+
+function triggerAsteroidShower() {
+  const d = state.defense;
+  if (state.mode !== "defense" && state.mode !== "cockpit") setMode("defense");
+  for (let i = 0; i < 6; i++) {
+    d.enemies.push({
+      uid: enemyUidSeq++,
+      type: "asteroid",
+      label: `METEOR-${i + 1}`,
+      hp: 110, maxHp: 110,
+      target: "earth",
+      phase: i * 1.3, t: 0,
+      pos: [-12 + i * 7.5, 19.0 + (i % 3) * 4.5, -6.0 - i * 4.2],
+      dir: [-0.5, -0.4, -0.75],
+      fireCd: 99
+    });
+  }
+  soundEngine.playAlert();
+  addDefenseLog("ALARM — ASTEROİT KUŞAĞI YAĞMURU: 6 dev göktaşı Dünya rotasında! L1 Çekim Saptırıcısı ve Kalkan devrede!");
+  voiceOfficer.speak("Dikkat! Altı dev asteroit Dünya yörüngesine giriyor. Savunma katmanları kilitlendi!", true);
+  updateDefenseUI();
+}
+
+/* ---------- 17B. 1ST-PERSON BRIDGE, BIOSPHERE WALK & ARES-IX PILOT CONTROLLERS ---------- */
+function setCockpitView(view, announce = true) {
+  const ck = state.cockpit;
+  ck.view = view;
+  ["bridge", "biosphere", "pilot"].forEach(v => {
+    const el = document.getElementById("fps-" + v);
+    if (el) el.classList.toggle("active", v === view);
+  });
+  state.userHasDragged = true;
+  if (view === "bridge") {
+    state.tgtYaw = 0.56; state.tgtPitch = 0.06;
+    if (announce) voiceOfficer.speak("Kaptan köşkü 360 derece cam kupola görünümüne geçildi.");
+  } else if (view === "biosphere") {
+    ck.walkPos = [0, 0, 4.0];
+    state.tgtYaw = 0.0; state.tgtPitch = 0.02;
+    if (announce) voiceOfficer.speak("Alpha yaşam halkası sıfır nokta seksen beş G biyosfer serasındasınız. W A S D ile yürüyebilirsiniz.");
+  } else {
+    ck.pilotPos = [2.5, 2.8, 15.5];
+    ck.pilotVel = [0, 0, 0];
+    state.tgtYaw = 0.35; state.tgtPitch = 0.04;
+    if (announce) voiceOfficer.speak("Ares dokuz kokpiti manuel uçuş modunda. Boşluk tuşuyla çift füzyon lazerlerini ateşleyebilirsiniz.");
+  }
+  updateCockpitUI();
+}
+
+function resetCockpitPosition() {
+  setCockpitView(state.cockpit.view, false);
+}
+
+function firePilotLasers() {
+  const ck = state.cockpit;
+  const d = state.defense;
+  if (state.mode !== "cockpit") setMode("cockpit");
+  if (ck.view !== "pilot") setCockpitView("pilot", false);
+  ck.pilotLaserCd = 0.16;
+
+  const cp = Math.cos(state.camPitch), sp = Math.sin(state.camPitch);
+  const cy = Math.cos(state.camYaw), sy = Math.sin(state.camYaw);
+  const fwd = [-cp * sy, -sp, -cp * cy];
+  const right = [cy, 0, -sy];
+  const origin = ck.pilotPos;
+  const targetFar = [origin[0] + fwd[0] * 95, origin[1] + fwd[1] * 95, origin[2] + fwd[2] * 95];
+
+  // Twin wing-mounted fusion beams from Ares-IX cockpit
+  const leftStart  = [origin[0] - right[0] * 0.85, origin[1] - 0.38, origin[2] - right[2] * 0.85];
+  const rightStart = [origin[0] + right[0] * 0.85, origin[1] - 0.38, origin[2] + right[2] * 0.85];
+
+  // Ray-sphere hit check against active enemies in front of the fighter!
+  let hitEnemy = null, bestT = 95;
+  for (const e of d.enemies) {
+    const toE = [e.pos[0] - origin[0], e.pos[1] - origin[1], e.pos[2] - origin[2]];
+    const proj = toE[0] * fwd[0] + toE[1] * fwd[1] + toE[2] * fwd[2];
+    if (proj > 1.0 && proj < bestT) {
+      const px = origin[0] + fwd[0] * proj - e.pos[0];
+      const py = origin[1] + fwd[1] * proj - e.pos[1];
+      const pz = origin[2] + fwd[2] * proj - e.pos[2];
+      const hitRad = e.type === "mothership" ? 5.8 : (e.type === "frigate" ? 3.8 : 2.9);
+      if (Math.hypot(px, py, pz) < hitRad) { bestT = proj; hitEnemy = e; }
+    }
+  }
+  const endPt = hitEnemy ? [...hitEnemy.pos] : targetFar;
+  d.pilotBeams.push({ start: leftStart, end: endPt, age: 0 });
+  d.pilotBeams.push({ start: rightStart, end: endPt, age: 0 });
+  soundEngine.playLaser();
+
+  if (hitEnemy) {
+    hitEnemy.hp -= 55;
+    d.explosions.push({ pos: [...hitEnemy.pos], age: 0, maxR: 1.8, col: [0.35, 1.45, 1.85] });
+    if (hitEnemy.hp <= 0) {
+      const idx = d.enemies.indexOf(hitEnemy);
+      if (idx >= 0) d.enemies.splice(idx, 1);
+      d.destroyedCount++;
+      ck.pilotKills++;
+      addDefenseLog(`ARES-IX PİLOT İMHASI: ${hitEnemy.label} kokpit lazeriyle vuruldu!`);
+      voiceOfficer.speak(`İsabet! ${hitEnemy.label} pilot ateşiyle imha edildi.`);
+    }
+    updateCockpitUI();
+  }
+}
+
+function spawnCockpitSkirmish() {
+  setMode("cockpit");
+  setCockpitView("pilot", false);
+  const d = state.defense;
+  // Spawn 4 Valkor Scouts & 1 Frigate right in front of the pilot's nose!
+  const cp = Math.cos(state.camPitch), sp = Math.sin(state.camPitch);
+  const cy = Math.cos(state.camYaw), sy = Math.sin(state.camYaw);
+  const fwd = [-cp * sy, -sp, -cp * cy];
+  const base = [
+    state.cockpit.pilotPos[0] + fwd[0] * 24,
+    state.cockpit.pilotPos[1] + fwd[1] * 24,
+    state.cockpit.pilotPos[2] + fwd[2] * 24
+  ];
+  for (let i = 0; i < 4; i++) {
+    d.enemies.push({
+      uid: enemyUidSeq++, type: "scout", label: `VALKOR-KOKPİT-${i + 1}`,
+      hp: 45, maxHp: 45, target: "station",
+      orbitCenter: [...base], rx: 7.5 + i * 1.4, ry: 3.0, rz: 6.5,
+      speed: 0.52, phase: i * 1.5, t: 0,
+      pos: [base[0] + (i - 1.5) * 4.2, base[1] + (i % 2) * 2.5, base[2]],
+      dir: [0, 0, 1], fireCd: 1.8
+    });
+  }
+  soundEngine.playAlert();
+  addDefenseLog("KOKPİT İT DALAŞI: Ares-IX önünde 4 Valkor Avcısı belirdi! BOŞLUK ile ateş açın!");
+  voiceOfficer.speak("Dikkat pilot! Önünüzde dört uzaylı avcı gemisi belirdi. Lazer silahları serbest!", true);
+}
+
+function updateCockpitUI() {
+  const ck = state.cockpit;
+  const meta = {
+    bridge: {
+      title: "Kaptan Köşkü (360° Kupola)", badge: "KÖPRÜ", grav: "0.15 G",
+      desc: "SELENE-L1 Komuta Kulesi 360° panoramik zırhlı cam kupolasından dışarıdaki dev Dünya'yı, Ay'ı ve canlı savaşı içeriden izliyorsunuz.",
+      tip: "Fareyi sürükleyerek 360° panoramik köprüden dışarıyı izleyin. Savunma modunda saldırı başlatıp savaşı içeriden seyredebilirsiniz!"
+    },
+    biosphere: {
+      title: "Alpha Biyosfer Serası (0.85G)", badge: "YÜRÜYÜŞ", grav: "0.85 G",
+      desc: "Yapay yerçekimi üreten Alpha Yaşam Halkası'nın yeşil hidroponik tünelindesiniz. Şeffaf kubbe tavanından Dünya ve Ay görünüyor.",
+      tip: "W / A / S / D tuşlarıyla yeşil serada yürüyün, fare ile yukarı bakıp cam kubbeden dev Dünya'yı izleyin."
+    },
+    pilot: {
+      title: "Ares-IX Kokpit (Manuel Uçuş)", badge: "PİLOT", grav: "0.00 G",
+      desc: "Ares-IX ağır kruvazörünün kokpitindesiniz. Cislunar uzayda 6 serbestlik derecesiyle özgürce uçup uzaylı hedefleri bizzat vurabilirsiniz.",
+      tip: "W/S ileri-geri, A/D sağ-sol, Q/E yüksel-alçal, BOŞLUK çift füzyon lazeri ateşler!"
+    }
+  }[ck.view];
+  const tEl = document.getElementById("cockpitViewTitle");
+  if (tEl) tEl.textContent = meta.title;
+  const bEl = document.getElementById("cockpitModeBadge");
+  if (bEl) bEl.textContent = meta.badge;
+  const dEl = document.getElementById("cockpitViewDesc");
+  if (dEl) dEl.textContent = meta.desc;
+  const gEl = document.getElementById("cockpitGravVal");
+  if (gEl) gEl.textContent = meta.grav;
+  const tipEl = document.getElementById("cockpitTipText");
+  if (tipEl) tipEl.textContent = meta.tip;
+  const sEl = document.getElementById("cockpitSpeedVal");
+  if (sEl) sEl.textContent = (ck.view === "pilot" ? (ck.pilotSpeed * 42).toFixed(0) : (ck.pilotSpeed * 1.8).toFixed(1)) + " m/s";
+  const kEl = document.getElementById("cockpitKillsVal");
+  if (kEl) kEl.textContent = `${ck.pilotKills} Hedef`;
+  const pEl = document.getElementById("cockpitPosVal");
+  const pos = ck.view === "pilot" ? ck.pilotPos : (ck.view === "biosphere" ? ck.walkPos : [0, 6.25, 0.35]);
+  if (pEl) pEl.textContent = `${pos[0].toFixed(1)}, ${pos[1].toFixed(1)}, ${pos[2].toFixed(1)}`;
+}
+
+/* ---------- 17C. ARTEMIS-AY LUNAR BASE & HE-3 LOGISTICS CONTROLLERS ---------- */
+function launchLunarCargoShuttle(isAuto = false) {
+  const lun = state.lunar;
+  if (lun.shuttleActive) {
+    if (!isAuto) addLunarLog("Kargo mekiği zaten SELENE-L1 rotasında yükseliyor...");
+    return;
+  }
+  if (lun.he3 < 40) {
+    if (!isAuto) addLunarLog("Fırlatma için en az 40t Helyum-3 stoğu gerekli.");
+    return;
+  }
+  lun.he3 -= 40;
+  lun.ice = Math.max(0, lun.ice - 20);
+  lun.shuttleActive = true;
+  lun.shuttleT = 0.01;
+  soundEngine.chime(620);
+  addLunarLog(`KARGO FIRLATILDI: 40t He-3 + 20t LH2 Shackleton rampasından SELENE-L1'e yükseliyor!`);
+  if (!isAuto) voiceOfficer.speak("Artemis Ay üssünden Helyum üç kargo mekiği SELENE L1'e fırlatıldı.");
+  updateLunarUI();
+}
+
+function upgradeLunarMiners() {
+  const lun = state.lunar;
+  lun.miners = Math.min(12, lun.miners + 1);
+  soundEngine.chime(700);
+  addLunarLog(`+1 OTONOM MADENCİ EKLENDİ: Shackleton kraterinde ${lun.miners} He-3 madenci ünitesi çalışıyor.`);
+  updateLunarUI();
+}
+
+function upgradeLunarRefinery() {
+  const lun = state.lunar;
+  lun.refineryLvl = Math.min(8, lun.refineryLvl + 1);
+  soundEngine.chime(760);
+  addLunarLog(`RAFİNERİ YÜKSELTİLDİ: Seviye ${lun.refineryLvl} — Helyum-3 ve buz elektroliz hızı arttı!`);
+  updateLunarUI();
+}
+
+function toggleAutoLogistics() {
+  const lun = state.lunar;
+  lun.autoLogistics = !lun.autoLogistics;
+  soundEngine.chime(lun.autoLogistics ? 640 : 380);
+  addLunarLog(lun.autoLogistics ? "Otonom L1 He-3 kargo ikmal hattı AÇILDI." : "Otonom L1 yakıt ikmali MANUEL moda alındı.");
+  updateLunarUI();
+}
+
+function addLunarLog(msg) {
+  const log = document.getElementById("lunarLog");
+  if (!log) return;
+  const now = new Date();
+  const ts = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}:${String(now.getSeconds()).padStart(2,"0")}`;
+  const row = document.createElement("div");
+  row.innerHTML = `<span class="text-amber-300">[${ts}]</span> <span>${msg}</span>`;
+  log.prepend(row);
+  while (log.children.length > 16) log.removeChild(log.lastChild);
+}
+
+function updateLunarUI() {
+  const lun = state.lunar;
+  const rate = (lun.miners * (1.0 + lun.refineryLvl * 0.5)).toFixed(1);
+  const el = (id) => document.getElementById(id);
+  if (el("lunHe3Val")) el("lunHe3Val").textContent = lun.he3.toFixed(1) + " t";
+  if (el("lunIceVal")) el("lunIceVal").textContent = lun.ice.toFixed(1) + " t";
+  if (el("lunDeliveredVal")) el("lunDeliveredVal").textContent = lun.deliveredHe3 + " t";
+  if (el("lunReactorFeed")) el("lunReactorFeed").textContent = (480 + lun.refineryLvl * 20) + " MW";
+  if (el("lunMinersVal")) el("lunMinersVal").textContent = lun.miners + " Ünite";
+  if (el("lunRefVal")) el("lunRefVal").textContent = "Seviye " + lun.refineryLvl;
+  if (el("lunRateVal")) el("lunRateVal").textContent = `+${rate} t/dk`;
+  if (el("lunShuttleBar")) el("lunShuttleBar").style.width = lun.shuttleActive ? Math.round(lun.shuttleT * 100) + "%" : "0%";
+  if (el("lunShuttlePct")) el("lunShuttlePct").textContent = lun.shuttleActive ? `UÇUŞTA %${Math.round(lun.shuttleT * 100)}` : "RAMPADA HAZIR";
+  if (el("autoLogisticsLabel")) el("autoLogisticsLabel").textContent = lun.autoLogistics ? "AÇIK" : "MANUEL";
+}
+
+/* ---------- 17D. PLANETARY LANDING, ROVER & SURFACE COLONY CONTROLLERS ---------- */
+function startPlanetaryLanding() {
+  const f = state.flight, pl = PLANETS[f.targetIdx];
+  if (f.phase !== "orbit") return;
+  f.phase = "descending";
+  f.descentT = 0.01;
+  f.landingAltKm = 120;
+  f.heatShieldTemp = 320;
+  soundEngine.chime(560);
+  const th = SURFACE_THEMES[pl.key] || SURFACE_THEMES.mars;
+  addMissionLog(`YÜZEYE İNİŞ BAŞLADI: ${pl.name} (${th.label}) atmosfer giriş ısı kalkanı devrede!`);
+  voiceOfficer.speak(`${pl.name} yüzeyine iniş başlatıldı. Atmosfer giriş ısı kalkanı aktif.`, true);
+  state.tgtTarget = [0, -0.5, 0]; state.tgtDist = 7.4; state.tgtYaw = 0.65; state.tgtPitch = 0.22;
+  updateFlightUI();
+}
+
+function toggleRoverDrive() {
+  const f = state.flight;
+  f.roverDriving = !f.roverDriving;
+  soundEngine.chime(660);
+  addMissionLog(f.roverDriving ? "Keşif Aracı (Rover) otonom yüzey tarama sürüşüne geçti." : "Keşif Aracı (Rover) manuel WASD kontrolünde durduruldu.");
+  updateFlightUI();
+}
+
+function buildSurfaceColony() {
+  const f = state.flight, pl = PLANETS[f.targetIdx];
+  if (f.phase !== "landed") return;
+  if (!f.coloniesByPlanet[pl.key]) f.coloniesByPlanet[pl.key] = [];
+  const domes = f.coloniesByPlanet[pl.key];
+  if (domes.length >= 6) {
+    addMissionLog(`${pl.name} üs sektöründe maksimum 6 koloni kubbesi kapasitesine ulaşıldı.`);
+    return;
+  }
+  const spots = [
+    { x: 4.5, z: -2.2, r: 1.75 },
+    { x: 7.4, z:  1.4, r: 1.55 },
+    { x: 2.2, z: -5.8, r: 1.45 },
+    { x: -1.8, z: 5.2, r: 1.60 },
+    { x: 6.2, z: -5.4, r: 1.40 },
+    { x: -6.5, z: 2.6, r: 1.50 }
+  ];
+  domes.push(spots[domes.length]);
+  soundEngine.chime(880);
+  addMissionLog(`KOLONİ KURULDU: ${pl.name} yüzeyinde #${domes.length} Basınçlı Yaşam Kubbesi & Güneş Kulesi inşa edildi!`);
+  voiceOfficer.speak(`${pl.name} yüzeyinde yeni yaşam kubbesi kuruldu. Toplam koloni kubbesi ${domes.length}.`);
+  updateFlightUI();
+}
+
+function launchFromSurface() {
+  const f = state.flight, pl = PLANETS[f.targetIdx];
+  if (f.phase !== "landed") return;
+  f.phase = "orbit";
+  f.speedKms = 4.2 + pl.radius3D * 0.65;
+  soundEngine.chime(720);
+  addMissionLog(`KALKIŞ TAMAMLANDI: ${pl.name} yüzeyinden ayrılıp düşük yörüngeye çıkıldı.`);
+  voiceOfficer.speak(`${pl.name} yüzeyinden kalkış başarılı. Düşük yörüngeye dönüldü.`);
+  state.tgtTarget = [-1.4, -0.3, -1.5]; state.tgtDist = 11.2; state.tgtYaw = 0.55; state.tgtPitch = 0.16;
+  updateFlightUI();
 }
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -5460,6 +6891,13 @@ window.addEventListener("DOMContentLoaded", () => {
         else if (cmd.action === "gravity") fireGravityDeflector();
         else if (cmd.action === "emp") fireEmpShockwave();
         else if (cmd.action === "overcharge") triggerShieldOvercharge();
+        else if (cmd.action === "helios") fireHeliosSolarLaser();
+        else if (cmd.action === "satellites") toggleAegisSatellites();
+        else if (cmd.action === "repair") deployRepairDrones();
+        else if (cmd.action === "cme") triggerSolarStormCME();
+        else if (cmd.action === "asteroids") triggerAsteroidShower();
+        else if (cmd.action === "cockpitView") { setMode("cockpit"); setCockpitView(cmd.value); }
+        else if (cmd.action === "voiceAi") toggleVoiceOfficer();
         else if (cmd.action === "cinema") toggleCinemaMode();
         else if (cmd.action === "map") toggleSolarMap();
         else if (cmd.action === "audio") toggleAudio();

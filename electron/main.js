@@ -33,21 +33,33 @@ function createMenu() {
       submenu: [
         { label: "İstasyon & Mimari", accelerator: "CmdOrCtrl+1", click: () => sendCmd("mode", "station") },
         { label: "AEGIS Kalkan & Savunma", accelerator: "CmdOrCtrl+2", click: () => sendCmd("mode", "defense") },
-        { label: "Gezegen Gözlemevi", accelerator: "CmdOrCtrl+3", click: () => sendCmd("mode", "observatory") },
-        { label: "Uzay Aracı & Sefer", accelerator: "CmdOrCtrl+4", click: () => sendCmd("mode", "fleet") },
+        { label: "1. Şahıs Kokpit & Köprü", accelerator: "CmdOrCtrl+3", click: () => sendCmd("mode", "cockpit") },
+        { label: "ARTEMİS-AY Madencilik Üssü", accelerator: "CmdOrCtrl+4", click: () => sendCmd("mode", "lunar") },
+        { label: "Gezegen Gözlemevi", accelerator: "CmdOrCtrl+5", click: () => sendCmd("mode", "observatory") },
+        { label: "Filo, İniş & Koloni", accelerator: "CmdOrCtrl+6", click: () => sendCmd("mode", "fleet") },
+        { type: "separator" },
+        { label: "Kaptan Köşkü (360° Kupola)", click: () => sendCmd("cockpitView", "bridge") },
+        { label: "Alpha Biyosfer Serası (Yürüyüş)", click: () => sendCmd("cockpitView", "biosphere") },
+        { label: "Ares-IX Kokpit (Manuel Uçuş)", click: () => sendCmd("cockpitView", "pilot") },
         { type: "separator" },
         { label: "Güneş Sistemi & L1 Haritası", accelerator: "CmdOrCtrl+M", click: () => sendCmd("map") }
       ]
     },
     {
-      label: "Kalkan & Senaryolar",
+      label: "Kalkan, Süper Silahlar & Hava",
       submenu: [
         { label: "AEGIS Kalkanı Aç / Kapat", accelerator: "CmdOrCtrl+K", click: () => sendCmd("toggleShields") },
+        { label: "Helios Güneş Aynası Lazeri", accelerator: "CmdOrCtrl+H", click: () => sendCmd("helios") },
+        { label: "12x AEGIS Uydu Çemberi Aç/Kapat", click: () => sendCmd("satellites") },
         { label: "KALKAN-İHA Filosu Kaldır (6x)", accelerator: "CmdOrCtrl+D", click: () => sendCmd("drones") },
         { label: "Gök-Mızrak Raygun Ateşle", accelerator: "CmdOrCtrl+G", click: () => sendCmd("railgun") },
         { label: "L1 Yerçekimi Saptırıcı", accelerator: "CmdOrCtrl+L", click: () => sendCmd("gravity") },
         { label: "EMP Şok Dalgası Ateşle", accelerator: "CmdOrCtrl+E", click: () => sendCmd("emp") },
+        { label: "Üs Onarım Robotlarını Sevk Et", click: () => sendCmd("repair") },
         { label: "Kalkanları %100 Doldur", accelerator: "CmdOrCtrl+R", click: () => sendCmd("overcharge") },
+        { type: "separator" },
+        { label: "Güneş Fırtınası (CME) Simülasyonu", click: () => sendCmd("cme") },
+        { label: "Asteroit Kuşağı Yağmuru (6x)", click: () => sendCmd("asteroids") },
         { type: "separator" },
         { label: "Senaryo 1: Keşif İHA Sürüsü", click: () => sendCmd("scenario", "swarm") },
         { label: "Senaryo 2: Plazma Fırkateyni Kuşatması", click: () => sendCmd("scenario", "frigate") },
@@ -63,6 +75,7 @@ function createMenu() {
       submenu: [
         { label: "IMAX Sinema Modu", accelerator: "CmdOrCtrl+I", click: () => sendCmd("cinema") },
         { label: "Sinematik Uzay Sesi Aç/Kapat", accelerator: "CmdOrCtrl+S", click: () => sendCmd("audio") },
+        { label: "ATENA AI Türkçe Sesli Komuta", accelerator: "CmdOrCtrl+T", click: () => sendCmd("voiceAi") },
         { type: "separator" },
         { role: "toggleDevTools", label: "Geliştirici Araçları" }
       ]
@@ -79,7 +92,7 @@ function createWindow() {
     height: 920,
     minWidth: 1024,
     minHeight: 680,
-    title: "SELENE-L1 Uzay Üssü — AEGIS Kuantum Kalkan Simülatörü",
+    title: "SELENE-L1 Uzay Üssü v3.0 — AEGIS Savunma, Kokpit, Artemis Ay Üssü & Koloni Simülatörü",
     backgroundColor: "#02050a",
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),

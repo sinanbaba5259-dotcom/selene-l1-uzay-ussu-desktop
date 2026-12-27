@@ -1,15 +1,22 @@
-# SELENE-L1 Uzay Üssü — AEGIS Kuantum Gezegen Savunma Kalkanı (Masaüstü Uygulaması)
+# SELENE-L1 Uzay Üssü v3.0 — Ultimate Edition (Masaüstü Uygulaması)
 
-Dünya ve Ay arasındaki **EML-1 Lagrange** noktasında konumlanan 3D WebGL sinema kalitesindeki uzay üssü, gezegen gözlemevi, gezegenlerarası uzay aracı filosu ve **AEGIS Kuantum Gezegen Savunma Kalkanı Simülatörü**.
+Dünya ve Ay arasındaki **EML-1 Lagrange** noktasında konumlanan, gerçek astronomik gezegen ölçeğine sahip 3D WebGL sinema kalitesindeki uzay üssü, **AEGIS 5 Katmanlı Gezegen Savunma Kalkanı**, **1. Şahıs Kokpit & Köprü**, **ARTEMİS-AY Madencilik Üssü**, **Gezegen İniş & Koloni Kurma** ve **ATENA Türkçe Sesli Komuta Subayı**.
 
-## Özellikler
-1. **İstasyon & Mimari (7 Modül):** Çift ters-dönüşlü yapay yerçekimi halkaları, biyosfer seraları, 18.4 m altın aynalı kuantum gözlemevi, sıfır-G hangarı, 480 MW He-3 Tokamak reaktörü ve **AEGIS Kalkan Projektör Kuleleri**.
-2. **AEGIS Kalkan & Savunma Simülatörü:**
-   - Dünya'yı 360° saran **Küresel Altıgen Gezegen Kalkanı** + SELENE-L1 üs kubbesi + kuantum faz röle ışını.
-   - Gerçek zamanlı 3D çarpma şok dalgası shader'ı (HDR Anamorphic Bloom destekli).
-   - 4 hazır uzaylı saldırı senaryosu: **Keşif İHA Sürüsü**, **Plazma Fırkateyni Kuşatması**, **Leviathan Ana Gemi Süper-Işını** ve **Tam Ölçekli İstila (Kıyamet Testi)**.
-   - 480 MW He-3 füzyon güç dağıtımı (Dünya Kalkanı / Üs Kubbesi / CIWS Lazer Bataryası), **4 farklı kalkan harmonik modu**, **EMP Şok Dalgası** ve **Aşırı Yük Doldurma**.
-3. **Gezegen Gözlemevi (9 Gök Cismi, 4 Spektral Filtre)** ve **Uzay Aracı Filosu** (`Ares-IX`, `Valkür-V`, `Kuğu-III`).
+## Özellikler (v3.0 Ultimate Edition)
+1. **Gerçek Ölçekli Dünya, Ay & 9 Gezegen Gözlemevi:** EML-1'de dev Dünya (`1:3.67` gerçek Ay oranı), kompakt Kuantum Gözlemevi, 1:1 Dünya ölçek referansı ve 9 gezegen yan yana gerçek ölçek dizilimi.
+2. **İstasyon İçi 1. Şahıs (FPS / Kokpit) Gezinti Modu:**
+   - **Kaptan Köşkü (360° Kupola):** Zırhlı cam köprüden dışarıdaki dev Dünya'yı ve savaşı içeriden izleme.
+   - **Alpha Biyosfer Serası (0.85G):** Yeşil hidroponik tünelde `WASD` ile yürüme.
+   - **Ares-IX Kokpit (Manuel Uçuş):** `WASD + Q/E + Fare` ile 6 serbestlik dereceli serbest uçuş ve `BOŞLUK` tuşuyla uzaylı gemilerine çift füzyon lazeri ateşleme!
+3. **ARTEMİS-AY Yüzey Üssü & He-3 Maden Lojistiği:** Shackleton Krateri'nde 4 jeodezik kubbeli 3D Ay madencilik üssü, Helyum-3 rafinerisi ve SELENE-L1 reaktörünü/kalkanını canlı dolduran otonom kargo mekikleri.
+4. **Süper Silahlar, 12x Uydu Ağı & Üs Onarım Robotları:**
+   - **HELIOS Güneş Aynası Lazeri:** Güneş ışığını odaklayarak Ana Gemi ve Fırkateyn kalkanlarını eritme.
+   - **12x AEGIS Savunma Uydu Çemberi:** Dev Dünya etrafında dönen 12 lazer/kalkan uydusu (`+5.5%/sn` kalkan takviyesi).
+   - **5 Katmanlı Otonom Savunma + 5 Saldırı Senaryosu:** AEGIS Kalkanı, 4x CIWS, 6x KALKAN-İHA filosu, GÖK-MIZRAK Raygun ve L1 Çekim Saptırıcısı.
+   - **Üs Onarım Robotları & Modül Hasar Sistemi:** Güneş panelleri, dış zırh, kalkan jeneratörü ve kuantum sensör hasar takibi + canlı kaynak kıvılcımlarıyla onarım.
+5. **Gezegen Yüzeyine İniş, Rover & Koloni Kurma:** Mars (Valles Marineris), Ay, Titan ve diğer tüm gök cisimlerine atmosfer giriş **Isı Kalkanı plazma efektleriyle** iniş, 6 tekerlekli **Keşif Aracı (Rover)** sürüşü (`WASD` / Otonom) ve kalıcı 3D **Koloni Kubbeleri** kurma.
+6. **Güneş Fırtınası (CME) & Uzay Hava Durumu Simülatörü:** Koronal kütle atımı (CME) radyasyon dalgaları, Dünya kutuplarında parlayan 3D **Kutup Auroraları** ve 6x **Asteroit Kuşağı Yağmuru**.
+7. **ATENA AI Türkçe Sesli Komuta Subayı:** Web Speech API (`tr-TR`) + canlı köprü altyazı bandı ile gerçek zamanlı Türkçe sesli taktik anonslar.
 
 ## Kendi Bilgisayarınızın Masaüstünde Çalıştırma
 
